@@ -220,6 +220,28 @@ test('insufficient stock throws a typed error naming the line and changes nothin
   }
 })
 
+test('the order is placed only at the total the pay step showed: a different one throws total_changed and holds nothing', async () => {
+  const cartId = await bag([[variant.S, 1]])
+  const shown = 300_000 + shippingFee('jne', details.city) // what the pay step added up
+  const s0 = await variantRow(variant.S)
+  const ordersBefore = await db.$count(orders, eq(orders.whatsapp, whatsapp))
+  await db.update(products).set({ priceIdr: 310_000 }).where(eq(products.id, productId)) // the price moved after the pay step rendered
+  try {
+    await assert.rejects(createOrderFromCart({ cartId, method: 'qris', provider: 'mock', expectedTotalIdr: shown }), (e: unknown) => e instanceof OrderError && e.code === 'total_changed')
+    assert.equal((await variantRow(variant.S)).reserved, s0.reserved)
+    assert.equal(await db.$count(orders, eq(orders.whatsapp, whatsapp)), ordersBefore)
+    assert.equal((await getCart(cartId))?.lines.length, 1)
+
+    const placed = await createOrderFromCart({ cartId, method: 'qris', provider: 'mock', expectedTotalIdr: shown + 10_000 }) // looking again: the new total
+    orderIds.push(placed.order.id)
+    assert.equal(placed.order.totalIdr, shown + 10_000)
+    assert.equal((await variantRow(variant.S)).reserved, s0.reserved + 1)
+    assert.equal((await getCart(cartId))?.lines.length, 0)
+  } finally {
+    await db.update(products).set({ priceIdr: 300_000 }).where(eq(products.id, productId))
+  }
+})
+
 test('a picked destination is priced live (dev mock): the service is snapshotted, the fee comes from the quote', async () => {
   const live = { destinationId: 'm-40252', city: 'Bandung', service: 'REG' }
   const { options } = await quoteShipping({ ...live, kg: 1 })

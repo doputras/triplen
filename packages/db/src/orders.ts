@@ -49,6 +49,7 @@ export type OrderErrorCode =
   | 'no_checkout'
   | 'invalid_whatsapp'
   | 'courier_unavailable'
+  | 'total_changed'
   | 'insufficient_stock'
   | 'not_found'
   | 'not_pending'
@@ -149,11 +150,15 @@ export type PlacedOrder = { order: Order; items: OrderItem[]; payment: Payment }
 /**
  * Turns the bag into an order: holds the stock, snapshots prices and costs, records the first
  * payment attempt and empties the bag, all in one transaction. Amounts always come from the database.
+ * `expectedTotalIdr` is the total the customer was shown on the pay step: a staleness check only, never a price.
+ * When the total computed here differs (a re-quoted fee, a changed price or voucher) it throws total_changed and
+ * nothing is held or created.
  */
 export async function createOrderFromCart(input: {
   cartId: string
   method: PaymentMethod
   provider: string
+  expectedTotalIdr?: number
   attribution?: Record<string, string>
   now?: Date
 }): Promise<PlacedOrder> {
@@ -194,14 +199,17 @@ export async function createOrderFromCart(input: {
         throw new OrderError('insufficient_stock', { variantId: v.id, sku: v.sku, productName: p.name, size: v.size, requested: quantity, available: Math.max(0, available) })
       }
     }
-    for (const { variant: v, quantity } of lines) {
-      await tx.update(productVariants).set({ reserved: sql`${productVariants.reserved} + ${quantity}` }).where(eq(productVariants.id, v.id))
-    }
 
     const voucher = cart.voucherCode ? await tx.query.vouchers.findFirst({ where: eq(vouchers.code, cart.voucherCode) }) : undefined
     const subtotalIdr = lines.reduce((n, l) => n + l.product.priceIdr * l.quantity, 0)
     const discountIdr = voucherDiscount(subtotalIdr, voucher, now)
     const totalIdr = orderTotal(subtotalIdr, discountIdr, ship.feeIdr)
+    // The charged total is the one the customer saw: checked before any stock is held.
+    if (input.expectedTotalIdr !== undefined && input.expectedTotalIdr !== totalIdr) throw new OrderError('total_changed')
+
+    for (const { variant: v, quantity } of lines) {
+      await tx.update(productVariants).set({ reserved: sql`${productVariants.reserved} + ${quantity}` }).where(eq(productVariants.id, v.id))
+    }
 
     const [customer] = await tx
       .insert(customers)

@@ -10,8 +10,10 @@ import { bagId, getBag } from '@/lib/bag'
 
 export const metadata: Metadata = { title: 'Pembayaran', robots: { index: false } }
 
-export default async function PaymentPage() {
-  const [bag, details] = await Promise.all([getBag(), bagId().then(getCheckoutDetails)])
+type Props = { searchParams: Promise<{ total?: string | string[] }> }
+
+export default async function PaymentPage({ searchParams }: Props) {
+  const [bag, details, { total }] = await Promise.all([getBag(), bagId().then(getCheckoutDetails), searchParams])
   if (!bag || bag.lines.length === 0) redirect('/keranjang')
   if (!details) redirect('/checkout')
   // The fee is quoted here, on the server, from the saved courier and address: nothing the browser sends sets it.
@@ -29,6 +31,7 @@ export default async function PaymentPage() {
       <CheckoutSteps current={2} />
       <PaymentChoice
         totalIdr={totalIdr}
+        notice={total === 'berubah' ? 'Total pesananmu baru saja berubah. Cek lagi, lalu bayar.' : undefined}
         windows={windows}
         recap={<Recap details={details} courier={courier} />}
         summary={

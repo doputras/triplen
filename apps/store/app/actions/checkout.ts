@@ -10,6 +10,7 @@ import {
   createOrderFromCart,
   getCart,
   isPaymentMethod,
+  matchDestination,
   normalizeWhatsapp,
   quoteShipping,
   releaseExpiredHolds,
@@ -40,6 +41,7 @@ const MESSAGES: Record<Exclude<OrderErrorCode, 'insufficient_stock'>, string> = 
   no_checkout: 'Lengkapi kontak dan alamat pengiriman dulu.',
   invalid_whatsapp: 'Nomor WhatsApp belum benar. Contoh: 0812 2045 7781.',
   courier_unavailable: 'Layanan kurir ini sudah tidak tersedia, pilih yang lain.',
+  total_changed: 'Total pesananmu baru saja berubah. Cek lagi, lalu bayar.',
   not_found: 'Pesanan ini tidak kami temukan.',
   not_pending: 'Pesanan ini sudah tidak menunggu pembayaran.',
   hold_expired: 'Waktu pembayaran pesanan ini sudah habis. Silakan pesan ulang dari keranjang.',
@@ -83,17 +85,15 @@ const checkoutSchema = z.object({
 })
 
 const NOT_FOUND = 'Alamat ini belum kami temukan, pilih kecamatan dari daftar.'
-const placeName = (s: string) => s.toLowerCase().replace(/^\s*(kec\.?|kecamatan)\s+/, '').replace(/\s+/g, ' ').trim()
 
 /**
- * The RajaOngkir destination for an address typed without picking from the search (no JavaScript, or by hand):
- * the result with the same postal code and kecamatan. Undefined when the search is unavailable (flat rates apply),
- * null when it works and nothing matches.
+ * The RajaOngkir destination for the address, whatever the form says: the id it submitted only counts when it is one of
+ * the search results for the typed postal code and kecamatan (an id picked in the search always is), else the first such
+ * result is used (no JavaScript, or typed by hand). Undefined when the search is unavailable and no id came (flat rates
+ * apply), null when it works and nothing matches.
  */
-async function destinationFor(postalCode: string, district: string): Promise<string | null | undefined> {
-  const found = await searchDestinations(postalCode)
-  if (!found) return undefined
-  return found.find((d) => d.postalCode === postalCode && placeName(d.district) === placeName(district))?.id ?? null
+async function destinationFor(postalCode: string, district: string, submittedId?: string): Promise<string | null | undefined> {
+  return matchDestination(await searchDestinations(postalCode), { postalCode, district }, submittedId)
 }
 
 /** Step 1: contact, address and courier, saved on the bag. Never takes a price: the server quotes the chosen service. */
@@ -108,12 +108,8 @@ export async function saveCheckout(input: FormData | Record<string, unknown>): P
 
   const { shipping, ...details } = parsed.data
   const [courier, service] = shipping.split('|')
-  let destinationId = details.destinationId
-  if (!destinationId) {
-    const found = await destinationFor(details.postalCode, details.district)
-    if (found === null) return { ok: false, message: NOT_FOUND, field: 'district' }
-    destinationId = found
-  }
+  const destinationId = await destinationFor(details.postalCode, details.district, details.destinationId)
+  if (destinationId === null) return { ok: false, message: NOT_FOUND, field: 'district' }
   try {
     await saveCheckoutDetails(cart.id, { ...details, courier, service, destinationId })
   } catch (e) {
@@ -137,17 +133,24 @@ async function readAttribution(): Promise<Record<string, string>> {
  * Step 2: turns the bag into an order and charges it. `redirect` is /bayar/<number>?t=<token> for
  * QRIS / VA / e-wallet (and when the charge failed, so the customer can pick another method), or the
  * Midtrans Snap page for card and PayLater.
+ * `expectedTotalIdr` is the total the pay page showed: a staleness check only, never a price. The order is created
+ * only when the server's own total is that amount, so what is charged is what the customer saw.
  */
-export async function placeOrder(method: string): Promise<PayResult> {
+export async function placeOrder(method: string, expectedTotalIdr: number): Promise<PayResult> {
   if (!isPaymentMethod(method)) return { ok: false, message: 'Pilih cara bayar dulu.' }
+  if (!Number.isSafeInteger(expectedTotalIdr) || expectedTotalIdr <= 0) return { ok: false, message: 'Total pesananmu belum bisa dipastikan. Muat ulang halaman ini.' }
   const cartId = await bagId()
   if (!cartId) return { ok: false, message: MESSAGES.empty_cart }
   let placed
   try {
-    placed = await createOrderFromCart({ cartId, method, provider: gateway().provider, attribution: await readAttribution() })
+    placed = await createOrderFromCart({ cartId, method, provider: gateway().provider, expectedTotalIdr, attribution: await readAttribution() })
   } catch (e) {
-    // The courier price changed or the service went away since step 1: back there to pick again (nothing was charged).
-    if (e instanceof OrderError && e.code === 'courier_unavailable') return { ok: true, redirect: '/checkout?kurir=berubah' }
+    if (e instanceof OrderError) {
+      // The chosen service isn't offered any more, or the bag or address changed since step 1: back there (nothing was held or charged).
+      if (e.code === 'courier_unavailable') return { ok: true, redirect: '/checkout?kurir=berubah' }
+      // A re-quoted fee, a new price or voucher: the total differs from the one shown, so show the pay step again.
+      if (e.code === 'total_changed') return { ok: true, redirect: '/checkout/bayar?total=berubah' }
+    }
     return orderFailure(e)
   }
   // No revalidatePath here: re-rendering /checkout/bayar with the now-empty bag would redirect to

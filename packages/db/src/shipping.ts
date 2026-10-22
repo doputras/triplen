@@ -105,6 +105,22 @@ export function parseCosts(json: unknown): ShippingOption[] {
     .sort((a, b) => a.feeIdr - b.feeIdr)
 }
 
+const placeName = (s: string) => s.toLowerCase().replace(/^\s*(kec\.?|kecamatan)\s+/, '').replace(/\s+/g, ' ').trim()
+
+/**
+ * The destination id for an address whose postal code was searched: among the results, those with the same postal code
+ * and kecamatan (case, "Kec." and spacing ignored). The submitted id stays when it is one of them; otherwise the first
+ * match wins, so a hidden field edited by hand can't buy another place's rate. null: the search worked and nothing
+ * matches. `found` null means the search is unavailable: the submitted id is kept as is (undefined without one) and
+ * quoting falls back to the flat rates.
+ */
+export function matchDestination(found: Destination[] | null, address: { postalCode: string; district: string }, submittedId?: string): string | null | undefined {
+  if (!found) return submittedId
+  const matches = found.filter((d) => d.postalCode === address.postalCode && placeName(d.district) === placeName(address.district))
+  if (!matches.length) return null
+  return matches.find((d) => d.id === submittedId)?.id ?? matches[0].id
+}
+
 const titleCase = (s: string) => s.toLowerCase().replace(/\b\p{L}/gu, (c) => c.toUpperCase())
 
 /** destination/domestic-destination → destinations. Accepts both field namings seen in the docs (province_name / province). */

@@ -13,16 +13,30 @@ import { payLabel } from './methods'
  * Step 2. Nothing exists yet: the order is created when the customer presses pay, so there is no QR or VA
  * number to show here. `recap` and `summary` are server-rendered slots for the left and right columns.
  */
-export function PaymentChoice({ totalIdr, windows, recap, summary }: { totalIdr: number; windows: Record<string, number>; recap: ReactNode; summary: ReactNode }) {
+export function PaymentChoice({
+  totalIdr,
+  notice,
+  windows,
+  recap,
+  summary,
+}: {
+  totalIdr: number
+  /** Shown on arrival: the total changed since the customer last looked. */
+  notice?: string
+  windows: Record<string, number>
+  recap: ReactNode
+  summary: ReactNode
+}) {
   const [method, setMethod] = useState<PaymentMethod>('qris')
   const [busy, setBusy] = useState(false)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useState<string | null>(notice ?? null)
 
   async function pay() {
     setBusy(true)
     setError(null)
     try {
-      const result = await placeOrder(method)
+      // The total shown is sent back so the server can refuse a different one; it never sets the price.
+      const result = await placeOrder(method, totalIdr)
       if (result.ok) {
         window.location.assign(result.redirect) // may be Midtrans' own page (card, PayLater), so a full navigation
         return

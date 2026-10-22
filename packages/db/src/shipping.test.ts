@@ -4,7 +4,7 @@ import { after, test } from 'node:test'
 import { like } from 'drizzle-orm'
 import { db } from './client'
 import { shippingCache } from './schema'
-import { etaLabel, parcelKg, parseCosts, parseDestinations, shippingOptions } from './shipping'
+import { etaLabel, matchDestination, parcelKg, parseCosts, parseDestinations, shippingOptions, type Destination } from './shipping'
 import { mockFetch, quoteShipping, rajaOngkir, searchDestinations, type RajaOngkir } from './shipping-rates'
 
 // Rates run against the dev database (the cache) and the built-in mock: no network.
@@ -80,6 +80,22 @@ test('parseDestinations: both field namings, kecamatan as district', () => {
   assert.deepEqual(a, { id: '17473', label: 'CIATEUL, REGOL, BANDUNG, JAWA BARAT, 40252', district: 'Regol', city: 'Bandung', province: 'Jawa Barat', postalCode: '40252' })
   assert.equal(b.label, 'GUBENG, GUBENG, SURABAYA, JAWA TIMUR, 60281')
   assert.equal(b.city, 'Surabaya')
+})
+
+test('matchDestination: the submitted id must belong to the typed postal code and kecamatan', () => {
+  const at = (id: string, district: string, postalCode: string): Destination => ({ id, label: id, district, city: 'Bandung', province: 'Jawa Barat', postalCode })
+  const found = [at('a', 'Regol', '40252'), at('b', 'Regol', '40252'), at('c', 'Lengkong', '40262'), at('d', 'Regol', '40253')]
+  const regol = { postalCode: '40252', district: 'Regol' }
+  assert.equal(matchDestination(found, regol, 'b'), 'b', 'an id among the matches is kept')
+  assert.equal(matchDestination(found, regol, 'c'), 'a', "another kecamatan's id is replaced by the match")
+  assert.equal(matchDestination(found, regol, 'd'), 'a', "another postal code's id is replaced by the match")
+  assert.equal(matchDestination(found, regol, 'not-a-destination'), 'a')
+  assert.equal(matchDestination(found, regol), 'a', 'no id submitted: the first match')
+  assert.equal(matchDestination(found, { postalCode: '40252', district: 'Cicendo' }, 'a'), null, 'no match, even with an id that exists')
+  assert.equal(matchDestination([], regol, 'a'), null)
+  assert.equal(matchDestination([at('x', 'REGOL', '40252')], { postalCode: '40252', district: 'Kec.  regol ' }), 'x', 'Kec., case and spacing are ignored')
+  assert.equal(matchDestination(null, regol, 'whatever'), 'whatever', 'search unavailable: the submitted id is kept')
+  assert.equal(matchDestination(null, regol), undefined)
 })
 
 test('quoteShipping: live rates with GoSend first around Bandung, cached for 24 hours', async () => {
