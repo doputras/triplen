@@ -9,6 +9,7 @@ import { formatIDRShort, formatNumber } from '@/components/admin/format'
 import { coverDays, restockPlan, restockTip } from '@/components/inventory/insights'
 import { ProductDetail } from '@/components/inventory/ProductDetail'
 import { ProductionPanel, RawMaterialsPanel } from '@/components/inventory/ProductionPanels'
+import { ProdukTabs } from '@/components/inventory/ProdukTabs'
 import { StockMatrix } from '@/components/inventory/StockMatrix'
 import { RESTOCK_BELOW } from '@/components/inventory/stock'
 import { PageHeader } from '@/components/shell/PageHeader'
@@ -74,6 +75,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
           ) : undefined
         }
       />
+      <ProdukTabs current="stok" />
 
       <KpiGrid cols={showMoney ? 5 : 4} label="Ringkasan stok">
         {showMoney && <KpiCard label="Nilai persediaan" value={formatIDRShort(inventoryValue)} sub="harga pokok, rata-rata" />}
