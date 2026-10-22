@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Marketing &amp; Meta Ads</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+table{border-collapse:collapse;width:100%}
+.side{flex:0 0 248px;background:#3b1730}
+.topm{display:none}
+.k6{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}
+@media (max-width:1180px){.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.c3{grid-template-columns:repeat(1,minmax(0,1fr))}.span2{grid-column:auto}}
+@media (max-width:860px){.side{display:none}.topm{display:flex}}
+@media (max-width:560px){.k6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #f6f1e8">
+<div class="side"><dc-import name="AdminNav" active="marketing" hint-size="248px,980px"></dc-import></div>
+<main style="flex: 1 1 0; min-width: 0">
+<div class="topm" style="height: 56px; padding: 0 12px; align-items: center; justify-content: space-between; background: #3b1730; color: #f6f1e8"><button aria-label="Menu" style="width: 44px; height: 44px; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button><img src="/_blob/32ebade7375c8ca6ff73e66df86716fd" alt="TripleN Studio" style="height: 28px; width: auto"><span style="width: 44px"></span></div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div class="eyebrow" style="color: #665966; margin-bottom: 6px">Pertumbuhan</div><h1 class="serif" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 380">Marketing &amp; <span style="font-style: italic">Meta Ads</span></h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center">
+<div style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; border-radius: 4px; background: #fffcf6; box-shadow: inset 0 0 0 1px #ddd2c0; font-size: 13px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #2c6577"></span><span><strong>Meta Business</strong> · Ad account ••••4821</span><span style="color: #665966">sinkron 5 mnt lalu</span></div>
+<button style="height: 40px; padding: 0 12px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #8c7f6f; color: #2a2030; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 6px">1–19 Okt 2026<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+<a href="#" style="height: 40px; padding: 0 14px; border-radius: 4px; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; text-decoration: none; box-shadow: inset 0 0 0 3px #5b2648, inset 0 0 0 4.5px rgba(251,245,236,0.42)">Buka Ads Manager<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+</div>
+
+<div class="k6">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="6">
+<div style="padding: 14px 16px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<div style="font-size: 12px; color: #665966">{{ k.label }}</div>
+<div class="tnum" style="font-size: 21px; line-height: 28px; font-weight: 600">{{ k.value }}</div>
+<div class="tnum" style="font-size: 12px; color: #665966">{{ k.sub }}</div>
+</div>
+</sc-for>
+</div>
+
+<div class="c3">
+<section class="span2" aria-labelledby="fun" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 16px"><div><h2 id="fun" style="margin: 0; font-size: 15px; font-weight: 600">Dari iklan sampai bayar</h2><div style="font-size: 13px; color: #665966">Meta Pixel + Conversions API, dicocokkan dengan pembayaran Midtrans</div></div><span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 2px; background: #dcebef; color: #2c6577; align-self: flex-start">Kualitas pencocokan 7,8/10</span></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ funnel }}" as="f" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 150px 1fr 120px; gap: 12px; align-items: center">
+<span style="font-size: 13px; font-weight: 600">{{ f.label }}</span>
+<div style="height: 28px; border-radius: 2px; background: #f6f1e8; position: relative"><div style="height: 28px; border-radius: 2px; background: #5b2648; opacity: {{ f.op }}; width: {{ f.w }}%"></div></div>
+<span class="tnum" style="font-size: 13px; text-align: right"><strong>{{ f.n }}</strong> <span style="color: #665966">{{ f.rate }}</span></span>
+</div>
+</sc-for>
+</div>
+<p style="margin: 14px 0 0; font-size: 13px; line-height: 20px; color: #665966">Paling banyak hilang di <strong style="color: #2a2030">checkout ke bayar</strong> (37%). Sejak QRIS jadi pilihan utama, angka ini turun dari 46%.</p>
+</section>
+
+<section aria-labelledby="sr" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<h2 id="sr" style="margin: 0 0 4px; font-size: 15px; font-weight: 600">Biaya iklan vs pendapatan</h2>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #665966; margin-bottom: 10px"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #d6bccb"></span>Biaya</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #5b2648"></span>Pendapatan</span></div>
+<svg viewBox="0 0 300 200" width="100%" role="img" aria-label="Pendapatan mingguan dari iklan sekitar empat kali biaya iklan" style="display: block">
+<line x1="0" x2="300" y1="170" y2="170" stroke="#ddd2c0"></line>
+<sc-for list="{{ weeks }}" as="w" hint-placeholder-count="3">
+<rect x="{{ w.x1 }}" y="{{ w.sy }}" width="22" height="{{ w.sh }}" fill="#d6bccb" rx="2"></rect>
+<rect x="{{ w.x2 }}" y="{{ w.ry }}" width="22" height="{{ w.rh }}" fill="#5b2648" rx="2"></rect>
+<text x="{{ w.lx }}" y="188" text-anchor="middle" font-size="11" fill="#665966" font-family="Plus Jakarta Sans">{{ w.t }}</text>
+<text x="{{ w.x2c }}" y="{{ w.ty }}" text-anchor="middle" font-size="10" font-weight="600" fill="#2a2030" font-family="Plus Jakarta Sans">{{ w.roas }}</text>
+</sc-for>
+</svg>
+</section>
+</div>
+
+<section aria-labelledby="camp" style="background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; flex-wrap: wrap; gap: 10px"><h2 id="camp" style="margin: 0; font-size: 15px; font-weight: 600">Kampanye</h2><span style="font-size: 13px; color: #665966">Jeda dan lanjutkan langsung dari sini, perubahan dikirim ke Meta.</span></div>
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 920px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966; background: #f6f1e8"><th scope="col" style="padding: 10px 20px; font-weight: 600">Kampanye</th><th scope="col" style="padding: 10px 8px; font-weight: 600">Status</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Budget/hari</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Biaya</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Hasil</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Biaya/hasil</th><th scope="col" style="padding: 10px 20px 10px 8px; font-weight: 600; text-align: right">ROAS</th></tr></thead>
+<tbody>
+<sc-for list="{{ camps }}" as="c" hint-placeholder-count="5">
+<tr style="border-top: 1px solid #ddd2c0">
+<td style="padding: 12px 20px"><div style="font-weight: 600; font-size: 14px">{{ c.name }}</div><div style="color: #665966">{{ c.goal }}</div></td>
+<td style="padding: 12px 8px"><button onClick="{{ c.toggle }}" role="switch" aria-checked="{{ c.on }}" aria-label="{{ c.aria }}" style="display: flex; align-items: center; gap: 8px; height: 32px; padding: 0 10px 0 4px; border-radius: 9999px; border: 0; font-size: 12px; font-weight: 600; {{ c.pill }}"><span style="width: 24px; height: 24px; border-radius: 9999px; display: flex; align-items: center; justify-content: center; {{ c.knob }}"><sc-if value="{{ c.active }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if><sc-if value="{{ c.paused }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 6v12M15 6v12"></path></svg></sc-if></span>{{ c.status }}</button></td>
+<td style="padding: 12px 8px; text-align: right">{{ c.budget }}</td>
+<td style="padding: 12px 8px; text-align: right">{{ c.spend }}</td>
+<td style="padding: 12px 8px; text-align: right">{{ c.result }}</td>
+<td style="padding: 12px 8px; text-align: right">{{ c.cpr }}</td>
+<td style="padding: 12px 20px 12px 8px; text-align: right"><span style="font-weight: 600; padding: 2px 8px; border-radius: 2px; {{ c.roasStyle }}">{{ c.roas }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<div class="c3">
+<section class="span2" aria-labelledby="cr" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<h2 id="cr" style="margin: 0 0 14px; font-size: 15px; font-weight: 600">Materi iklan terbaik</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px">
+<sc-for list="{{ ads }}" as="a" hint-placeholder-count="3">
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="position: relative"><img src="{{ a.img }}" alt="" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 4px; background: #ece3d4"><sc-if value="{{ a.top }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; top: 8px; left: 8px; padding: 1px 8px; border-radius: 2px; background: #f3e8cc; color: #7a5c16; font-size: 11px; line-height: 18px; font-weight: 600">Terbaik</span></sc-if></div>
+<figcaption style="font-size: 13px; line-height: 19px"><div style="font-weight: 600">{{ a.hook }}</div><div class="tnum" style="color: #665966">CTR {{ a.ctr }} · ROAS {{ a.roas }}</div></figcaption>
+</figure>
+</sc-for>
+</div>
+</section>
+<section aria-labelledby="aud" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; display: flex; flex-direction: column; gap: 4px">
+<h2 id="aud" style="margin: 0 0 8px; font-size: 15px; font-weight: 600">Audiens dari CRM</h2>
+<sc-for list="{{ auds }}" as="u" hint-placeholder-count="4">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #ddd2c0"><span><span style="display: block; font-weight: 600; font-size: 13px">{{ u.name }}</span><span class="tnum" style="display: block; font-size: 12px; color: #665966">{{ u.size }}</span></span><span style="font-size: 12px; font-weight: 600; padding: 2px 8px; border-radius: 2px; {{ u.style }}">{{ u.state }}</span></div>
+</sc-for>
+<button style="margin-top: auto; height: 40px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 13px; font-weight: 600">Sinkronkan segmen baru</button>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1760}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { off: { 2: true } }; }
+  renderVals() {
+    const off = this.state.off;
+    const F = [['Tayangan', 345200, ''], ['Klik ke situs', 6560, '1,9%'], ['Tambah ke keranjang', 1120, '17%'], ['Mulai checkout', 486, '43%'], ['Bayar', 305, '63%']];
+    const fmt = (n) => n.toLocaleString('id-ID');
+    const W = [['Mg 1', 2.1, 8.6], ['Mg 2', 3.4, 15.2], ['Mg 3', 4.3, 17.4]];
+    const H = (v) => v / 18 * 150;
+    const roasStyle = (r) => r >= 4 ? 'background:#dcebef;color:#2c6577' : r >= 2.5 ? 'background:#ece3d4;color:#2a2030' : 'background:#f6dfe0;color:#a3262f';
+    const camps = [
+      { name: 'Rest, refined. · Prospecting', goal: 'Penjualan · Advantage+ audience', budget: 'Rp 150.000', spend: 'Rp 2,85 jt', result: '84 pembelian', cpr: 'Rp 33.900', r: 4.6 },
+      { name: 'Gingham Edit · Formulir lead', goal: 'Leads · formulir instan', budget: 'Rp 100.000', spend: 'Rp 1,86 jt', result: '251 leads', cpr: 'Rp 7.400', r: 3.1 },
+      { name: 'Kado Ibu · Click-to-WhatsApp', goal: 'Pesan · WhatsApp', budget: 'Rp 75.000', spend: 'Rp 1,12 jt', result: '96 chat', cpr: 'Rp 11.700', r: 2.2 },
+      { name: 'Retargeting · lihat produk 14 hari', goal: 'Penjualan · katalog', budget: 'Rp 80.000', spend: 'Rp 1,52 jt', result: '71 pembelian', cpr: 'Rp 21.400', r: 6.8 },
+      { name: 'Advantage+ Catalog · Semua set', goal: 'Penjualan · katalog dinamis', budget: 'Rp 130.000', spend: 'Rp 2,47 jt', result: '58 pembelian', cpr: 'Rp 42.600', r: 3.4 }
+    ];
+    return {
+      kpis: [
+        { label: 'Biaya iklan', value: 'Rp 9,8 jt', sub: 'dari budget Rp 12 jt' },
+        { label: 'Pendapatan dari iklan', value: 'Rp 41,2 jt', sub: 'atribusi 7 hari klik' },
+        { label: 'ROAS', value: '4,2×', sub: 'bulan lalu 4,5×' },
+        { label: 'Biaya per pembelian', value: 'Rp 32.100', sub: '305 pembelian' },
+        { label: 'CTR tautan', value: '1,9%', sub: 'rata-rata akun 1,4%' },
+        { label: 'CPM', value: 'Rp 28.400', sub: 'per 1.000 tayangan' }
+      ],
+      funnel: F.map(([label, n, rate], i) => ({ label, n: fmt(n), rate, w: Math.max(4, Math.round(Math.pow(n / F[0][1], 0.32) * 100)), op: (1 - i * 0.14).toFixed(2) })),
+      weeks: W.map(([t, s, r], i) => {
+        const x = 30 + i * 92;
+        return { t, x1: x, x2: x + 26, lx: x + 24, x2c: x + 37, sy: 170 - H(s), sh: H(s), ry: 170 - H(r), rh: H(r), ty: 170 - H(r) - 6, roas: (r / s).toFixed(1).replace('.', ',') + '×' };
+      }),
+      camps: camps.map((c, i) => {
+        const on = !off[i];
+        return { ...c, roas: c.r.toFixed(1).replace('.', ',') + '×', roasStyle: roasStyle(c.r), on: on ? 'true' : 'false', active: on, paused: !on,
+          status: on ? 'Aktif' : 'Dijeda', aria: (on ? 'Jeda ' : 'Lanjutkan ') + c.name,
+          pill: on ? 'background:#dcebef;color:#2c6577' : 'background:#ece3d4;color:#665966',
+          knob: on ? 'background:#2c6577;color:#fbf5ec' : 'background:#fffcf6;color:#665966;box-shadow:inset 0 0 0 1.5px #8c7f6f',
+          toggle: () => { const n = { ...off }; n[i] = on; this.setState({ off: n }); } };
+      }),
+      ads: [
+        { img: '/_blob/30d1ec2ab6f801f593b843f1cb497583', hook: '"Rest, refined." · video 9 detik', ctr: '2,6%', roas: '5,1×', top: true },
+        { img: '/_blob/b1a72cc8a89456dd01729fd72628b70b', hook: 'Detail ric-rac · carousel', ctr: '2,1%', roas: '4,4×', top: false },
+        { img: '/_blob/b540e18436471bea3adceb8b2769dc6a', hook: 'Plum Satin untuk kado', ctr: '1,7%', roas: '3,8×', top: false }
+      ],
+      auds: [
+        { name: 'VIP + Loyal (lookalike 1%)', size: '438 orang → 2,1 jt jangkauan', state: 'Tersinkron', style: 'background:#dcebef;color:#2c6577' },
+        { name: 'Berisiko pergi, 90 hari', size: '86 orang', state: 'Tersinkron', style: 'background:#dcebef;color:#2c6577' },
+        { name: 'Minta dikabari stok XL', size: '14 orang', state: 'Baru', style: 'background:#f3e8cc;color:#7a5c16' },
+        { name: 'Pembeli kado', size: '73 orang', state: 'Belum dipakai', style: 'background:#ece3d4;color:#2a2030' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

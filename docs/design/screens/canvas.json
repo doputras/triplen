@@ -1,0 +1,70 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Admin-Accounting.dc.html": { "expand": "fill", "h": 1500, "is_interactive": true, "page": "admin", "title": "Admin · Akuntansi", "w": 1440, "x": 7600, "y": 0 },
+    "Admin-CRM.dc.html": { "expand": "fill", "h": 1400, "is_interactive": true, "page": "admin", "title": "Admin · Pelanggan (CRM)", "w": 1440, "x": 1520, "y": 0 },
+    "Admin-Finance.dc.html": { "expand": "fill", "h": 1640, "page": "admin", "title": "Admin · Keuangan", "w": 1440, "x": 6080, "y": 0 },
+    "Admin-Inventory.dc.html": { "expand": "fill", "h": 1640, "is_interactive": true, "page": "admin", "title": "Admin · Produk & stok", "w": 1440, "x": 9120, "y": 0 },
+    "Admin-Leads.dc.html": { "expand": "fill", "h": 1340, "page": "admin", "title": "Admin · Leads", "w": 1440, "x": 3040, "y": 0 },
+    "Admin-Marketing.dc.html": { "expand": "fill", "h": 1760, "is_interactive": true, "page": "admin", "title": "Admin · Marketing & Meta Ads", "w": 1440, "x": 4560, "y": 0 },
+    "Admin-Mobile-Lead.dc.html": { "h": 1240, "page": "admin", "title": "Admin · Lead detail (mobile)", "w": 390, "x": 810, "y": 2280 },
+    "Admin-Mobile.dc.html": { "h": 1700, "page": "admin", "title": "Admin · Ringkasan (mobile)", "w": 390, "x": 340, "y": 2280 },
+    "Admin-Overview.dc.html": { "expand": "fill", "h": 1640, "page": "admin", "title": "Admin · Ringkasan", "w": 1440, "x": 0, "y": 0 },
+    "AdminNav.dc.html": { "h": 980, "page": "admin", "title": "Admin · Sidebar (component)", "w": 260, "x": 0, "y": 2280 },
+    "Main.dc.html": { "expand": "fill", "h": 3400, "is_interactive": true, "page": "store", "title": "Store · Home (desktop, responsive)", "w": 1440, "x": 0, "y": 3820 },
+    "Store-Bag-Mobile.dc.html": { "h": 1300, "is_interactive": true, "page": "store", "title": "Store · Bag", "w": 390, "x": 1880, "y": 0 },
+    "Store-Checkout-Mobile.dc.html": { "h": 1620, "is_interactive": true, "page": "store", "title": "Checkout · Address & shipping", "w": 390, "x": 2350, "y": 0 },
+    "Store-Collection-Mobile.dc.html": { "h": 1500, "is_interactive": true, "page": "store", "title": "Store · Collection", "w": 390, "x": 940, "y": 0 },
+    "Store-Home-Mobile.dc.html": { "h": 3400, "is_interactive": true, "page": "store", "title": "Store · Home", "w": 390, "x": 0, "y": 0 },
+    "Store-Home-Night.dc.html": { "h": 2000, "page": "store", "title": "Store · Night theme", "w": 390, "x": 470, "y": 0 },
+    "Store-Pay-QRIS-Mobile.dc.html": { "h": 1300, "is_interactive": true, "page": "store", "title": "Payment · QRIS", "w": 390, "x": 3290, "y": 0 },
+    "Store-Pay-VA-Mobile.dc.html": { "h": 1400, "is_interactive": true, "page": "store", "title": "Payment · Virtual Account", "w": 390, "x": 3760, "y": 0 },
+    "Store-Payment-Desktop.dc.html": { "expand": "fill", "h": 1300, "is_interactive": true, "page": "store", "title": "Checkout · Payment (desktop)", "w": 1440, "x": 3040, "y": 3820 },
+    "Store-Payment-Mobile.dc.html": { "h": 1700, "is_interactive": true, "page": "store", "title": "Checkout · Payment method", "w": 390, "x": 2820, "y": 0 },
+    "Store-Product-Desktop.dc.html": { "expand": "fill", "h": 1900, "is_interactive": true, "page": "store", "title": "Store · Product (desktop)", "w": 1440, "x": 1520, "y": 3820 },
+    "Store-Product-Mobile.dc.html": { "h": 2200, "is_interactive": true, "page": "store", "title": "Store · Product", "w": 390, "x": 1410, "y": 0 },
+    "Store-Success-Mobile.dc.html": { "h": 1240, "is_interactive": true, "page": "store", "title": "Payment · Confirmed", "w": 390, "x": 4230, "y": 0 }
+  },
+  "createdOnFiles": { "at": "2026-10-19T13:20:00Z", "v": 1 },
+  "designSystems": [
+    { "artifact": "https://claude.ai/artifact/VZ4TAR7kswTwkVE5bj2mAK", "copiedAt": "2026-10-19T13:20:00Z", "namespace": "triplen", "title": "TripleN", "version": "1792413364-cf99" }
+  ],
+  "launch": { "page": "store", "view": "canvas" },
+  "notes": {
+    "adminDesktop": { "kind": "title1", "maxW": 8000, "page": "admin", "text": "Admin · CRM, leads, Meta Ads, finance, accounting & inventory", "w": 240, "x": 0, "y": -300 },
+    "adminMobile": { "kind": "title1", "maxW": 1200, "page": "admin", "text": "Admin · on the phone", "w": 240, "x": 0, "y": 1980 },
+    "storeDesktop": { "kind": "title1", "maxW": 4480, "page": "store", "text": "Store · desktop", "w": 240, "x": 0, "y": 3520 },
+    "storeMobile": { "kind": "title1", "maxW": 4620, "page": "store", "text": "Store · mobile flow, browse → bag → pay", "w": 240, "x": 0, "y": -300 }
+  },
+  "order": [
+    "Main.dc.html",
+    "Store-Home-Mobile.dc.html",
+    "Store-Home-Night.dc.html",
+    "Store-Collection-Mobile.dc.html",
+    "Store-Product-Mobile.dc.html",
+    "Store-Bag-Mobile.dc.html",
+    "Store-Checkout-Mobile.dc.html",
+    "Store-Payment-Mobile.dc.html",
+    "Store-Pay-QRIS-Mobile.dc.html",
+    "Store-Pay-VA-Mobile.dc.html",
+    "Store-Success-Mobile.dc.html",
+    "Store-Product-Desktop.dc.html",
+    "Store-Payment-Desktop.dc.html",
+    "AdminNav.dc.html",
+    "Admin-Overview.dc.html",
+    "Admin-CRM.dc.html",
+    "Admin-Leads.dc.html",
+    "Admin-Marketing.dc.html",
+    "Admin-Finance.dc.html",
+    "Admin-Accounting.dc.html",
+    "Admin-Inventory.dc.html",
+    "Admin-Mobile.dc.html",
+    "Admin-Mobile-Lead.dc.html"
+  ],
+  "pages": [
+    { "id": "store", "name": "Store" },
+    { "id": "admin", "name": "Admin" }
+  ],
+  "title": "TripleN Store & Admin"
+}

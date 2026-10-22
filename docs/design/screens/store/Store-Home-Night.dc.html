@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN · Mode malam</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#1b1620;color:#f3ece2;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#dcaac7}a:hover{color:#f3ece2}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #1b1620,0 0 0 4px #dcaac7}
+.noscroll::-webkit-scrollbar{display:none}
+.lcard{transition:transform 360ms cubic-bezier(.2,.7,.2,1),filter 360ms}
+@media (prefers-reduced-motion:reduce){.lcard{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 2000px; overflow: hidden; background: #1b1620; color: #f3ece2; position: relative">
+
+<section aria-label="Pembuka" style="position: relative; overflow: hidden; background: #1b1620">
+<video ref="{{ vref }}" autoPlay="{{ yes }}" muted="{{ yes }}" loop="{{ yes }}" playsInline="{{ yes }}" preload="metadata" poster="/_blob/97ecb2fad31bea65a30a25be54594a98" aria-hidden="true" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><source src="/_blob/9b85a941e9ad49576891acfc80d8a3f7" type="video/mp4"></video>
+<div aria-hidden="true" style="position: absolute; inset: 0; background: rgba(27, 22, 32, 0.76)"></div>
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 110px; background: linear-gradient(rgba(27,22,32,0), #1b1620)"></div>
+<div style="position: relative; z-index: 1">
+<header style="height: 60px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #3d3442">
+<button aria-label="Buka menu" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: #f3ece2"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button>
+<img src="/_blob/e209980eb06d2011a0f9d4f12c7fe856" alt="TripleN" style="height: 34px; width: auto">
+<div style="display: flex">
+<a href="Store-Home-Mobile.dc.html" aria-label="Kembali ke mode siang" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #d4b260"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"></path></svg></a>
+<a href="Store-Bag-Mobile.dc.html" aria-label="Keranjang, {{ bag }} barang" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #f3ece2"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="tnum" style="position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; border-radius: 9999px; background: #dcaac7; color: #1b1620; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center">{{ bag }}</span></a>
+</div>
+</header>
+<div style="padding: 30px 22px 0; text-align: center; position: relative">
+<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4b260" stroke-width="1.5" stroke-linejoin="round" style="position: absolute; right: 44px; top: 24px"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"></path></svg>
+<div class="eyebrow" style="color: #b8acb6">Selamat malam</div>
+<h1 style="margin: 12px 0 0; display: flex; justify-content: center; align-items: baseline; gap: 8px"><span style="font-size: 40px; line-height: 42px; font-weight: 700; letter-spacing: -0.03em">Sleep</span><span class="serif" style="font-size: 44px; line-height: 42px; font-style: italic; font-weight: 340; color: #dcaac7">well.</span></h1>
+<p style="margin: 12px 0 0; font-size: 14px; line-height: 22px; color: #b8acb6">Layar diredupkan supaya mata tetap santai. Keranjangmu tersimpan sampai pagi.</p>
+</div>
+<div class="noscroll" role="radiogroup" aria-label="Set untuk malam ini" style="display: flex; overflow-x: auto; scroll-snap-type: x mandatory; padding: 40px 0 132px 104px">
+<sc-for list="{{ fan }}" as="f" hint-placeholder-count="5">
+<button class="lcard" role="radio" aria-checked="{{ f.sel }}" aria-label="{{ f.name }}, {{ f.price }}" onClick="{{ f.pick }}" style="flex: 0 0 182px; height: 312px; margin-right: -38px; padding: 0; border: 0; background: transparent; position: relative; text-align: center; scroll-snap-align: center; {{ f.pose }}">
+<span style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; box-sizing: border-box; padding: 15px 15px 26px; background: #241e29; border-radius: 3px 3px 0 0; -webkit-mask: radial-gradient(5px at 50% 100%, #0000 96%, #000) 50% / 12px 100%; mask: radial-gradient(5px at 50% 100%, #0000 96%, #000) 50% / 12px 100%">
+<span aria-hidden="true" style="position: absolute; top: 7px; left: 7px; right: 7px; bottom: 14px; border-radius: 2px; box-shadow: inset 0 0 0 1px {{ f.frame }}; pointer-events: none"></span>
+<span aria-hidden="true" style="position: absolute; left: 7px; right: 7px; bottom: 10px; height: 0; border-top: 1px dotted {{ f.frame }}"></span>
+<span style="display: block; width: 100%; height: 176px; border-radius: 999px 999px 3px 3px; overflow: hidden; background: #2e2633; box-shadow: 0 0 0 3px #241e29, 0 0 0 4px #d4b260"><img src="{{ f.img }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></span>
+<span class="serif tnum" style="margin-top: 13px; font-size: 11px; line-height: 14px; font-style: italic; color: #e2c47e">N° {{ f.no }}</span>
+<span class="serif" style="display: block; max-width: 100%; margin-top: 3px; font-size: 15px; line-height: 20px; font-weight: 420; color: #f3ece2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ f.name }}</span>
+<span aria-hidden="true" style="display: block; width: 18px; height: 1px; background: #d4b260; margin: 7px 0 6px"></span>
+<span class="tnum" style="font-size: 11px; line-height: 14px; font-weight: 600; letter-spacing: 0.12em; color: #f3ece2">{{ f.price }}</span>
+</span>
+</button>
+</sc-for>
+<span aria-hidden="true" style="flex: 0 0 140px"></span>
+</div>
+</div>
+</section>
+
+<section aria-live="polite" aria-label="Set yang dibuka" style="margin: -104px 14px 0; position: relative; z-index: 2; padding: 18px; background: #241e29; border-radius: 10px; box-shadow: inset 0 0 0 6px #241e29, inset 0 0 0 7px #3d3442, 0 20px 40px -24px #000000cc; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; gap: 12px">
+<img src="{{ cur.img }}" alt="{{ cur.name }}" style="flex: 0 0 112px; height: 140px; object-fit: cover; border-radius: 6px; background: #2e2633">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+<div style="display: flex; justify-content: space-between; align-items: center"><span class="eyebrow" style="color: #b8acb6; font-size: 10px">Untuk malam ini</span><sc-if value="{{ cur.isLimited }}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 2px; background: #3a3020; color: #e2c47e; font-size: 11px; line-height: 16px; font-weight: 600">Limited</span></sc-if></div>
+<div class="serif" style="font-size: 22px; line-height: 26px; font-weight: 420">{{ cur.name }}</div>
+<div style="font-size: 12px; line-height: 18px; color: #b8acb6">{{ cur.inside }}</div>
+<div class="tnum" style="font-size: 17px; font-weight: 600; margin-top: auto">{{ cur.price }}</div>
+</div>
+</div>
+<p style="margin: 0; font-size: 14px; line-height: 22px; color: #f3ece2">{{ cur.desc }}</p>
+<div role="radiogroup" aria-label="Ukuran" style="display: flex; gap: 5px"><sc-for list="{{ sizes }}" as="z" hint-placeholder-count="5"><button role="radio" aria-checked="{{ z.sel }}" onClick="{{ z.pick }}" style="flex: 1; height: 44px; border-radius: 4px; border: 0; font-size: 13px; font-weight: 600; {{ z.style }}">{{ z.l }}</button></sc-for></div>
+<button onClick="{{ add }}" style="height: 52px; border-radius: 4px; border: 0; font-size: 15px; font-weight: 600; {{ addStyle }}">{{ addLabel }}</button>
+</section>
+
+<section aria-labelledby="n-more" style="padding: 44px 16px 0">
+<h2 id="n-more" class="serif" style="margin: 0 0 4px; font-size: 22px; line-height: 28px; font-weight: 420">Yang masih kamu pikirkan</h2>
+<p style="margin: 0 0 16px; font-size: 13px; color: #b8acb6">Dari yang terakhir kamu lihat.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 12px">
+<sc-for list="{{ recent }}" as="p" hint-placeholder-count="4">
+<a href="Store-Product-Mobile.dc.html" style="display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: #f3ece2; min-width: 0">
+<span style="position: relative; display: block; border-radius: 10px; overflow: hidden; background: #2e2633"><img src="{{ p.img }}" alt="{{ p.name }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; opacity: 0.92"><span class="serif tnum" style="position: absolute; top: 8px; left: 8px; padding: 1px 8px; border-radius: 9999px; background: rgba(36,30,41,0.92); font-size: 11px; font-style: italic; color: #e2c47e">No. {{ p.no }}</span></span>
+<span class="serif" style="font-size: 16px; line-height: 21px; font-weight: 450">{{ p.name }}</span>
+<span class="tnum" style="font-size: 14px; font-weight: 600">{{ p.price }}</span>
+</a>
+</sc-for>
+</div>
+</section>
+
+<section style="margin: 36px 16px 0; padding: 18px; border-radius: 10px; background: #4b2441; display: flex; gap: 14px; align-items: flex-start">
+<img src="/_blob/e209980eb06d2011a0f9d4f12c7fe856" alt="" style="width: 30px; height: auto; flex: 0 0 auto">
+<div><div style="font-weight: 600">Bungkus kado, gratis</div><div style="font-size: 14px; line-height: 21px; color: #f3ece2">Kotak plum dengan kartu tulisan tangan. Pilih saat checkout.</div></div>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2000}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { sel: 'satin', size: 'M', added: false }; }
+  renderVals() {
+    const I = { sky: '/_blob/b1a72cc8a89456dd01729fd72628b70b', cherry: '/_blob/2e22e15fdf3da54a8a9c6cd45161ae56', sage: '/_blob/e97dc3763b0c42b34bba4261151a3b4e', satin: '/_blob/b540e18436471bea3adceb8b2769dc6a', stripe: '/_blob/43038f78ade7878ac568e7069146ab6c', dress: '/_blob/a9226d9ce0480864db80f85ac1558506' };
+    const P = [
+      { id: 'sage', no: '03', name: 'Sage Gingham Set', p: 349000, img: I.sage, inside: 'Atasan panjang + celana panjang', desc: 'Hijau sage yang tenang, berlengan panjang untuk satu bab buku lagi.' },
+      { id: 'cherry', no: '02', name: 'Cherry Dot Set', p: 319000, img: I.cherry, inside: 'Atasan pendek + celana panjang', desc: 'Polkadot ceri dengan celana panjang bergaris.' },
+      { id: 'satin', no: '04', name: 'Plum Satin Set', p: 429000, img: I.satin, inside: 'Atasan panjang + celana panjang', desc: 'Satin yang jatuh lembut dengan piping krem. Sejuk di kulit, pas untuk malam hujan.', limited: true },
+      { id: 'stripe', no: '05', name: 'Blue Stripe Set', p: 319000, img: I.stripe, inside: 'Atasan pendek + celana panjang', desc: 'Garis ticking biru, rapi sampai pagi.' },
+      { id: 'dress', no: '06', name: 'Rose Paisley Dress', p: 299000, img: I.dress, inside: 'Satu dress tidur', desc: 'Dress longgar yang sejuk untuk kamar yang hangat.' }
+    ];
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const s = this.state;
+    if (!this.vref) this.vref = (el) => {
+      if (!el) return; el.muted = true;
+      const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) el.pause(); else { const pr = el.play(); if (pr && pr.catch) pr.catch(() => {}); }
+    };
+    const rot = [-4, -2, 0, 2, 4];
+    const c = P.find((p) => p.id === s.sel);
+    const on = 'background:#dcaac7;color:#1b1620', off = 'background:transparent;color:#f3ece2;box-shadow:inset 0 0 0 1.5px #85798a';
+    return {
+      yes: true, vref: this.vref, bag: s.added ? 3 : 2,
+      fan: P.map((p, i) => { const sel = s.sel === p.id; return { ...p, price: rp(p.p), sel: sel ? 'true' : 'false',
+        pose: sel ? 'transform:translateY(-22px) rotate(0deg);z-index:20;filter:drop-shadow(0 22px 20px rgba(0,0,0,.7))' : 'transform:rotate(' + rot[i] + 'deg) translateY(6px);z-index:' + (10 - Math.abs(2 - i)) + ';filter:drop-shadow(0 12px 12px rgba(0,0,0,.6))',
+        frame: sel ? '#d4b260' : '#3d3442', pick: () => this.setState({ sel: p.id, added: false }) }; }),
+      cur: { ...c, price: rp(c.p), isLimited: !!c.limited },
+      sizes: ['S', 'M', 'L', 'XL', 'XXL'].map((z) => ({ l: z, sel: s.size === z ? 'true' : 'false', style: s.size === z ? on : off, pick: () => this.setState({ size: z, added: false }) })),
+      add: () => this.setState({ added: true }),
+      addLabel: s.added ? 'Tersimpan di keranjang' : 'Tambah set ke keranjang',
+      addStyle: s.added ? 'background:#1d3540;color:#8fc6d6' : on,
+      recent: [P[0], P[1], P[3], P[4]].map((p) => ({ ...p, price: rp(p.p) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

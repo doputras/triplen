@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN · Sky Gingham Set</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+.noscroll::-webkit-scrollbar{display:none}
+table{border-collapse:collapse}
+</style>
+</helmet>
+<div style="width: 390px; height: 2200px; overflow: hidden; background: #f6f1e8; color: #2a2030; position: relative">
+
+<header style="height: 60px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between">
+<a href="Store-Collection-Mobile.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<div style="display: flex">
+<button aria-label="Simpan ke wishlist" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></button>
+<a href="Store-Bag-Mobile.dc.html" aria-label="Keranjang" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="tnum" style="position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; border-radius: 9999px; background: #5b2648; color: #fbf5ec; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center">{{ bagCount }}</span></a>
+</div>
+</header>
+
+<div style="padding: 0 16px">
+<div style="position: relative; border-radius: 10px; overflow: hidden; background: #ece3d4">
+<img src="{{ mainImg }}" alt="{{ patternName }} Set, foto produk" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; transition: opacity 200ms">
+<span class="tnum" style="position: absolute; right: 10px; bottom: 10px; padding: 2px 8px; border-radius: 9999px; background: rgba(255,252,246,0.92); font-size: 12px; font-weight: 600">{{ imgPos }} / 3</span>
+</div>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" aria-label="Foto {{ t.n }}" style="flex: 1; padding: 0; border: 0; border-radius: 4px; overflow: hidden; background: #ece3d4; height: 72px; {{ t.ring }}"><img src="{{ t.src }}" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"></button>
+</sc-for>
+</div>
+</div>
+
+<section style="padding: 24px 16px 0; display: flex; flex-direction: column; gap: 6px">
+<div class="eyebrow" style="color: #665966">Short Sleeve · Short Legs</div>
+<h1 class="serif" style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 420">{{ patternName }} Set</h1>
+<div style="display: flex; align-items: baseline; gap: 10px; margin-top: 4px"><span class="tnum" style="font-size: 20px; line-height: 28px; font-weight: 600">Rp 289.000</span><span style="font-size: 13px; color: #665966">atau 3× Rp 96.334 dengan PayLater</span></div>
+</section>
+
+<section style="padding: 22px 16px 0">
+<div style="display: flex; justify-content: space-between; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 600">Motif: <span style="font-weight: 400">{{ patternName }}</span></span></div>
+<div role="radiogroup" aria-label="Motif" style="display: flex; gap: 10px">
+<sc-for list="{{ patterns }}" as="pt" hint-placeholder-count="3">
+<button role="radio" aria-checked="{{ pt.sel }}" aria-label="{{ pt.name }}" onClick="{{ pt.pick }}" style="width: 44px; height: 44px; border-radius: 9999px; padding: 4px; border: 0; background: transparent; {{ pt.ring }}"><span style="display: block; width: 36px; height: 36px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgba(42,32,48,0.14); {{ pt.sw }}"></span></button>
+</sc-for>
+</div>
+</section>
+
+<section style="padding: 22px 16px 0">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span style="font-size: 14px; font-weight: 600">Ukuran: <span style="font-weight: 400">{{ sizeLabel }}</span></span><a href="#chart" style="display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; min-height: 44px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 15L15 3l6 6L9 21z"></path><path d="M7 11l2 2M10 8l2 2M13 5l2 2"></path></svg>Tabel ukuran</a></div>
+<div role="radiogroup" aria-label="Ukuran" style="display: flex; gap: 8px">
+<sc-for list="{{ sizes }}" as="s" hint-placeholder-count="5">
+<button role="radio" aria-checked="{{ s.sel }}" aria-label="{{ s.aria }}" onClick="{{ s.pick }}" style="position: relative; flex: 1; height: 48px; border-radius: 4px; border: 0; font-size: 14px; font-weight: 600; overflow: hidden; {{ s.style }}">{{ s.label }}<sc-if value="{{ s.out }}" hint-placeholder-val="{{ false }}"><svg aria-hidden="true" width="100%" height="100%" preserveAspectRatio="none" viewBox="0 0 10 10" style="position: absolute; inset: 0"><path d="M0 10L10 0" stroke="#8c7f6f" stroke-width="0.3"></path></svg></sc-if></button>
+</sc-for>
+</div>
+<sc-if value="{{ outSelected }}" hint-placeholder-val="{{ false }}">
+<div style="margin-top: 12px; padding: 12px 14px; border-radius: 4px; background: #f6dfe0; color: #a3262f; font-size: 14px; display: flex; gap: 10px; align-items: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v5M12 16h.01"></path></svg><span>Ukuran XL sedang habis. <a href="#" style="color: #a3262f; font-weight: 600">Kabari aku saat tersedia</a></span></div>
+</sc-if>
+<p style="margin: 12px 0 0; font-size: 13px; line-height: 20px; color: #665966">Model memakai ukuran M · tinggi 165 cm. Potongan santai, pilih ukuran biasamu.</p>
+</section>
+
+<section style="padding: 20px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<button onClick="{{ add }}" style="height: 54px; border-radius: 4px; border: 0; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; {{ addStyle }}"><sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>{{ addLabel }}</button>
+<sc-if value="{{ added }}" hint-placeholder-val="{{ false }}"><a href="Store-Bag-Mobile.dc.html" style="height: 48px; border-radius: 4px; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: #5b2648; text-decoration: none; box-shadow: inset 0 0 0 1.5px #5b2648">Lihat keranjang &amp; bayar</a></sc-if>
+<div style="display: flex; flex-direction: column; gap: 10px; padding: 16px 0 4px; font-size: 13px; line-height: 20px">
+<div style="display: flex; gap: 12px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"></path><circle cx="7" cy="17.5" r="1.5"></circle><circle cx="17" cy="17.5" r="1.5"></circle></svg><span>Pesan sebelum 15.00, dikirim hari ini dari Bandung</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2a2030" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14l-5-5 5-5"></path><path d="M4 9h10a6 6 0 0 1 0 12h-3"></path></svg><span>Tukar ukuran gratis dalam 14 hari</span></div>
+</div>
+</section>
+
+<section style="padding: 16px 16px 0">
+<p style="margin: 0; font-size: 17px; line-height: 28px; max-width: 38em">Katun lembut yang makin nyaman setiap dicuci. Kotak-kotak biru langit dengan ric-rac merah muda di kerah dan saku, seperti seragam piknik yang dibuat untuk tidur.</p>
+</section>
+
+<section style="padding: 20px 16px 0">
+<sc-for list="{{ panels }}" as="pn" hint-placeholder-count="4">
+<div style="border-top: 1px solid #ddd2c0">
+<button onClick="{{ pn.toggle }}" aria-expanded="{{ pn.open }}" style="width: 100%; height: 56px; display: flex; align-items: center; justify-content: space-between; background: none; border: 0; padding: 0; color: #2a2030; font-size: 15px; font-weight: 600">{{ pn.title }}<span style="display: flex; transform: {{ pn.rot }}; transition: transform 200ms"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span></button>
+<sc-if value="{{ pn.isChart }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ pn.isOpen }}" hint-placeholder-val="{{ true }}">
+<div id="chart" style="padding: 4px 0 20px">
+<div style="display: flex; align-items: baseline; gap: 6px; margin-bottom: 12px"><span style="font-size: 22px; line-height: 22px; font-weight: 700; letter-spacing: -0.03em">Size</span><span class="serif" style="font-size: 24px; line-height: 22px; font-style: italic; font-weight: 380; color: #5b2648">chart.</span></div>
+<div style="display: flex; gap: 12px; align-items: flex-start">
+<svg width="76" height="96" viewBox="0 0 80 100" fill="none" stroke="#2a2030" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" role="img" aria-label="Gambar garis atasan dengan titik ukur dada dan panjang"><path d="M30 8L14 16l5 12 7-3v40h28V25l7 3 5-12-16-8c-2 6-6 8-10 8s-8-2-10-8z"></path><path d="M26 34h28" stroke="#5b2648" stroke-dasharray="2 3"></path><path d="M60 26v39" stroke="#5b2648" stroke-dasharray="2 3"></path><text x="40" y="31" font-size="7" fill="#5b2648" stroke="none" text-anchor="middle" font-family="Plus Jakarta Sans">A</text><text x="66" y="48" font-size="7" fill="#5b2648" stroke="none" font-family="Plus Jakarta Sans">B</text></svg>
+<div style="flex: 1; overflow-x: auto"><table class="tnum" style="width: 100%; font-size: 13px; line-height: 18px; text-align: center">
+<thead><tr style="background: #ece3d4"><th scope="col" style="padding: 8px 6px; text-align: left; font-weight: 600">cm</th><th scope="col" style="padding: 8px 4px">S</th><th scope="col" style="padding: 8px 4px">M</th><th scope="col" style="padding: 8px 4px">L</th><th scope="col" style="padding: 8px 4px">XL</th><th scope="col" style="padding: 8px 4px">XXL</th></tr></thead>
+<tbody><tr style="border-bottom: 1px solid #ddd2c0"><th scope="row" style="padding: 8px 6px; text-align: left; font-weight: 500">A Dada</th><td>96</td><td style="background: #f1e3e8; color: #5b2648; font-weight: 600">100</td><td>106</td><td>112</td><td>118</td></tr>
+<tr style="border-bottom: 1px solid #ddd2c0"><th scope="row" style="padding: 8px 6px; text-align: left; font-weight: 500">B Panjang</th><td>64</td><td style="background: #f1e3e8; color: #5b2648; font-weight: 600">66</td><td>68</td><td>70</td><td>72</td></tr></tbody>
+</table><div style="font-size: 12px; line-height: 16px; color: #665966; margin-top: 8px">Ukuran dalam sentimeter, diukur saat kain diletakkan rata.</div></div>
+</div>
+</div>
+</sc-if></sc-if>
+<sc-if value="{{ pn.isCare }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ pn.isOpen }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; gap: 18px; padding: 4px 0 20px; color: #2a2030">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8l2 11h14l2-11"></path><path d="M3 8c1.5 1.2 3 1.2 4.5 0s3-1.2 4.5 0 3 1.2 4.5 0 3-1.2 4.5 0"></path><circle cx="12" cy="14" r="0.8" fill="currentColor"></circle></svg>30°C</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4L3 20h18z"></path><path d="M5 6l14 14M19 6L5 20"></path></svg>Tanpa pemutih</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17h16l-2-8H9c-3 0-5 3-5 8z"></path><circle cx="12" cy="13.5" r="0.8" fill="currentColor"></circle></svg>Setrika rendah</div>
+<div style="display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16"></rect><path d="M4 9c4-3 12-3 16 0"></path></svg>Jemur</div>
+</div>
+</sc-if></sc-if>
+<sc-if value="{{ pn.isText }}" hint-placeholder-val="{{ false }}"><sc-if value="{{ pn.isOpen }}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 0 20px; font-size: 14px; line-height: 22px; color: #2a2030">{{ pn.body }}</p></sc-if></sc-if>
+</div>
+</sc-for>
+<div style="border-top: 1px solid #ddd2c0"></div>
+</section>
+
+<section style="padding: 32px 16px 0">
+<h2 class="serif" style="margin: 0 0 14px; font-size: 22px; line-height: 28px; font-weight: 420">Lengkapi jadi Weekend Set</h2>
+<a href="Store-Product-Mobile.dc.html" style="display: flex; gap: 14px; align-items: center; padding: 12px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; text-decoration: none; color: #2a2030">
+<img src="/_blob/95747b6d4a5348bd6e2598b6ad9cc5f6" alt="" style="width: 72px; height: 90px; object-fit: cover; border-radius: 4px; background: #ece3d4">
+<div style="flex: 1; min-width: 0"><div class="eyebrow" style="color: #665966; font-size: 10px">Long Legs</div><div class="serif" style="font-size: 16px; font-weight: 450">Celana Sky Gingham</div><div class="tnum" style="font-size: 14px; font-weight: 600">Rp 159.000</div></div>
+<span aria-hidden="true" style="width: 40px; height: 40px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span>
+</a>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2200}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pat: 0, img: 0, size: 'M', added: false, open: 'chart' }; }
+  renderVals() {
+    const G = (rgb) => 'background-color:#fbf6ea;background-image:linear-gradient(90deg,rgba(' + rgb + ',.8) 50%,transparent 50%),linear-gradient(rgba(' + rgb + ',.8) 50%,transparent 50%);background-size:8px 8px';
+    const pats = [
+      { name: 'Sky Gingham', sw: G('157,191,223'), imgs: ['/_blob/b1a72cc8a89456dd01729fd72628b70b', '/_blob/95747b6d4a5348bd6e2598b6ad9cc5f6', '/_blob/2d476a01c557d4316219f04598e3848a'] },
+      { name: 'Sage Gingham', sw: G('147,168,154'), imgs: ['/_blob/e97dc3763b0c42b34bba4261151a3b4e', '/_blob/a9226d9ce0480864db80f85ac1558506', '/_blob/2d476a01c557d4316219f04598e3848a'] },
+      { name: 'Cherry Dot', sw: 'background-color:#fbf6ea;background-image:radial-gradient(#b0233a 30%,transparent 33%);background-size:8px 8px', imgs: ['/_blob/2e22e15fdf3da54a8a9c6cd45161ae56', '/_blob/43038f78ade7878ac568e7069146ab6c', '/_blob/2d476a01c557d4316219f04598e3848a'] }
+    ];
+    const s = this.state;
+    const p = pats[s.pat];
+    const sizes = ['S', 'M', 'L', 'XL', 'XXL'];
+    const panelsDef = [
+      { id: 'chart', title: 'Tabel ukuran', isChart: true },
+      { id: 'fabric', title: 'Bahan & detail', isText: true, body: '100% katun gingham, 120 gsm. Kerah piyama dengan ric-rac, kancing batok, saku dada. Celana pinggang karet dengan tali serut.' },
+      { id: 'care', title: 'Perawatan', isCare: true },
+      { id: 'ship', title: 'Pengiriman & penukaran', isText: true, body: 'Dikirim dari Bandung lewat JNE, SiCepat, atau GoSend untuk area Bandung. Tukar ukuran gratis dalam 14 hari selama label masih terpasang.' }
+    ];
+    return {
+      bagCount: s.added ? 3 : 2,
+      patternName: p.name,
+      mainImg: p.imgs[s.img],
+      imgPos: s.img + 1,
+      thumbs: p.imgs.map((src, i) => ({ src, n: i + 1, ring: i === s.img ? 'box-shadow:0 0 0 2px #5b2648' : 'box-shadow:none;opacity:.75', pick: () => this.setState({ img: i }) })),
+      patterns: pats.map((x, i) => ({ name: x.name, sw: x.sw, sel: i === s.pat ? 'true' : 'false', ring: i === s.pat ? 'box-shadow:0 0 0 2px #5b2648' : 'box-shadow:none', pick: () => this.setState({ pat: i, img: 0 }) })),
+      sizeLabel: s.size === 'XL' ? 'XL · habis' : s.size,
+      outSelected: s.size === 'XL',
+      sizes: sizes.map((z) => {
+        const out = z === 'XL', sel = s.size === z;
+        return {
+          label: z, out, sel: sel ? 'true' : 'false', aria: out ? z + ', habis' : z,
+          style: sel && !out ? 'background:#5b2648;color:#fbf5ec' : out ? 'background:#fffcf6;color:#665966;box-shadow:inset 0 0 0 ' + (sel ? '2px #5b2648' : '1.5px #ddd2c0') : 'background:#fffcf6;color:#2a2030;box-shadow:inset 0 0 0 1.5px #8c7f6f',
+          pick: () => this.setState({ size: z, added: false })
+        };
+      }),
+      added: s.added,
+      addLabel: s.size === 'XL' ? 'Kabari aku saat tersedia' : s.added ? 'Ditambahkan ke keranjang' : 'Tambah ke keranjang',
+      addStyle: s.added ? 'background:#dcebef;color:#2c6577' : 'background:#5b2648;color:#fbf5ec;box-shadow:inset 0 0 0 4px #5b2648,inset 0 0 0 6px rgba(251,245,236,.42)',
+      add: () => { if (s.size !== 'XL') this.setState({ added: true }); },
+      panels: panelsDef.map((d) => ({
+        ...d, isChart: !!d.isChart, isCare: !!d.isCare, isText: !!d.isText,
+        isOpen: s.open === d.id, open: s.open === d.id ? 'true' : 'false', rot: s.open === d.id ? 'rotate(45deg)' : 'none',
+        toggle: () => this.setState({ open: s.open === d.id ? null : d.id })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

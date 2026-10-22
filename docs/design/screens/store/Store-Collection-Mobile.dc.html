@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN · Koleksi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 1500px; overflow: hidden; background: #f6f1e8; color: #2a2030; position: relative">
+
+<header style="height: 60px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd2c0">
+<a href="Store-Home-Mobile.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<img src="/_blob/e209980eb06d2011a0f9d4f12c7fe856" alt="TripleN" style="height: 32px; width: auto">
+<a href="Store-Bag-Mobile.dc.html" aria-label="Keranjang, 2 barang" style="position: relative; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg><span class="tnum" style="position: absolute; top: 6px; right: 4px; min-width: 16px; height: 16px; border-radius: 9999px; background: #5b2648; color: #fbf5ec; font-size: 10px; line-height: 16px; font-weight: 700; text-align: center">2</span></a>
+</header>
+
+<section style="padding: 28px 16px 18px">
+<div class="eyebrow" style="color: #665966; margin-bottom: 6px">Koleksi</div>
+<h1 class="serif" style="margin: 0; font-size: 38px; line-height: 44px; font-weight: 380; letter-spacing: -0.015em">The Gingham <span style="font-style: italic">Edit</span></h1>
+<p style="margin: 10px 0 0; color: #665966; font-size: 14px; line-height: 22px">Kotak-kotak kecil dalam warna langit, sage, dan ceri. Katun ringan untuk tidur yang sejuk.</p>
+</section>
+
+<div role="tablist" aria-label="Potongan" class="noscroll" style="display: flex; gap: 8px; overflow-x: auto; padding: 0 16px 16px">
+<sc-for list="{{ cuts }}" as="c" hint-placeholder-count="5">
+<button role="tab" aria-selected="{{ c.sel }}" onClick="{{ c.pick }}" style="flex: 0 0 auto; height: 40px; padding: 0 16px; border-radius: 4px; border: 0; font-size: 14px; font-weight: 600; {{ c.style }}">{{ c.label }}</button>
+</sc-for>
+</div>
+
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 0 16px; height: 48px; border-top: 1px solid #ddd2c0; border-bottom: 1px solid #ddd2c0">
+<span class="tnum" style="font-size: 13px; color: #665966">{{ count }} produk</span>
+<div style="display: flex; gap: 4px">
+<button style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: none; border: 0; color: #2a2030; font-size: 14px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Saring</button>
+<button style="height: 44px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: none; border: 0; color: #2a2030; font-size: 14px; font-weight: 600">Terbaru<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; padding: 20px 16px 0">
+<sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
+<div style="display: flex; flex-direction: column; gap: 8px; min-width: 0">
+<div style="position: relative">
+<a href="Store-Product-Mobile.dc.html" style="display: block; border-radius: 10px; overflow: hidden; background: #ece3d4"><img src="{{ p.img }}" alt="{{ p.name }}" style="display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover"></a>
+<button aria-label="Simpan {{ p.name }}" style="position: absolute; top: 2px; right: 2px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: transparent; border: 0; color: #2a2030"><span style="width: 30px; height: 30px; border-radius: 9999px; background: rgba(255,252,246,0.92); display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg></span></button>
+<sc-if value="{{ p.low }}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: 8px; bottom: 8px; padding: 1px 7px; border-radius: 2px; background: #f3e8cc; color: #7a5c16; font-size: 11px; line-height: 18px; font-weight: 600">Sisa sedikit</span></sc-if>
+</div>
+<div class="eyebrow" style="color: #665966; font-size: 10px; letter-spacing: 0.12em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{ p.cut }}</div>
+<a href="Store-Product-Mobile.dc.html" class="serif" style="font-size: 16px; line-height: 22px; font-weight: 450; color: #2a2030; text-decoration: none; margin-top: -4px">{{ p.name }}</a>
+<div class="tnum" style="font-size: 15px; font-weight: 600; margin-top: -4px">{{ p.price }}</div>
+</div>
+</sc-for>
+</div>
+<sc-if value="{{ none }}" hint-placeholder-val="{{ false }}"><p style="margin: 8px 16px; color: #665966">Belum ada set dengan potongan ini di koleksi gingham.</p></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { cut: 'all' }; }
+  renderVals() {
+    const all = [
+      { name: 'Sky Gingham Set', cut: 'Short Sleeve · Short Legs', k: ['SS', 'SL'], price: 'Rp 289.000', img: '/_blob/b1a72cc8a89456dd01729fd72628b70b', low: false },
+      { name: 'Sage Gingham Set', cut: 'Long Sleeve · Long Legs', k: ['LS', 'LL'], price: 'Rp 349.000', img: '/_blob/e97dc3763b0c42b34bba4261151a3b4e', low: true },
+      { name: 'Sky Gingham Weekend Set', cut: 'Short Sleeve · Long Legs', k: ['SS', 'LL'], price: 'Rp 319.000', img: '/_blob/95747b6d4a5348bd6e2598b6ad9cc5f6', low: false },
+      { name: 'Cherry Dot Set', cut: 'Short Sleeve · Long Legs', k: ['SS', 'LL'], price: 'Rp 319.000', img: '/_blob/2e22e15fdf3da54a8a9c6cd45161ae56', low: false },
+      { name: 'Blue Stripe Set', cut: 'Short Sleeve · Long Legs', k: ['SS', 'LL'], price: 'Rp 319.000', img: '/_blob/43038f78ade7878ac568e7069146ab6c', low: false },
+      { name: 'Cherry Dot Short Set', cut: 'Short Sleeve · Short Legs', k: ['SS', 'SL'], price: 'Rp 289.000', img: '/_blob/2d476a01c557d4316219f04598e3848a', low: true }
+    ];
+    const cut = this.state.cut;
+    const items = cut === 'all' ? all : all.filter((p) => p.k.indexOf(cut) > -1);
+    const defs = [['all', 'Semua'], ['SS', 'Short Sleeve'], ['LS', 'Long Sleeve'], ['SL', 'Short Legs'], ['LL', 'Long Legs']];
+    return {
+      items, count: items.length, none: items.length === 0,
+      cuts: defs.map(([k, label]) => ({
+        label, sel: cut === k ? 'true' : 'false',
+        style: cut === k ? 'background:#5b2648;color:#fbf5ec' : 'background:#fffcf6;color:#2a2030;box-shadow:inset 0 0 0 1.5px #8c7f6f',
+        pick: () => this.setState({ cut: k })
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "_note": "Every /_blob/<id> path in the screens maps to a file below. Video and poster are included in assets/video. Logos, product photos and moodboard images are NOT included: copy them from the TripleN design system (asset groups Logos, Products, Moodboard) into assets/ using the 'suggested' path, then replace the /_blob paths.",
+  "/_blob/9b85a941e9ad49576891acfc80d8a3f7": { "suggested": "assets/video/hero-satin.mp4", "included": true, "use": "Hero background video, 1600px wide, no audio, 33 s loop, 6.2 MB" },
+  "/_blob/97ecb2fad31bea65a30a25be54594a98": { "suggested": "assets/video/hero-satin-poster.jpg", "included": true, "use": "Hero video poster / reduced-motion still" },
+  "/_blob/84a3b5b70061b9c0d8e4e7f760d06df6": { "suggested": "assets/logos/triplen-lockup-gold.png", "source": "Logos/triplen-lockup-gold.png", "use": "Lockup on light grounds" },
+  "/_blob/d194066156bb45136803ba90121f1750": { "suggested": "assets/logos/triplen-lockup-cream.png", "source": "Logos/triplen-lockup-cream.png", "use": "Lockup on plum / video" },
+  "/_blob/e209980eb06d2011a0f9d4f12c7fe856": { "suggested": "assets/logos/triplen-mark-gold.png", "source": "Logos/triplen-mark-gold.png", "use": "3N mark on light grounds" },
+  "/_blob/32ebade7375c8ca6ff73e66df86716fd": { "suggested": "assets/logos/triplen-mark-cream.png", "source": "Logos/triplen-mark-cream.png", "use": "3N mark on plum (admin sidebar, footer)" },
+  "/_blob/b1a72cc8a89456dd01729fd72628b70b": { "suggested": "assets/products/sky-gingham-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.02 (1).jpeg", "use": "Shown as Sky Gingham Set (pairing unverified)" },
+  "/_blob/2e22e15fdf3da54a8a9c6cd45161ae56": { "suggested": "assets/products/cherry-dot-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.03 (2).jpeg", "use": "Shown as Cherry Dot Set (pairing unverified)" },
+  "/_blob/e97dc3763b0c42b34bba4261151a3b4e": { "suggested": "assets/products/sage-gingham-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.05.jpeg", "use": "Shown as Sage Gingham Set (pairing unverified)" },
+  "/_blob/43038f78ade7878ac568e7069146ab6c": { "suggested": "assets/products/blue-stripe-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.05 (2).jpeg", "use": "Shown as Blue Stripe Set (pairing unverified)" },
+  "/_blob/b540e18436471bea3adceb8b2769dc6a": { "suggested": "assets/products/plum-satin-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.06 (2).jpeg", "use": "Shown as Plum Satin Set (pairing unverified)" },
+  "/_blob/a9226d9ce0480864db80f85ac1558506": { "suggested": "assets/products/rose-paisley-dress.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.06 (3).jpeg", "use": "Shown as Rose Paisley Dress (pairing unverified)" },
+  "/_blob/95747b6d4a5348bd6e2598b6ad9cc5f6": { "suggested": "assets/products/sky-gingham-weekend-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.07.jpeg", "use": "Shown as Sky Gingham Weekend Set (pairing unverified)" },
+  "/_blob/2d476a01c557d4316219f04598e3848a": { "suggested": "assets/products/cherry-dot-short-set.jpg", "source": "Products/WhatsApp Image 2026-10-19 at 18.58.09 (2).jpeg", "use": "Shown as Cherry Dot Short Set (pairing unverified)" },
+  "/_blob/30d1ec2ab6f801f593b843f1cb497583": { "suggested": "assets/mood/stretching-in-pajamas.jpg", "source": "Moodboard/portrait-lovely-woman-pajamas-stretching-her-hands.jpg", "use": "Editorial tile, Meta ad creative" },
+  "/_blob/ae787eacb4581c529c5b8bd3a4aa2ac9": { "suggested": "assets/mood/cottonbro-4056509.jpg", "source": "Moodboard/pexels-cottonbro-4056509.jpg", "use": "Product detail crop (desktop product page)" }
+}

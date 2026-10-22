@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Produk &amp; stok</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button,input{font-family:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+table{border-collapse:collapse;width:100%}
+.side{flex:0 0 248px;background:#3b1730}
+.topm{display:none}
+.row:hover{background:#f6f1e8}
+.k5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.c2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media (max-width:1180px){.k5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1000px){.c2{grid-template-columns:repeat(1,minmax(0,1fr))}}
+@media (max-width:860px){.side{display:none}.topm{display:flex}}
+@media (max-width:560px){.k5{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #f6f1e8">
+<div class="side"><dc-import name="AdminNav" active="products" hint-size="248px,980px"></dc-import></div>
+<main style="flex: 1 1 0; min-width: 0">
+<div class="topm" style="height: 56px; padding: 0 12px; align-items: center; justify-content: space-between; background: #3b1730; color: #f6f1e8"><button aria-label="Menu" style="width: 44px; height: 44px; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button><img src="/_blob/32ebade7375c8ca6ff73e66df86716fd" alt="TripleN Studio" style="height: 28px; width: auto"><span style="width: 44px"></span></div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div class="eyebrow" style="color: #665966; margin-bottom: 6px">Gudang Bandung</div><h1 class="serif" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 380">Produk &amp; <span style="font-style: italic">stok</span></h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #8c7f6f; color: #2a2030; font-size: 13px; font-weight: 600">Stok opname</button>
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 13px; font-weight: 600">Terima barang</button>
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: inset 0 0 0 3px #5b2648, inset 0 0 0 4.5px rgba(251,245,236,0.42)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Tambah produk</button>
+</div>
+</div>
+
+<div class="k5">
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Nilai persediaan</div><div class="tnum" style="font-size: 22px; line-height: 30px; font-weight: 600">Rp 64,5 jt</div><div style="font-size: 12px; color: #665966">harga pokok, rata-rata</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Unit siap jual</div><div class="tnum" style="font-size: 22px; line-height: 30px; font-weight: 600">412</div><div style="font-size: 12px; color: #665966">34 SKU aktif</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Perlu restock</div><div class="tnum" style="font-size: 22px; line-height: 30px; font-weight: 600; color: #a3262f">7 SKU</div><div style="font-size: 12px; color: #665966">2 habis · 5 di bawah batas</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Dipesan, belum dibayar</div><div class="tnum" style="font-size: 22px; line-height: 30px; font-weight: 600">9 unit</div><div style="font-size: 12px; color: #665966">ditahan sampai VA kedaluwarsa</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Sedang dijahit</div><div class="tnum" style="font-size: 22px; line-height: 30px; font-weight: 600">140 unit</div><div style="font-size: 12px; color: #665966">2 PO ke penjahit</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between">
+<div role="tablist" aria-label="Saring stok" style="display: flex; gap: 6px; flex-wrap: wrap">
+<sc-for list="{{ filters }}" as="f" hint-placeholder-count="3"><button role="tab" aria-selected="{{ f.sel }}" onClick="{{ f.pick }}" style="height: 34px; padding: 0 12px; border-radius: 4px; border: 0; font-size: 13px; font-weight: 600; {{ f.style }}">{{ f.l }}</button></sc-for>
+</div>
+<div style="display: flex; gap: 14px; align-items: center; font-size: 12px; color: #665966; flex-wrap: wrap">
+<span style="font-weight: 600; color: #2a2030">Stok tersinkron ke</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #2c6577"></span>Website</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #2c6577"></span>Shopee</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #2c6577"></span>Tokopedia</span>
+<span>1 mnt lalu</span>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section aria-label="Matriks stok" style="flex: 999 1 600px; min-width: 0; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 700px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966; background: #f6f1e8"><th scope="col" style="padding: 10px 16px; font-weight: 600">Produk</th><th scope="col" style="padding: 10px 4px; font-weight: 600; text-align: center; width: 52px">S</th><th scope="col" style="padding: 10px 4px; font-weight: 600; text-align: center; width: 52px">M</th><th scope="col" style="padding: 10px 4px; font-weight: 600; text-align: center; width: 52px">L</th><th scope="col" style="padding: 10px 4px; font-weight: 600; text-align: center; width: 52px">XL</th><th scope="col" style="padding: 10px 4px; font-weight: 600; text-align: center; width: 52px">XXL</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Total</th><th scope="col" style="padding: 10px 16px 10px 8px; font-weight: 600; text-align: right">Cukup untuk</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="p" hint-placeholder-count="6">
+<tr class="row" style="border-top: 1px solid #ddd2c0; {{ p.bg }}">
+<td style="padding: 0"><button onClick="{{ p.pick }}" aria-pressed="{{ p.sel }}" style="width: 100%; display: flex; gap: 10px; align-items: center; padding: 10px 16px; border: 0; background: transparent; text-align: left; color: #2a2030"><img src="{{ p.img }}" alt="" style="width: 36px; height: 45px; object-fit: cover; border-radius: 2px; background: #ece3d4"><span><span class="serif" style="display: block; font-size: 15px; font-weight: 450">{{ p.name }}</span><span style="display: block; color: #665966; font-size: 12px">{{ p.sku }}</span></span></button></td>
+<sc-for list="{{ p.cells }}" as="c" hint-placeholder-count="5"><td style="padding: 6px 4px; text-align: center"><span style="display: inline-block; min-width: 36px; line-height: 28px; border-radius: 2px; font-weight: 600; {{ c.style }}">{{ c.n }}</span></td></sc-for>
+<td style="padding: 10px 8px; text-align: right; font-weight: 600">{{ p.total }}</td>
+<td style="padding: 10px 16px 10px 8px; text-align: right"><span style="{{ p.coverStyle }}">{{ p.cover }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; padding: 12px 16px; border-top: 1px solid #ddd2c0; font-size: 12px; color: #665966">
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f6dfe0"></span>Habis</span>
+<span style="display: flex; align-items: center; gap: 6px"><span style="width: 12px; height: 12px; border-radius: 2px; background: #f3e8cc"></span>Di bawah batas restock (3)</span>
+<span>"Cukup untuk" dihitung dari rata-rata penjualan 30 hari.</span>
+</div>
+</section>
+
+<aside aria-label="Detail produk" style="flex: 1 1 340px; min-width: 0; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; padding: 20px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; gap: 14px; align-items: center">
+<img src="{{ d.img }}" alt="" style="width: 56px; height: 70px; object-fit: cover; border-radius: 4px; background: #ece3d4">
+<div style="flex: 1; min-width: 0"><div class="eyebrow" style="color: #665966">{{ d.cut }}</div><div class="serif" style="font-size: 20px; line-height: 26px; font-weight: 420">{{ d.name }}</div><div class="tnum" style="font-size: 13px; color: #665966">HPP Rp {{ d.cost }} · jual {{ d.price }}</div></div>
+</div>
+<table class="tnum" style="font-size: 13px">
+<thead><tr style="color: #665966; text-align: right"><th scope="col" style="text-align: left; padding: 6px 0; font-weight: 600">Ukuran</th><th scope="col" style="padding: 6px 0; font-weight: 600">Fisik</th><th scope="col" style="padding: 6px 0; font-weight: 600">Ditahan</th><th scope="col" style="padding: 6px 0; font-weight: 600">Siap jual</th></tr></thead>
+<tbody>
+<sc-for list="{{ d.sizes }}" as="z" hint-placeholder-count="5"><tr style="border-top: 1px solid #ddd2c0; text-align: right"><th scope="row" style="text-align: left; padding: 7px 0; font-weight: 600">{{ z.s }}</th><td style="padding: 7px 0">{{ z.phys }}</td><td style="padding: 7px 0; color: #665966">{{ z.hold }}</td><td style="padding: 7px 0; font-weight: 700">{{ z.avail }}</td></tr></sc-for>
+</tbody>
+</table>
+<sc-if value="{{ d.hasTip }}" hint-placeholder-val="{{ true }}">
+<div style="padding: 14px; border-radius: 4px; background: #f1e3e8; font-size: 13px; line-height: 20px">
+<div class="eyebrow" style="color: #5b2648; margin-bottom: 4px">Saran restock</div>
+<div>{{ d.tip }}</div>
+<button style="margin-top: 10px; height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600">Buat PO ke penjahit</button>
+</div>
+</sc-if>
+<div>
+<div class="eyebrow" style="color: #665966; margin-bottom: 6px">Pergerakan terakhir</div>
+<ol style="list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 19px">
+<sc-for list="{{ d.moves }}" as="m" hint-placeholder-count="4"><li style="display: flex; gap: 10px; padding: 8px 0; border-top: 1px solid #ddd2c0"><span class="tnum" style="width: 40px; font-weight: 700; flex: 0 0 auto; {{ m.style }}">{{ m.q }}</span><span style="flex: 1">{{ m.t }}</span><span class="tnum" style="color: #665966; white-space: nowrap">{{ m.when }}</span></li></sc-for>
+</ol>
+</div>
+</aside>
+</div>
+
+<div class="c2">
+<section aria-labelledby="po" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px"><h2 id="po" style="margin: 0; font-size: 15px; font-weight: 600">Produksi berjalan</h2><a href="#" style="font-size: 13px; font-weight: 600">Semua PO</a></div>
+<sc-for list="{{ pos }}" as="o" hint-placeholder-count="2">
+<div style="padding: 14px 0; border-top: 1px solid #ddd2c0; display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; gap: 10px"><span><span class="tnum" style="font-weight: 700">{{ o.no }}</span> · {{ o.what }}</span><span style="font-size: 12px; font-weight: 600; padding: 1px 8px; border-radius: 2px; background: #ece3d4">{{ o.stage }}</span></div>
+<ol aria-label="Tahap produksi" style="list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px">
+<sc-for list="{{ o.steps }}" as="s" hint-placeholder-count="4"><li style="display: flex; flex-direction: column; gap: 4px; font-size: 11px; line-height: 14px; color: #665966"><span style="height: 4px; border-radius: 9999px; {{ s.bar }}"></span>{{ s.l }}</li></sc-for>
+</ol>
+<div class="tnum" style="font-size: 12px; color: #665966">{{ o.meta }}</div>
+</div>
+</sc-for>
+</section>
+
+<section aria-labelledby="raw" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px"><h2 id="raw" style="margin: 0; font-size: 15px; font-weight: 600">Bahan baku &amp; trim</h2><span style="font-size: 13px; color: #665966">1 set ≈ 2,6 m kain</span></div>
+<sc-for list="{{ raws }}" as="r" hint-placeholder-count="5">
+<div style="display: grid; grid-template-columns: 28px 1fr 120px 70px; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #ddd2c0; font-size: 13px">
+<span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 9999px; box-shadow: inset 0 0 0 1px rgba(42,32,48,0.14); {{ r.sw }}"></span>
+<span><span style="display: block; font-weight: 600">{{ r.n }}</span><span style="display: block; color: #665966; font-size: 12px">{{ r.note }}</span></span>
+<span style="height: 6px; border-radius: 9999px; background: #ece3d4; display: block"><span style="display: block; height: 6px; border-radius: 9999px; width: {{ r.pct }}%; background: {{ r.bar }}"></span></span>
+<span class="tnum" style="text-align: right; font-weight: 600; {{ r.qStyle }}">{{ r.q }}</span>
+</div>
+</sc-for>
+</section>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { f: 'all', id: 0 }; }
+  renderVals() {
+    const G = (rgb) => 'background-color:#fbf6ea;background-image:linear-gradient(90deg,rgba(' + rgb + ',.8) 50%,transparent 50%),linear-gradient(rgba(' + rgb + ',.8) 50%,transparent 50%);background-size:6px 6px';
+    const P = [
+      { name: 'Sky Gingham Set', sku: 'TN-SKYG-SSSL', cut: 'Short Sleeve · Short Legs', st: [8, 11, 6, 0, 4], hold: [1, 2, 0, 0, 0], days: 9, img: '/_blob/b1a72cc8a89456dd01729fd72628b70b', cost: '124.000', price: 'Rp 289.000',
+        tip: 'XL habis dan 14 orang menunggu. Pesan 30 XL dan 20 L. Kain sky cukup untuk ±16 set, sisanya perlu 54 m lagi.',
+        moves: [['−2', 'Terjual · website', '19 Okt'], ['−1', 'Terjual · Shopee', '19 Okt'], ['+1', 'Retur tukar ukuran L→M', '17 Okt'], ['+40', 'Terima PO-2609-07', '2 Okt']] },
+      { name: 'Plum Satin Set', sku: 'TN-PLMS-LSLL', cut: 'Long Sleeve · Long Legs', st: [5, 7, 2, 6, 3], hold: [0, 1, 1, 0, 0], days: 12, img: '/_blob/b540e18436471bea3adceb8b2769dc6a', cost: '168.000', price: 'Rp 429.000',
+        tip: 'L tersisa 2 dengan 1 ditahan. Pesan 15 L dan 10 M sebelum musim kado akhir tahun.',
+        moves: [['−1', 'Terjual · website (kado)', '19 Okt'], ['−1', 'Terjual · Tokopedia', '18 Okt'], ['+30', 'Terima PO-2609-05', '24 Sep']] },
+      { name: 'Cherry Dot Set', sku: 'TN-CHRD-SSLL', cut: 'Short Sleeve · Long Legs', st: [9, 12, 10, 7, 5], hold: [1, 0, 0, 0, 0], days: 34, img: '/_blob/2e22e15fdf3da54a8a9c6cd45161ae56', cost: '138.000', price: 'Rp 319.000', tip: '',
+        moves: [['−1', 'Terjual · website', '17 Okt'], ['−2', 'Terjual · Shopee', '16 Okt']] },
+      { name: 'Sage Gingham Set', sku: 'TN-SAGG-LSLL', cut: 'Long Sleeve · Long Legs', st: [2, 4, 6, 5, 1], hold: [0, 1, 0, 0, 0], days: 15, img: '/_blob/e97dc3763b0c42b34bba4261151a3b4e', cost: '146.000', price: 'Rp 349.000',
+        tip: 'S dan XXL di bawah batas. Kain sage tinggal 18 m (±7 set), sudah dipesan lewat PO-2610-02.',
+        moves: [['−1', 'Terjual · website', '18 Okt'], ['−1', 'Terjual · WhatsApp', '15 Okt']] },
+      { name: 'Blue Stripe Set', sku: 'TN-BLST-SSLL', cut: 'Short Sleeve · Long Legs', st: [7, 9, 8, 6, 4], hold: [0, 0, 1, 0, 0], days: 41, img: '/_blob/43038f78ade7878ac568e7069146ab6c', cost: '136.000', price: 'Rp 319.000', tip: '',
+        moves: [['−1', 'Terjual · Tokopedia', '14 Okt']] },
+      { name: 'Rose Paisley Dress', sku: 'TN-RSPY-DRS', cut: 'Sleep dress', st: [3, 0, 4, 2, 2], hold: [0, 0, 0, 0, 0], days: 21, img: '/_blob/a9226d9ce0480864db80f85ac1558506', cost: '118.000', price: 'Rp 299.000',
+        tip: 'M habis sejak 12 Okt. Pesan 15 M; ukuran ini paling laku untuk dress.',
+        moves: [['−1', 'Terjual · Shopee', '12 Okt'], ['−1', 'Terjual · website', '11 Okt']] }
+    ];
+    const cell = (n) => n === 0 ? 'background:#f6dfe0;color:#a3262f' : n < 3 ? 'background:#f3e8cc;color:#7a5c16' : 'background:#ece3d4;color:#2a2030';
+    const s = this.state;
+    const list = P.map((p, i) => ({ ...p, i })).filter((p) => s.f === 'all' ? true : s.f === 'low' ? p.st.some((n) => n < 3) : p.st.some((n) => n === 0));
+    const id = list.some((p) => p.i === s.id) ? s.id : (list[0] ? list[0].i : 0);
+    const d = P[id];
+    const fdefs = [['all', 'Semua · 6'], ['low', 'Stok menipis · 4'], ['out', 'Habis · 2']];
+    return {
+      filters: fdefs.map(([k, l]) => ({ l, sel: s.f === k ? 'true' : 'false', style: s.f === k ? 'background:#5b2648;color:#fbf5ec' : 'background:transparent;color:#2a2030;box-shadow:inset 0 0 0 1.5px #ddd2c0', pick: () => this.setState({ f: k }) })),
+      rows: list.map((p) => ({ ...p, total: p.st.reduce((a, b) => a + b, 0), cells: p.st.map((n) => ({ n, style: cell(n) })),
+        cover: p.days + ' hari', coverStyle: p.days < 14 ? 'color:#a3262f;font-weight:700' : 'color:#2a2030',
+        sel: p.i === id ? 'true' : 'false', bg: p.i === id ? 'background:#f1e3e8' : '', pick: () => this.setState({ id: p.i }) })),
+      d: { ...d, hasTip: !!d.tip,
+        sizes: ['S', 'M', 'L', 'XL', 'XXL'].map((z, i) => ({ s: z, phys: d.st[i], hold: d.hold[i], avail: d.st[i] - d.hold[i] })),
+        moves: d.moves.map(([q, t, when]) => ({ q, t, when, style: q[0] === '+' ? 'color:#2c6577' : 'color:#2a2030' })) },
+      pos: [
+        { no: 'PO-2610-03', what: 'Sky Gingham Set · 80 pcs', stage: 'Dijahit', meta: 'Penjahit Bu Euis, Cigondewah · estimasi selesai 27 Okt', steps: [['Kain', 1], ['Potong', 1], ['Jahit', 0.5], ['QC & label', 0]] },
+        { no: 'PO-2610-02', what: 'Sage Gingham Set · 60 pcs', stage: 'Menunggu kain', meta: 'Kain 160 m dikirim CV Tekstil Sejahtera · tiba 22 Okt', steps: [['Kain', 0.5], ['Potong', 0], ['Jahit', 0], ['QC & label', 0]] }
+      ].map((o) => ({ ...o, steps: o.steps.map(([l, v]) => ({ l, bar: v === 1 ? 'background:#5b2648' : v > 0 ? 'background:linear-gradient(90deg,#5b2648 50%,#ece3d4 50%)' : 'background:#ece3d4' })) })),
+      raws: [
+        { n: 'Katun gingham sky', note: 'cukup ±16 set', q: '42 m', pct: 35, sw: G('157,191,223') },
+        { n: 'Katun gingham sage', note: 'cukup ±7 set · 160 m dalam perjalanan', q: '18 m', pct: 15, sw: G('147,168,154'), low: true },
+        { n: 'Satin plum', note: 'cukup ±25 set', q: '65 m', pct: 54, sw: 'background:linear-gradient(135deg,#4d2341,#7a4a6a 48%,#4d2341)' },
+        { n: 'Ric-rac merah muda', note: 'trim kerah & saku', q: '120 m', pct: 80, sw: 'background:#e0559a' },
+        { n: 'Kancing batok', note: '6 per atasan', q: '600 pcs', pct: 60, sw: 'background:#8c6a4f' }
+      ].map((r) => ({ ...r, bar: r.low ? '#a3262f' : '#5b2648', qStyle: r.low ? 'color:#a3262f' : '' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

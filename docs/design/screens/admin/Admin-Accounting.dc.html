@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Akuntansi</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+table{border-collapse:collapse;width:100%}
+.side{flex:0 0 248px;background:#3b1730}
+.topm{display:none}
+.r3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.r3{grid-template-columns:repeat(1,minmax(0,1fr))}}
+@media (max-width:860px){.side{display:none}.topm{display:flex}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #f6f1e8">
+<div class="side"><dc-import name="AdminNav" active="accounting" hint-size="248px,980px"></dc-import></div>
+<main style="flex: 1 1 0; min-width: 0">
+<div class="topm" style="height: 56px; padding: 0 12px; align-items: center; justify-content: space-between; background: #3b1730; color: #f6f1e8"><button aria-label="Menu" style="width: 44px; height: 44px; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button><img src="/_blob/32ebade7375c8ca6ff73e66df86716fd" alt="TripleN Studio" style="height: 28px; width: auto"><span style="width: 44px"></span></div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div class="eyebrow" style="color: #665966; margin-bottom: 6px">Periode Oktober 2026 · terbuka</div><h1 class="serif" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 380">Akuntansi</h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #8c7f6f; color: #2a2030; font-size: 13px; font-weight: 600">Ekspor ke Excel</button>
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600; box-shadow: inset 0 0 0 3px #5b2648, inset 0 0 0 4.5px rgba(251,245,236,0.42)">Jurnal manual</button>
+</div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<div style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+<div role="tablist" aria-label="Buku" style="display: flex; gap: 4px; padding: 4px; border-radius: 4px; background: #ece3d4; align-self: flex-start; flex-wrap: wrap">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="3"><button role="tab" aria-selected="{{ t.sel }}" onClick="{{ t.pick }}" style="height: 36px; padding: 0 14px; border-radius: 4px; border: 0; font-size: 13px; font-weight: 600; {{ t.style }}">{{ t.label }}</button></sc-for>
+</div>
+
+<sc-if value="{{ isJournal }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<sc-for list="{{ entries }}" as="e" hint-placeholder-count="4">
+<article style="background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 18px; border-bottom: 1px solid #ddd2c0">
+<div><span class="tnum" style="font-weight: 700">{{ e.no }}</span><span style="color: #665966"> · {{ e.date }}</span><div style="font-size: 14px; margin-top: 2px">{{ e.memo }}</div></div>
+<span style="padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; {{ e.srcStyle }}">{{ e.src }}</span>
+</header>
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 560px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966"><th scope="col" style="padding: 8px 18px; font-weight: 600; width: 90px">Akun</th><th scope="col" style="padding: 8px; font-weight: 600">Nama akun</th><th scope="col" style="padding: 8px; font-weight: 600; text-align: right; width: 140px">Debit</th><th scope="col" style="padding: 8px 18px 8px 8px; font-weight: 600; text-align: right; width: 140px">Kredit</th></tr></thead>
+<tbody>
+<sc-for list="{{ e.lines }}" as="l" hint-placeholder-count="3">
+<tr style="border-top: 1px solid #ddd2c0"><td style="padding: 8px 18px; color: #665966">{{ l.code }}</td><td style="padding: 8px; {{ l.indent }}">{{ l.name }}</td><td style="padding: 8px; text-align: right">{{ l.dr }}</td><td style="padding: 8px 18px 8px 8px; text-align: right">{{ l.cr }}</td></tr>
+</sc-for>
+<tr style="border-top: 1px solid #2a2030; font-weight: 700"><td style="padding: 8px 18px"></td><td style="padding: 8px; display: flex; align-items: center; gap: 6px; color: #2c6577"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Seimbang</td><td style="padding: 8px; text-align: right">{{ e.total }}</td><td style="padding: 8px 18px 8px 8px; text-align: right">{{ e.total }}</td></tr>
+</tbody>
+</table>
+</div>
+</article>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ isTrial }}" hint-placeholder-val="{{ false }}">
+<section style="background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; flex-wrap: wrap; gap: 8px"><h2 style="margin: 0; font-size: 15px; font-weight: 600">Neraca saldo per 19 Oktober 2026</h2><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; background: #dcebef; color: #2c6577"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>Debit = kredit</span></div>
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 560px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966; background: #f6f1e8"><th scope="col" style="padding: 9px 18px; font-weight: 600; width: 90px">Akun</th><th scope="col" style="padding: 9px 8px; font-weight: 600">Nama akun</th><th scope="col" style="padding: 9px 8px; font-weight: 600; text-align: right">Debit</th><th scope="col" style="padding: 9px 18px 9px 8px; font-weight: 600; text-align: right">Kredit</th></tr></thead>
+<tbody>
+<sc-for list="{{ trial }}" as="a" hint-placeholder-count="18">
+<tr style="border-top: 1px solid #ddd2c0"><td style="padding: 8px 18px; color: #665966">{{ a.code }}</td><td style="padding: 8px">{{ a.name }}</td><td style="padding: 8px; text-align: right">{{ a.dr }}</td><td style="padding: 8px 18px 8px 8px; text-align: right">{{ a.cr }}</td></tr>
+</sc-for>
+<tr style="border-top: 1px solid #2a2030; font-weight: 700; font-size: 14px"><td style="padding: 10px 18px"></td><td style="padding: 10px 8px">Total</td><td style="padding: 10px 8px; text-align: right">Rp 316.882.000</td><td style="padding: 10px 18px 10px 8px; text-align: right">Rp 316.882.000</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+</sc-if>
+
+<sc-if value="{{ isReports }}" hint-placeholder-val="{{ false }}">
+<div class="r3">
+<sc-for list="{{ reports }}" as="r" hint-placeholder-count="6">
+<a href="#" style="display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: 10px; background: #fffcf6; border: 1px solid #ddd2c0; text-decoration: none; color: #2a2030">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#5b2648" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l4 4v14H6zM16 3v4h4M9 12h8M9 16h8"></path></svg>
+<span style="font-weight: 600; font-size: 15px">{{ r.t }}</span><span style="font-size: 13px; line-height: 19px; color: #665966">{{ r.d }}</span>
+</a>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<aside style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<section aria-labelledby="close" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<h2 id="close" class="serif" style="margin: 0 0 4px; font-size: 20px; line-height: 26px; font-weight: 420">Tutup buku Oktober</h2>
+<div style="font-size: 13px; color: #665966; margin-bottom: 12px">3 dari 6 langkah selesai</div>
+<div style="height: 6px; border-radius: 9999px; background: #ece3d4; margin-bottom: 14px"><div style="height: 6px; width: 50%; border-radius: 9999px; background: #5b2648"></div></div>
+<ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<sc-for list="{{ steps }}" as="s" hint-placeholder-count="6">
+<li style="display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-top: 1px solid #ddd2c0; font-size: 13px; line-height: 19px">
+<span style="width: 20px; height: 20px; border-radius: 4px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; {{ s.box }}"><sc-if value="{{ s.done }}" hint-placeholder-val="{{ false }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#fbf5ec" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></span>
+<span style="flex: 1"><span style="display: block; font-weight: 600">{{ s.t }}</span><span style="display: block; color: #665966">{{ s.d }}</span></span>
+</li>
+</sc-for>
+</ul>
+</section>
+<section style="padding: 18px; border-radius: 10px; background: #f3e8cc; color: #2a2030">
+<div class="eyebrow" style="color: #7a5c16; margin-bottom: 6px">Pajak</div>
+<div style="font-weight: 600">PPh final UMKM 0,5% · Rp 432.000</div>
+<div style="font-size: 13px; line-height: 19px; margin-top: 4px">Dihitung dari omzet bruto Oktober. Setor paling lambat 15 November 2026.</div>
+</section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1500}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'journal' }; }
+  renderVals() {
+    const rp = (n) => n ? 'Rp ' + n.toLocaleString('id-ID') : '';
+    const Ln = (code, name, dr, cr) => ({ code, name, dr: rp(dr), cr: rp(cr), indent: cr ? 'padding-left:28px' : '' });
+    const auto = 'background:#dcebef;color:#2c6577', man = 'background:#ece3d4;color:#2a2030';
+    const t = this.state.tab;
+    const tabDefs = [['journal', 'Jurnal umum'], ['trial', 'Neraca saldo'], ['reports', 'Laporan']];
+    return {
+      tabs: tabDefs.map(([k, l]) => ({ label: l, sel: t === k ? 'true' : 'false', style: t === k ? 'background:#fffcf6;color:#2a2030;box-shadow:0 1px 2px #2a20301a' : 'background:transparent;color:#665966', pick: () => this.setState({ tab: k }) })),
+      isJournal: t === 'journal', isTrial: t === 'trial', isReports: t === 'reports',
+      entries: [
+        { no: 'JU-1019-14', date: '19 Okt 2026', memo: 'Penjualan TN-2610-0482 · QRIS via Midtrans', src: 'Otomatis · Midtrans', srcStyle: auto, total: rp(743000), lines: [
+          Ln('1-1130', 'Piutang Midtrans', 737799, 0), Ln('6-1400', 'Beban payment gateway', 5201, 0), Ln('4-1000', 'Penjualan', 0, 718000), Ln('4-1100', 'Pendapatan ongkos kirim', 0, 25000) ] },
+        { no: 'JU-1019-15', date: '19 Okt 2026', memo: 'HPP TN-2610-0482 · 2 set keluar gudang', src: 'Otomatis · Stok', srcStyle: auto, total: rp(272000), lines: [
+          Ln('5-1000', 'Harga pokok penjualan', 272000, 0), Ln('1-1300', 'Persediaan barang jadi', 0, 272000) ] },
+        { no: 'JU-1018-09', date: '18 Okt 2026', memo: 'Settlement Midtrans masuk BCA', src: 'Otomatis · Mutasi BCA', srcStyle: auto, total: rp(4211420), lines: [
+          Ln('1-1120', 'Bank BCA operasional', 4211420, 0), Ln('1-1130', 'Piutang Midtrans', 0, 4211420) ] },
+        { no: 'JU-1017-04', date: '17 Okt 2026', memo: 'Pembelian kain gingham 120 m · CV Tekstil Sejahtera', src: 'Manual · Sekar', srcStyle: man, total: rp(4800000), lines: [
+          Ln('1-1310', 'Persediaan bahan baku', 4800000, 0), Ln('1-1120', 'Bank BCA operasional', 0, 4800000) ] }
+      ],
+      trial: [
+        ['1-1110', 'Kas kecil', 1250000, 0], ['1-1120', 'Bank BCA operasional', 121400000, 0], ['1-1130', 'Piutang Midtrans', 27200000, 0],
+        ['1-1140', 'Piutang marketplace', 18200000, 0], ['1-1300', 'Persediaan', 64500000, 0], ['1-2100', 'Peralatan jahit & studio', 18000000, 0],
+        ['2-1000', 'Utang usaha', 0, 12400000], ['2-1100', 'Utang kartu kredit', 0, 3880000], ['2-1200', 'Utang PPh final', 0, 432000],
+        ['3-1000', 'Modal pemilik', 0, 150000000], ['3-2000', 'Laba ditahan', 0, 63770000], ['4-1000', 'Penjualan bersih', 0, 86400000],
+        ['5-1000', 'Harga pokok penjualan', 37200000, 0], ['6-1100', 'Beban iklan', 9800000, 0], ['6-1200', 'Beban gaji & honor', 10500000, 0],
+        ['6-1300', 'Beban sewa', 3000000, 0], ['6-1500', 'Beban kemasan', 2400000, 0], ['6-1900', 'Beban lain-lain', 3000000, 0], ['7-1000', 'Beban PPh final', 432000, 0]
+      ].map(([code, name, d, c]) => ({ code, name, dr: rp(d), cr: rp(c) })),
+      reports: [
+        { t: 'Laba rugi', d: 'Per bulan, kuartal, atau tahun. Bandingkan dengan periode lalu.' },
+        { t: 'Neraca', d: 'Aset, kewajiban, dan modal per tanggal pilihan.' },
+        { t: 'Arus kas', d: 'Metode langsung dari mutasi BCA dan settlement gateway.' },
+        { t: 'Buku besar', d: 'Rincian transaksi per akun, bisa disaring per kanal.' },
+        { t: 'Laporan stok & HPP', d: 'Nilai persediaan per SKU dengan metode rata-rata.' },
+        { t: 'Rekap pajak', d: 'Dasar PPh final UMKM 0,5% per bulan, siap disetor.' }
+      ],
+      steps: [
+        { t: 'Rekonsiliasi bank BCA', d: 'Semua mutasi tercatat', done: true },
+        { t: 'Catat gaji Oktober', d: 'Rp 10,5 jt · 3 orang', done: true },
+        { t: 'Cocokkan tagihan Meta Ads', d: 'Invoice kartu kredit', done: true },
+        { t: 'Rekonsiliasi Midtrans', d: '2 transaksi selisih perlu dicek', done: false },
+        { t: 'Stok opname', d: 'Hitung fisik gudang Bandung', done: false },
+        { t: 'Kunci periode', d: 'Setelah semua langkah selesai', done: false }
+      ].map((s) => ({ ...s, box: s.done ? 'background:#5b2648' : 'box-shadow:inset 0 0 0 1.5px #8c7f6f' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

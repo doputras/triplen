@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN · Pengiriman</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button,input{font-family:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+</style>
+</helmet>
+<div style="width: 390px; height: 1620px; overflow: hidden; background: #f6f1e8; color: #2a2030; position: relative">
+
+<header style="height: 60px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd2c0">
+<a href="Store-Bag-Mobile.dc.html" aria-label="Kembali ke keranjang" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<img src="/_blob/84a3b5b70061b9c0d8e4e7f760d06df6" alt="3N Collections" style="height: 32px; width: auto">
+<span style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2c6577" title="Checkout aman"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Checkout aman"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></span>
+</header>
+
+<ol aria-label="Langkah checkout" style="list-style: none; margin: 0; padding: 14px 16px; display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #665966; border-bottom: 1px solid #ddd2c0">
+<li style="display: flex; align-items: center; gap: 6px; color: #2a2030"><span style="width: 20px; height: 20px; border-radius: 9999px; background: #dcebef; color: #2c6577; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></span>Keranjang</li>
+<li aria-hidden="true" style="flex: 1; height: 1px; background: #5b2648"></li>
+<li aria-current="step" style="color: #5b2648; display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; border-radius: 9999px; background: #5b2648; color: #fbf5ec; display: flex; align-items: center; justify-content: center; font-size: 11px">2</span>Pengiriman</li>
+<li aria-hidden="true" style="flex: 1; height: 1px; background: #ddd2c0"></li>
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; border-radius: 9999px; box-shadow: inset 0 0 0 1.5px #8c7f6f; display: flex; align-items: center; justify-content: center; font-size: 11px">3</span>Bayar</li>
+</ol>
+
+<button onClick="{{ toggleSum }}" aria-expanded="{{ sumOpen }}" style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0 16px; height: 56px; border: 0; background: #ece3d4; color: #2a2030; font-size: 14px; font-weight: 600">
+<span style="display: flex; align-items: center; gap: 10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"></path><path d="M9 8V6a3 3 0 0 1 6 0v2"></path></svg>{{ sumLabel }}</span>
+<span class="tnum">{{ total }}</span>
+</button>
+<sc-if value="{{ showSum }}" hint-placeholder-val="{{ false }}">
+<div style="background: #ece3d4; padding: 0 16px 16px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; gap: 12px; align-items: center"><img src="/_blob/b1a72cc8a89456dd01729fd72628b70b" alt="" style="width: 44px; height: 55px; object-fit: cover; border-radius: 4px"><span style="flex: 1">Sky Gingham Set · M</span><span class="tnum">Rp 289.000</span></div>
+<div style="display: flex; gap: 12px; align-items: center"><img src="/_blob/b540e18436471bea3adceb8b2769dc6a" alt="" style="width: 44px; height: 55px; object-fit: cover; border-radius: 4px"><span style="flex: 1">Plum Satin Set · L</span><span class="tnum">Rp 429.000</span></div>
+</div>
+</sc-if>
+
+<form style="padding: 24px 16px 0; display: flex; flex-direction: column; gap: 28px">
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px">
+<legend class="serif" style="font-size: 22px; line-height: 28px; font-weight: 420; padding: 0; margin-bottom: 14px">Kontak</legend>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="wa" style="font-size: 14px; font-weight: 600">Nomor WhatsApp</label><div style="display: flex; height: 48px; border: 1.5px solid #8c7f6f; border-radius: 4px; background: #fffcf6; overflow: hidden"><span class="tnum" style="display: flex; align-items: center; padding: 0 12px; background: #ece3d4; font-size: 15px; border-right: 1px solid #ddd2c0">+62</span><input id="wa" inputmode="tel" value="812 2045 7781" class="tnum" style="flex: 1; min-width: 0; border: 0; background: transparent; padding: 0 12px; font-size: 15px; color: #2a2030"></div><span style="font-size: 13px; line-height: 20px; color: #665966">Kami kirim nomor resi dan kabar pesanan lewat WhatsApp.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="em" style="font-size: 14px; font-weight: 600">Email <span style="font-weight: 400; color: #665966">(untuk invoice)</span></label><input id="em" type="email" value="nadia.p@gmail.com" style="height: 48px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #8c7f6f; background: #fffcf6; font-size: 15px; color: #2a2030"></div>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px">
+<legend class="serif" style="font-size: 22px; line-height: 28px; font-weight: 420; padding: 0; margin-bottom: 14px">Alamat pengiriman</legend>
+<div style="padding: 16px; border-radius: 10px; background: #fffcf6; box-shadow: inset 0 0 0 2px #5b2648; display: flex; gap: 14px">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 9999px; box-shadow: inset 0 0 0 6px #5b2648; flex: 0 0 auto; margin-top: 2px"></span>
+<div style="flex: 1; font-size: 14px; line-height: 22px"><div style="font-weight: 600; font-size: 15px">Nadia Putri <span style="font-weight: 600; font-size: 12px; padding: 1px 6px; border-radius: 2px; background: #ece3d4; margin-left: 4px">Rumah</span></div><div>Jl. Cihampelas No. 118, Cipaganti, Coblong</div><div>Kota Bandung, Jawa Barat 40131</div></div>
+<a href="#" style="font-size: 13px; font-weight: 600">Ubah</a>
+</div>
+<button type="button" style="height: 48px; border-radius: 4px; border: 1.5px dashed #8c7f6f; background: transparent; color: #2a2030; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Kirim ke alamat lain</button>
+</fieldset>
+
+<fieldset style="border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px">
+<legend class="serif" style="font-size: 22px; line-height: 28px; font-weight: 420; padding: 0; margin-bottom: 14px">Pengiriman</legend>
+<sc-for list="{{ couriers }}" as="c" hint-placeholder-count="4">
+<button type="button" role="radio" aria-checked="{{ c.sel }}" onClick="{{ c.pick }}" style="display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 10px; border: 0; background: #fffcf6; text-align: left; color: #2a2030; {{ c.ring }}">
+<span aria-hidden="true" style="width: 20px; height: 20px; border-radius: 9999px; flex: 0 0 auto; {{ c.dot }}"></span>
+<span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600; font-size: 15px">{{ c.name }}</span><span style="display: block; font-size: 13px; line-height: 20px; color: #665966">{{ c.eta }}</span></span>
+<span class="tnum" style="font-weight: 600; font-size: 15px">{{ c.price }}</span>
+</button>
+</sc-for>
+</fieldset>
+</form>
+
+<section aria-label="Ringkasan" style="margin: 24px 16px 0; padding: 16px; border-radius: 10px; background: #fffcf6; border: 1px solid #ddd2c0; display: flex; flex-direction: column; gap: 8px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span>Subtotal</span><span class="tnum">Rp 718.000</span></div>
+<div style="display: flex; justify-content: space-between"><span>Ongkos kirim · {{ courierShort }}</span><span class="tnum">{{ ship }}</span></div>
+<div style="display: flex; justify-content: space-between"><span>Bungkus hadiah</span><span>Gratis</span></div>
+<div style="height: 1px; background: #ddd2c0; margin: 4px 0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">Total</span><span class="tnum" style="font-size: 18px; font-weight: 600">{{ total }}</span></div>
+</section>
+
+<div style="padding: 18px 16px 0">
+<a href="Store-Payment-Mobile.dc.html" style="height: 54px; border-radius: 4px; background: #5b2648; color: #fbf5ec; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 4px #5b2648, inset 0 0 0 6px rgba(251,245,236,0.42)">Lanjut ke pembayaran<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1620}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { c: 0, sum: false }; }
+  renderVals() {
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const list = [
+      { name: 'GoSend Same Day', short: 'GoSend', eta: 'Tiba hari ini sebelum 21.00 · area Bandung', fee: 25000 },
+      { name: 'SiCepat BEST', short: 'SiCepat', eta: 'Estimasi tiba 1–2 hari', fee: 22000 },
+      { name: 'JNE Reguler', short: 'JNE', eta: 'Estimasi tiba 2–3 hari', fee: 18000 },
+      { name: 'J&T Express', short: 'J&T', eta: 'Estimasi tiba 2–4 hari', fee: 17000 }
+    ];
+    const c = this.state.c, cur = list[c];
+    return {
+      couriers: list.map((x, i) => ({
+        name: x.name, eta: x.eta, price: rp(x.fee), sel: i === c ? 'true' : 'false',
+        ring: i === c ? 'box-shadow:inset 0 0 0 2px #5b2648' : 'box-shadow:inset 0 0 0 1px #ddd2c0',
+        dot: i === c ? 'box-shadow:inset 0 0 0 6px #5b2648' : 'box-shadow:inset 0 0 0 1.5px #8c7f6f',
+        pick: () => this.setState({ c: i })
+      })),
+      courierShort: cur.short, ship: rp(cur.fee), total: rp(718000 + cur.fee),
+      showSum: this.state.sum, sumOpen: this.state.sum ? 'true' : 'false',
+      sumLabel: this.state.sum ? 'Sembunyikan ringkasan' : 'Lihat ringkasan · 2 barang',
+      toggleSum: () => this.setState({ sum: !this.state.sum })
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN · Keranjang</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:15px;line-height:24px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button,input{font-family:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+</style>
+</helmet>
+<div style="width: 390px; height: 1300px; overflow: hidden; background: #f6f1e8; color: #2a2030; position: relative">
+
+<header style="height: 60px; padding: 0 6px 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd2c0">
+<h1 style="margin: 0; display: flex; align-items: baseline; gap: 6px"><span style="font-size: 24px; line-height: 24px; font-weight: 700; letter-spacing: -0.03em">Your</span><span class="serif" style="font-size: 26px; line-height: 24px; font-style: italic; font-weight: 380; color: #5b2648">bag.</span></h1>
+<a href="Store-Product-Mobile.dc.html" aria-label="Tutup keranjang" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></a>
+</header>
+
+<ol aria-label="Langkah checkout" style="list-style: none; margin: 0; padding: 14px 16px; display: flex; gap: 8px; align-items: center; font-size: 12px; line-height: 16px; font-weight: 600; color: #665966; border-bottom: 1px solid #ddd2c0">
+<li aria-current="step" style="color: #5b2648; display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; border-radius: 9999px; background: #5b2648; color: #fbf5ec; display: flex; align-items: center; justify-content: center; font-size: 11px">1</span>Keranjang</li>
+<li aria-hidden="true" style="flex: 1; height: 1px; background: #ddd2c0"></li>
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; border-radius: 9999px; box-shadow: inset 0 0 0 1.5px #8c7f6f; display: flex; align-items: center; justify-content: center; font-size: 11px">2</span>Pengiriman</li>
+<li aria-hidden="true" style="flex: 1; height: 1px; background: #ddd2c0"></li>
+<li style="display: flex; align-items: center; gap: 6px"><span style="width: 20px; height: 20px; border-radius: 9999px; box-shadow: inset 0 0 0 1.5px #8c7f6f; display: flex; align-items: center; justify-content: center; font-size: 11px">3</span>Bayar</li>
+</ol>
+
+<ul style="list-style: none; margin: 0; padding: 0 16px">
+<sc-for list="{{ lines }}" as="l" hint-placeholder-count="2">
+<li style="display: flex; gap: 14px; padding: 18px 0; border-bottom: 1px solid #ddd2c0">
+<img src="{{ l.img }}" alt="" style="width: 92px; height: 115px; object-fit: cover; border-radius: 4px; background: #ece3d4; flex: 0 0 auto">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+<div class="eyebrow" style="color: #665966; font-size: 10px; letter-spacing: 0.12em">{{ l.cut }}</div>
+<div class="serif" style="font-size: 17px; line-height: 22px; font-weight: 450">{{ l.name }}</div>
+<div style="font-size: 13px; color: #665966">Ukuran {{ l.size }}</div>
+<div style="display: flex; align-items: center; justify-content: space-between; margin-top: auto; padding-top: 8px">
+<div style="display: flex; align-items: center; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #8c7f6f; height: 40px">
+<button onClick="{{ l.dec }}" aria-label="Kurangi {{ l.name }}" style="width: 40px; height: 40px; border: 0; background: none; color: #2a2030; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"></path></svg></button>
+<span class="tnum" aria-live="polite" style="min-width: 24px; text-align: center; font-weight: 600">{{ l.qty }}</span>
+<button onClick="{{ l.inc }}" aria-label="Tambah {{ l.name }}" style="width: 40px; height: 40px; border: 0; background: none; color: #2a2030; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button>
+</div>
+<span class="tnum" style="font-size: 16px; font-weight: 600">{{ l.total }}</span>
+</div>
+</div>
+</li>
+</sc-for>
+</ul>
+
+<section style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<button onClick="{{ toggleGift }}" aria-pressed="{{ giftPressed }}" style="display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: 10px; border: 0; text-align: left; color: #2a2030; {{ giftStyle }}">
+<span style="width: 22px; height: 22px; border-radius: 4px; flex: 0 0 auto; display: flex; align-items: center; justify-content: center; {{ giftBox }}"><sc-if value="{{ gift }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fbf5ec" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if></span>
+<span style="flex: 1"><span style="display: block; font-weight: 600; font-size: 14px">Bungkus sebagai hadiah</span><span style="display: block; font-size: 13px; line-height: 20px; color: #665966">Kotak plum, pita ric-rac, kartu tulisan tangan. Gratis.</span></span>
+<img src="/_blob/e209980eb06d2011a0f9d4f12c7fe856" alt="" style="width: 26px; height: auto">
+</button>
+<sc-if value="{{ gift }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="msg" style="font-size: 14px; font-weight: 600">Pesan di kartu</label><textarea id="msg" rows="2" style="resize: none; padding: 12px 14px; border-radius: 4px; border: 1.5px solid #8c7f6f; background: #fffcf6; font-family: Fraunces, Georgia, serif; font-style: italic; font-size: 16px; line-height: 24px; color: #2a2030">Selamat tidur nyenyak, Ma.</textarea></div>
+</sc-if>
+<div style="display: flex; gap: 8px; align-items: flex-end">
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px"><label for="vc" style="font-size: 14px; font-weight: 600">Kode voucher</label><input id="vc" placeholder="Contoh: TIDURPULAS" style="height: 48px; padding: 0 14px; border-radius: 4px; border: 1.5px solid #8c7f6f; background: #fffcf6; font-size: 15px; color: #2a2030"></div>
+<button style="height: 48px; padding: 0 18px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-weight: 600; font-size: 14px">Pakai</button>
+</div>
+</section>
+
+<section aria-label="Ringkasan" style="margin: 20px 16px 0; padding: 18px 16px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; display: flex; flex-direction: column; gap: 10px; font-size: 14px">
+<div style="display: flex; justify-content: space-between"><span>Subtotal · {{ count }} barang</span><span class="tnum">{{ subtotal }}</span></div>
+<div style="display: flex; justify-content: space-between; color: #665966"><span>Ongkos kirim</span><span>Dihitung di langkah berikut</span></div>
+<div style="height: 1px; background: #ddd2c0"></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-weight: 600">Total sementara</span><span class="tnum" style="font-size: 18px; font-weight: 600">{{ subtotal }}</span></div>
+</section>
+
+<div style="padding: 18px 16px 0; display: flex; flex-direction: column; gap: 12px">
+<a href="Store-Checkout-Mobile.dc.html" style="height: 54px; border-radius: 4px; background: #5b2648; color: #fbf5ec; display: flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-size: 15px; font-weight: 600; box-shadow: inset 0 0 0 4px #5b2648, inset 0 0 0 6px rgba(251,245,236,0.42)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Lanjut ke pengiriman</a>
+<div style="text-align: center; font-size: 12px; line-height: 18px; color: #665966">QRIS · Virtual Account · E-wallet · Kartu · PayLater</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1300}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { q: [1, 1], gift: true }; }
+  renderVals() {
+    const items = [
+      { name: 'Sky Gingham Set', cut: 'Short Sleeve · Short Legs', size: 'M', price: 289000, img: '/_blob/b1a72cc8a89456dd01729fd72628b70b' },
+      { name: 'Plum Satin Set', cut: 'Long Sleeve · Long Legs', size: 'L', price: 429000, img: '/_blob/b540e18436471bea3adceb8b2769dc6a' }
+    ];
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const q = this.state.q;
+    const set = (i, v) => { const n = q.slice(); n[i] = Math.max(1, Math.min(9, v)); this.setState({ q: n }); };
+    const sub = items.reduce((a, it, i) => a + it.price * q[i], 0);
+    const g = this.state.gift;
+    return {
+      lines: items.map((it, i) => ({ ...it, qty: q[i], total: rp(it.price * q[i]), inc: () => set(i, q[i] + 1), dec: () => set(i, q[i] - 1) })),
+      count: q[0] + q[1], subtotal: rp(sub),
+      gift: g, giftPressed: g ? 'true' : 'false',
+      giftStyle: g ? 'background:#f1e3e8;box-shadow:inset 0 0 0 2px #5b2648' : 'background:#fffcf6;box-shadow:inset 0 0 0 1px #ddd2c0',
+      giftBox: g ? 'background:#5b2648' : 'box-shadow:inset 0 0 0 1.5px #8c7f6f',
+      toggleGift: () => this.setState({ gift: !g })
+    };
+  }
+}
+</script>
+</body>
+</html>

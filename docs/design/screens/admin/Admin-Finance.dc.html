@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Keuangan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+table{border-collapse:collapse;width:100%}
+.side{flex:0 0 248px;background:#3b1730}
+.topm{display:none}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.c3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.span2{grid-column:span 2}
+@media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){.c3{grid-template-columns:repeat(1,minmax(0,1fr))}.span2{grid-column:auto}}
+@media (max-width:860px){.side{display:none}.topm{display:flex}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #f6f1e8">
+<div class="side"><dc-import name="AdminNav" active="finance" hint-size="248px,980px"></dc-import></div>
+<main style="flex: 1 1 0; min-width: 0">
+<div class="topm" style="height: 56px; padding: 0 12px; align-items: center; justify-content: space-between; background: #3b1730; color: #f6f1e8"><button aria-label="Menu" style="width: 44px; height: 44px; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button><img src="/_blob/32ebade7375c8ca6ff73e66df86716fd" alt="TripleN Studio" style="height: 28px; width: auto"><span style="width: 44px"></span></div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div class="eyebrow" style="color: #665966; margin-bottom: 6px">Oktober 2026 · berjalan</div><h1 class="serif" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 380">Keuangan</h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 13px; font-weight: 600">Unggah mutasi bank</button>
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600; display: flex; align-items: center; gap: 8px; box-shadow: inset 0 0 0 3px #5b2648, inset 0 0 0 4.5px rgba(251,245,236,0.42)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Catat pengeluaran</button>
+</div>
+</div>
+
+<div class="k4">
+<div style="padding: 18px; background: #3b1730; color: #f6f1e8; border-radius: 10px; position: relative; overflow: hidden"><div style="font-size: 13px; color: #e9dccd">Kas &amp; bank</div><div class="tnum" style="font-size: 26px; line-height: 34px; font-weight: 600">Rp 148,6 jt</div><div style="font-size: 12px; color: #e9dccd">BCA Rp 121,4 jt · saldo Midtrans Rp 27,2 jt</div><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#d4b260" stroke-width="1.5" stroke-linejoin="round" style="position: absolute; right: 16px; top: 16px"><path d="M12 3c.6 4.2 2.8 6.4 7 7-4.2.6-6.4 2.8-7 7-.6-4.2-2.8-6.4-7-7 4.2-.6 6.4-2.8 7-7z"></path></svg></div>
+<div style="padding: 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Laba bersih (MTD)</div><div class="tnum" style="font-size: 26px; line-height: 34px; font-weight: 600">Rp 20,1 jt</div><div style="font-size: 12px; color: #665966">23% dari pendapatan bersih</div></div>
+<div style="padding: 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Margin kotor</div><div class="tnum" style="font-size: 26px; line-height: 34px; font-weight: 600">57%</div><div style="font-size: 12px; color: #665966">HPP rata-rata Rp 136 rb per set</div></div>
+<div style="padding: 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Piutang marketplace</div><div class="tnum" style="font-size: 26px; line-height: 34px; font-weight: 600">Rp 18,2 jt</div><div style="font-size: 12px; color: #665966">Shopee Rp 11,6 jt · Tokopedia Rp 6,6 jt</div></div>
+</div>
+
+<div class="c3">
+<section class="span2" aria-labelledby="cf" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; margin-bottom: 10px"><div><h2 id="cf" style="margin: 0; font-size: 15px; font-weight: 600">Arus kas mingguan</h2><div style="font-size: 13px; color: #665966">Masuk, keluar, dan saldo akhir minggu</div></div>
+<div style="display: flex; gap: 14px; font-size: 12px; color: #665966; align-items: center"><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #2c6577"></span>Masuk</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 10px; height: 10px; border-radius: 2px; background: #c98a95"></span>Keluar</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 14px; height: 2px; background: #5b2648"></span>Saldo</span></div></div>
+<svg viewBox="0 0 680 240" width="100%" role="img" aria-label="Arus kas delapan minggu terakhir, saldo naik dari 96 juta ke 148,6 juta" style="display: block">
+<sc-for list="{{ gy }}" as="g" hint-placeholder-count="4"><line x1="44" x2="672" y1="{{ g.y }}" y2="{{ g.y }}" stroke="#ddd2c0"></line><text x="36" y="{{ g.ty }}" text-anchor="end" font-size="11" fill="#665966" font-family="Plus Jakarta Sans">{{ g.l }}</text></sc-for>
+<sc-for list="{{ wk }}" as="w" hint-placeholder-count="8">
+<rect x="{{ w.x1 }}" y="{{ w.iy }}" width="22" height="{{ w.ih }}" fill="#2c6577" rx="2"></rect>
+<rect x="{{ w.x2 }}" y="{{ w.oy }}" width="22" height="{{ w.oh }}" fill="#c98a95" rx="2"></rect>
+<text x="{{ w.lx }}" y="232" text-anchor="middle" font-size="11" fill="#665966" font-family="Plus Jakarta Sans">{{ w.t }}</text>
+</sc-for>
+<polyline points="{{ bal }}" fill="none" stroke="#5b2648" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"></polyline>
+<text x="660" y="{{ balEndY }}" text-anchor="end" font-size="11" font-weight="600" fill="#5b2648" font-family="Plus Jakarta Sans">Rp 148,6 jt</text>
+</svg>
+<div style="font-size: 12px; color: #665966; margin-top: 4px">Batang memakai skala kiri (juta per minggu). Garis saldo memakai skala sendiri.</div>
+</section>
+
+<section aria-labelledby="pl" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<h2 id="pl" style="margin: 0 0 10px; font-size: 15px; font-weight: 600">Laba rugi ringkas</h2>
+<table class="tnum" style="font-size: 13px">
+<tbody>
+<sc-for list="{{ pl }}" as="r" hint-placeholder-count="10">
+<tr style="{{ r.rowStyle }}"><th scope="row" style="text-align: left; padding: 7px 0; {{ r.labelStyle }}">{{ r.l }}</th><td style="text-align: right; padding: 7px 0; {{ r.valStyle }}">{{ r.v }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+<a href="Admin-Accounting.dc.html" style="display: inline-flex; margin-top: 12px; font-size: 13px; font-weight: 600; min-height: 32px; align-items: center">Lihat laporan lengkap di Akuntansi</a>
+</section>
+</div>
+
+<section aria-labelledby="rec" style="background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding: 16px 20px">
+<div><h2 id="rec" style="margin: 0; font-size: 15px; font-weight: 600">Rekonsiliasi payment gateway</h2><div style="font-size: 13px; color: #665966">Transaksi Midtrans dicocokkan otomatis dengan pesanan dan mutasi BCA</div></div>
+<div style="display: flex; gap: 8px; font-size: 12px; font-weight: 600"><span style="padding: 3px 8px; border-radius: 2px; background: #dcebef; color: #2c6577">261 cocok</span><span style="padding: 3px 8px; border-radius: 2px; background: #f6dfe0; color: #a3262f">2 selisih</span><span style="padding: 3px 8px; border-radius: 2px; background: #f3e8cc; color: #7a5c16">11 menunggu settlement</span></div>
+</div>
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 900px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966; background: #f6f1e8"><th scope="col" style="padding: 10px 20px; font-weight: 600">Pesanan</th><th scope="col" style="padding: 10px 8px; font-weight: 600">Metode</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Bruto</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Biaya gateway</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Neto</th><th scope="col" style="padding: 10px 8px; font-weight: 600">Settlement</th><th scope="col" style="padding: 10px 20px 10px 8px; font-weight: 600">Status</th></tr></thead>
+<tbody>
+<sc-for list="{{ tx }}" as="t" hint-placeholder-count="6">
+<tr style="border-top: 1px solid #ddd2c0">
+<td style="padding: 11px 20px; font-weight: 600">{{ t.id }}<div style="font-weight: 400; color: #665966">{{ t.when }}</div></td>
+<td style="padding: 11px 8px">{{ t.m }}</td>
+<td style="padding: 11px 8px; text-align: right">{{ t.g }}</td>
+<td style="padding: 11px 8px; text-align: right; color: #665966">{{ t.f }}</td>
+<td style="padding: 11px 8px; text-align: right; font-weight: 600">{{ t.n }}</td>
+<td style="padding: 11px 8px; color: #665966">{{ t.s }}</td>
+<td style="padding: 11px 20px 11px 8px"><span style="display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; {{ t.style }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ t.icon }}"></path></svg>{{ t.st }}</span></td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<section aria-labelledby="exp" style="padding: 20px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px"><h2 id="exp" style="margin: 0; font-size: 15px; font-weight: 600">Pengeluaran per kategori</h2><span class="tnum" style="font-size: 13px; color: #665966">Total Rp 65,9 jt termasuk HPP</span></div>
+<div style="display: flex; height: 14px; border-radius: 2px; overflow: hidden; gap: 2px">
+<sc-for list="{{ exp }}" as="e" hint-placeholder-count="6"><span title="{{ e.l }}" style="display: block; height: 14px; background: {{ e.c }}; flex: {{ e.v }} 1 0"></span></sc-for>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 14px">
+<sc-for list="{{ exp }}" as="e" hint-placeholder-count="6"><div style="display: flex; align-items: center; gap: 8px; font-size: 13px"><span style="width: 10px; height: 10px; border-radius: 2px; background: {{ e.c }}"></span><span>{{ e.l }}</span><span class="tnum" style="font-weight: 600">{{ e.a }}</span></div></sc-for>
+</div>
+</section>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const ins = [14.2, 16.8, 15.1, 19.6, 18.4, 22.9, 24.1, 21.7];
+    const outs = [11.6, 12.9, 14.8, 13.2, 15.6, 14.1, 18.9, 13.7];
+    const bals = [96.0, 100.6, 100.9, 107.3, 110.1, 118.9, 124.1, 148.6];
+    const Y = (v) => 210 - v / 30 * 190;
+    const BY = (v) => 200 - (v - 90) / 65 * 170;
+    const labels = ['31 Agu', '7 Sep', '14 Sep', '21 Sep', '28 Sep', '5 Okt', '12 Okt', '19 Okt'];
+    const X = (i) => 60 + i * 78;
+    const rp = (n) => 'Rp ' + n.toLocaleString('id-ID');
+    const ok = { style: 'background:#dcebef;color:#2c6577', icon: 'M5 12.5l4.5 4.5L19 7', st: 'Cocok' };
+    const bad = { style: 'background:#f6dfe0;color:#a3262f', icon: 'M12 7v6M12 17h.01', st: 'Selisih' };
+    const wait = { style: 'background:#f3e8cc;color:#7a5c16', icon: 'M12 7v5l3 2', st: 'Menunggu' };
+    const T = (id, when, m, g, f, s, k) => ({ id, when, m, g: rp(g), f: '−' + rp(f), n: rp(g - f), s, ...k });
+    const L = (l, v, kind) => ({ l, v,
+      rowStyle: kind === 'total' ? 'border-top:1px solid #2a2030' : kind === 'sub' ? 'border-top:1px solid #ddd2c0' : '',
+      labelStyle: kind ? 'font-weight:600' : 'font-weight:400;color:#665966;padding-left:12px',
+      valStyle: kind === 'total' ? 'font-weight:700;font-size:15px' : kind ? 'font-weight:600' : '' });
+    return {
+      gy: [0, 10, 20, 30].map((v) => ({ y: Y(v), ty: Y(v) + 4, l: v + ' jt' })),
+      wk: ins.map((v, i) => ({ t: labels[i], x1: X(i) - 23, x2: X(i) + 1, lx: X(i), iy: Y(v), ih: 210 - Y(v), oy: Y(outs[i]), oh: 210 - Y(outs[i]) })),
+      bal: bals.map((v, i) => X(i) + ',' + BY(v).toFixed(1)).join(' '),
+      balEndY: BY(148.6) - 10,
+      pl: [
+        L('Pendapatan bersih', 'Rp 86,4 jt', 'sub'),
+        L('Harga pokok (HPP)', '−Rp 37,2 jt'),
+        L('Laba kotor', 'Rp 49,2 jt', 'sub'),
+        L('Iklan Meta', '−Rp 9,8 jt'),
+        L('Gaji & honor', '−Rp 10,5 jt'),
+        L('Sewa studio', '−Rp 3,0 jt'),
+        L('Kemasan & kado', '−Rp 2,4 jt'),
+        L('Foto & konten', '−Rp 1,5 jt'),
+        L('Biaya gateway', '−Rp 0,9 jt'),
+        L('Lain-lain', '−Rp 0,6 jt'),
+        L('PPh final UMKM 0,5%', '−Rp 0,4 jt'),
+        L('Laba bersih', 'Rp 20,1 jt', 'total')
+      ],
+      tx: [
+        T('TN-2610-0482', '19 Okt · 21.12', 'QRIS · GoPay', 743000, 5201, 'Masuk 20 Okt', wait),
+        T('TN-2610-0479', '19 Okt · 18.40', 'VA BCA', 319000, 4000, 'Masuk 20 Okt', wait),
+        T('TN-2610-0466', '18 Okt · 22.05', 'Kartu Visa', 429000, 14441, '19 Okt · BCA', ok),
+        T('TN-2610-0461', '18 Okt · 13.17', 'ShopeePay', 578000, 11560, '19 Okt · BCA', ok),
+        T('TN-2610-0455', '17 Okt · 20.48', 'VA Mandiri', 289000, 4000, '18 Okt · BCA', bad),
+        T('TN-2610-0450', '17 Okt · 09.02', 'Kredivo', 718000, 16514, '18 Okt · BCA', ok)
+      ],
+      exp: [
+        { l: 'HPP / produksi', a: 'Rp 37,2 jt', v: 37.2, c: '#3b1730' },
+        { l: 'Gaji & honor', a: 'Rp 10,5 jt', v: 10.5, c: '#5b2648' },
+        { l: 'Iklan Meta', a: 'Rp 9,8 jt', v: 9.8, c: '#8c5a7a' },
+        { l: 'Sewa studio', a: 'Rp 3,0 jt', v: 3.0, c: '#b38aa3' },
+        { l: 'Kemasan & kado', a: 'Rp 2,4 jt', v: 2.4, c: '#ab8424' },
+        { l: 'Lainnya', a: 'Rp 3,0 jt', v: 3.0, c: '#8c7f6f' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

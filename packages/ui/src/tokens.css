@@ -1,0 +1,174 @@
+/*
+ * TripleN design tokens (docs/design/tokens.json) as Tailwind v4 theme variables.
+ * Day is the default; Night overrides the same variables under [data-theme="night"],
+ * so every utility (bg-linen, text-ink, ...) switches theme without extra classes.
+ */
+
+@theme {
+  --color-*: initial;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-linen: #f6f1e8;
+  --color-linen-raised: #fffcf6;
+  --color-oat: #ece3d4;
+  --color-line: #ddd2c0;
+  --color-line-strong: #8c7f6f;
+  --color-ink: #2a2030;
+  --color-ink-muted: #665966;
+  --color-plum: #5b2648;
+  --color-on-plum: #fbf5ec;
+  --color-plum-soft: #f1e3e8;
+  --color-plum-deep: #3b1730;
+  --color-on-plum-deep: #f6f1e8;
+  --color-gold: #ab8424;
+  --color-gold-ink: #7a5c16;
+  --color-gold-soft: #f3e8cc;
+  --color-success: #2c6577;
+  --color-success-soft: #dcebef;
+  --color-danger: #a3262f;
+  --color-danger-soft: #f6dfe0;
+
+  /* Photo swatches: PatternSwatch and collection chips only, never UI chrome. */
+  --color-fabric-cherry: #b0233a;
+  --color-fabric-sage: #93a89a;
+  --color-fabric-sky: #9dbfdf;
+  --color-fabric-ricrac: #e0559a;
+  --color-fabric-cornflower: #8ea0c9;
+  --color-fabric-butter: #f0d77e;
+  --color-fabric-blush: #f2d6da;
+  --color-fabric-rose: #c98a95;
+  --color-fabric-plum-satin: #4d2341;
+  --color-fabric-cream: #fbf6ea;
+
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-lg: 18px;
+
+  --shadow-lift: 0 1px 2px #2a20300d, 0 8px 24px -8px #2a203024;
+  --shadow-float: 0 2px 6px #2a203014, 0 24px 48px -12px #2a203033;
+  --shadow-focus: 0 0 0 2px var(--color-linen), 0 0 0 4px var(--color-plum);
+  /* The primary button's inset cream "piping" line. */
+  --shadow-piping: inset 0 0 0 4px var(--color-plum), inset 0 0 0 6px rgb(251 245 236 / 0.42);
+  /* The same line on a plum-deep ground: the primary button's hover state. */
+  --shadow-piping-deep: inset 0 0 0 4px var(--color-plum-deep), inset 0 0 0 6px rgb(251 245 236 / 0.42);
+
+  --text-display-xl: 64px;
+  --text-display-xl--line-height: 68px;
+  --text-display-xl--letter-spacing: -0.02em;
+  --text-display: 44px;
+  --text-display--line-height: 50px;
+  --text-display--letter-spacing: -0.015em;
+  --text-heading-1: 32px;
+  --text-heading-1--line-height: 38px;
+  --text-heading-1--letter-spacing: -0.01em;
+  --text-heading-2: 24px;
+  --text-heading-2--line-height: 30px;
+  --text-product-name: 17px;
+  --text-product-name--line-height: 24px;
+  --text-body-lg: 17px;
+  --text-body-lg--line-height: 28px;
+  --text-body: 15px;
+  --text-body--line-height: 24px;
+  --text-body-sm: 13px;
+  --text-body-sm--line-height: 20px;
+  --text-label: 14px;
+  --text-label--line-height: 20px;
+  --text-price: 16px;
+  --text-price--line-height: 24px;
+  --text-caption: 12px;
+  --text-caption--line-height: 16px;
+
+  --ease-calm: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --container-measure: 38em;
+  --container-page: 1200px;
+}
+
+@theme inline {
+  --font-serif: var(--font-fraunces), "Iowan Old Style", Georgia, serif;
+  --font-sans: var(--font-jakarta), "Segoe UI", system-ui, sans-serif;
+}
+
+/* Night: a plum-black ground for browsing in bed. Fabric swatches stay the same. */
+[data-theme="night"] {
+  --color-linen: #1b1620;
+  --color-linen-raised: #241e29;
+  --color-oat: #2e2633;
+  --color-line: #3d3442;
+  --color-line-strong: #85798a;
+  --color-ink: #f3ece2;
+  --color-ink-muted: #b8acb6;
+  --color-plum: #dcaac7;
+  --color-on-plum: #1b1620;
+  --color-plum-soft: #3a2335;
+  --color-plum-deep: #4b2441;
+  --color-on-plum-deep: #f3ece2;
+  --color-gold: #d4b260;
+  --color-gold-ink: #e2c47e;
+  --color-gold-soft: #3a3020;
+  --color-success: #8fc6d6;
+  --color-success-soft: #1d3540;
+  --color-danger: #f2a0a6;
+  --color-danger-soft: #40222a;
+  --shadow-lift: 0 1px 2px #00000066, 0 8px 24px -8px #000000aa;
+  --shadow-float: 0 2px 6px #00000080, 0 24px 48px -12px #000000cc;
+  --shadow-piping: inset 0 0 0 4px var(--color-plum), inset 0 0 0 6px rgb(27 22 32 / 0.35);
+  --shadow-piping-deep: inset 0 0 0 4px var(--color-plum-deep), inset 0 0 0 6px rgb(243 236 226 / 0.35);
+  /* Re-declared so a Night section nested in a Day page (the dev-ui gallery) gets the Night ring. */
+  --shadow-focus: 0 0 0 2px var(--color-linen), 0 0 0 4px var(--color-plum);
+  color-scheme: dark;
+}
+
+/* Fraunces with its SOFT axis at 100: rounded terminals, like brushed cotton. */
+@utility serif {
+  font-family: var(--font-serif);
+  font-variation-settings: "SOFT" 100;
+}
+
+/* Uppercase kicker. Never longer than five words. */
+@utility eyebrow {
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Same look as --shadow-focus (2px gap, 2px plum), drawn with outline so it never fights shadow/ring utilities. */
+@utility focus-ring {
+  outline: 2px solid var(--color-plum);
+  outline-offset: 2px;
+}
+
+@layer base {
+  html {
+    background: var(--color-linen);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 24px;
+  }
+  a {
+    color: var(--color-plum);
+  }
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-plum);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 1ms !important;
+      animation-duration: 1ms !important;
+    }
+  }
+}

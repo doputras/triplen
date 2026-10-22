@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Detail lead</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}
+button{font-family:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+.noscroll::-webkit-scrollbar{display:none}
+</style>
+</helmet>
+<div style="width: 390px; height: 1240px; overflow: hidden; background: #f6f1e8; color: #2a2030; position: relative">
+
+<header style="height: 60px; padding: 0 6px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #ddd2c0">
+<a href="Admin-Mobile.dc.html" aria-label="Kembali" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a>
+<span style="font-size: 15px; font-weight: 600">Lead</span>
+<button aria-label="Opsi lain" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: none; border: 0; color: #2a2030"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></button>
+</header>
+
+<section style="padding: 20px 16px 0; display: flex; gap: 14px; align-items: center">
+<span style="width: 52px; height: 52px; border-radius: 9999px; background: #2c6577; color: #fbf5ec; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">RS</span>
+<div style="flex: 1; min-width: 0"><h1 class="serif" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 420">Rina Setiawati</h1><div class="tnum" style="color: #665966">+62 857 •••• 2210 · Jakarta Selatan</div></div>
+</section>
+
+<div style="margin: 14px 16px 0; padding: 10px 12px; border-radius: 4px; background: #f3e8cc; color: #7a5c16; font-size: 13px; font-weight: 600; display: flex; gap: 8px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>Masuk 2j 14m lalu, belum dibalas</div>
+
+<section style="padding: 18px 16px 0">
+<div class="eyebrow" style="color: #665966; margin-bottom: 8px">Tahap</div>
+<div role="radiogroup" aria-label="Tahap lead" class="noscroll" style="display: flex; gap: 6px; overflow-x: auto">
+<sc-for list="{{ stages }}" as="s" hint-placeholder-count="5"><button role="radio" aria-checked="{{ s.sel }}" onClick="{{ s.pick }}" style="flex: 0 0 auto; height: 36px; padding: 0 12px; border-radius: 4px; border: 0; font-size: 13px; font-weight: 600; {{ s.style }}">{{ s.l }}</button></sc-for>
+</div>
+</section>
+
+<section style="margin: 18px 16px 0; padding: 16px; border-radius: 10px; background: #fffcf6; border: 1px solid #ddd2c0">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px"><span class="eyebrow" style="color: #665966">Dari iklan</span><span style="font-size: 11px; font-weight: 600; padding: 2px 6px; border-radius: 2px; background: #f1e3e8; color: #5b2648">Meta Lead Form</span></div>
+<div style="display: flex; gap: 12px; align-items: center">
+<img src="/_blob/b1a72cc8a89456dd01729fd72628b70b" alt="" style="width: 48px; height: 60px; object-fit: cover; border-radius: 4px; background: #ece3d4">
+<div style="font-size: 13px; line-height: 19px"><div style="font-weight: 600">Gingham Edit · Formulir lead</div><div style="color: #665966">Iklan: Detail ric-rac · carousel · Instagram Feed</div></div>
+</div>
+<dl style="margin: 14px 0 0; display: grid; grid-template-columns: 120px 1fr; gap: 8px 12px; font-size: 13px; line-height: 19px">
+<dt style="color: #665966">Ukuran biasa</dt><dd style="margin: 0; font-weight: 600">S</dd>
+<dt style="color: #665966">Motif favorit</dt><dd style="margin: 0; font-weight: 600">Cherry Dot</dd>
+<dt style="color: #665966">Untuk</dt><dd style="margin: 0; font-weight: 600">Diri sendiri</dd>
+<dt style="color: #665966">Pertanyaan</dt><dd style="margin: 0">"Bahannya adem atau tidak untuk tidur tanpa AC?"</dd>
+</dl>
+</section>
+
+<section style="padding: 20px 16px 0">
+<div class="eyebrow" style="color: #665966; margin-bottom: 8px">Balasan cepat</div>
+<div class="noscroll" style="display: flex; gap: 8px; overflow-x: auto; margin-bottom: 10px">
+<sc-for list="{{ tpls }}" as="t" hint-placeholder-count="3"><button onClick="{{ t.pick }}" aria-pressed="{{ t.sel }}" style="flex: 0 0 auto; height: 34px; padding: 0 12px; border-radius: 9999px; border: 0; font-size: 12px; font-weight: 600; {{ t.style }}">{{ t.l }}</button></sc-for>
+</div>
+<label for="reply" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Pesan WhatsApp</label>
+<textarea id="reply" rows="5" style="width: 100%; box-sizing: border-box; resize: none; padding: 12px 14px; border-radius: 4px; border: 1.5px solid #8c7f6f; background: #fffcf6; font-family: inherit; font-size: 14px; line-height: 21px; color: #2a2030">{{ msg }}</textarea>
+</section>
+
+<section style="padding: 14px 16px 0; display: flex; flex-direction: column; gap: 10px">
+<button style="height: 52px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; box-shadow: inset 0 0 0 4px #5b2648, inset 0 0 0 6px rgba(251,245,236,0.42)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Kirim di WhatsApp</button>
+<button style="height: 48px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 14px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg>Buat link bayar (QRIS / VA)</button>
+</section>
+
+<section style="padding: 22px 16px 0">
+<div class="eyebrow" style="color: #665966; margin-bottom: 6px">Aktivitas</div>
+<ol style="list-style: none; margin: 0; padding: 0; font-size: 13px; line-height: 19px">
+<li style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd2c0"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #5b2648; margin-top: 6px; flex: 0 0 auto"></span><span style="flex: 1">Mengisi formulir lead di Instagram</span><span class="tnum" style="color: #665966">18.44</span></li>
+<li style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd2c0"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #8c7f6f; margin-top: 6px; flex: 0 0 auto"></span><span style="flex: 1">Ditugaskan otomatis ke Sekar</span><span class="tnum" style="color: #665966">18.44</span></li>
+<li style="display: flex; gap: 12px; padding: 8px 0; border-top: 1px solid #ddd2c0"><span style="width: 8px; height: 8px; border-radius: 9999px; background: #8c7f6f; margin-top: 6px; flex: 0 0 auto"></span><span style="flex: 1">Melihat Cherry Dot Set di situs, 2 kali</span><span class="tnum" style="color: #665966">18.51</span></li>
+</ol>
+</section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":1240}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { stage: 0, tpl: 0 }; }
+  renderVals() {
+    const s = this.state;
+    const stages = ['Baru', 'Dihubungi', 'Tertarik', 'Menunggu bayar', 'Pelanggan'];
+    const tpls = [
+      ['Jawab soal bahan', 'Halo Rina, terima kasih sudah mampir ke TripleN. Cherry Dot Set dari katun 120 gsm, ringan dan tetap sejuk walau tanpa AC. Ukuran S dadanya 96 cm, jatuhnya santai. Mau aku kirimkan foto detail bahannya?'],
+      ['Kirim tabel ukuran', 'Halo Rina, ini tabel ukuran Cherry Dot Set. Untuk ukuran S: lingkar dada 96 cm, panjang baju 64 cm. Kalau ragu, ceritakan tinggi dan beratmu, nanti aku bantu pilihkan.'],
+      ['Tawarkan set lengkap', 'Halo Rina, Cherry Dot Set bisa dipasangkan dengan celana Long Legs untuk malam yang lebih dingin. Kalau mau, aku siapkan link bayar QRIS supaya praktis.']
+    ];
+    return {
+      stages: stages.map((l, i) => ({ l, sel: s.stage === i ? 'true' : 'false', style: s.stage === i ? 'background:#5b2648;color:#fbf5ec' : 'background:#fffcf6;color:#2a2030;box-shadow:inset 0 0 0 1.5px #ddd2c0', pick: () => this.setState({ stage: i }) })),
+      tpls: tpls.map(([l], i) => ({ l, sel: s.tpl === i ? 'true' : 'false', style: s.tpl === i ? 'background:#f1e3e8;color:#5b2648;box-shadow:inset 0 0 0 1.5px #5b2648' : 'background:#ece3d4;color:#2a2030', pick: () => this.setState({ tpl: i }) })),
+      msg: tpls[s.tpl][1]
+    };
+  }
+}
+</script>
+</body>
+</html>

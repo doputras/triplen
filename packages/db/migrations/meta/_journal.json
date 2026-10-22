@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1792430757174,
+      "tag": "0000_sloppy_firebrand",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1792430902114,
+      "tag": "0001_dapper_mimic",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792431209940,
+      "tag": "0002_grey_obadiah_stane",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>TripleN Studio · Pelanggan</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..600,100;1,9..144,300..600,100&amp;family=Plus+Jakarta+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f6f1e8;color:#2a2030;font-family:"Plus Jakarta Sans","Segoe UI",system-ui,sans-serif;font-size:14px;line-height:20px;-webkit-font-smoothing:antialiased}
+.serif{font-family:Fraunces,"Iowan Old Style",Georgia,serif;font-variation-settings:"SOFT" 100}
+.eyebrow{font-size:11px;line-height:16px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.tnum{font-variant-numeric:tabular-nums}
+a{color:#5b2648}a:hover{color:#3b1730}
+button,input{font-family:inherit}button{cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:none;box-shadow:0 0 0 2px #f6f1e8,0 0 0 4px #5b2648}
+table{border-collapse:collapse;width:100%}
+.side{flex:0 0 248px;background:#3b1730}
+.topm{display:none}
+.row:hover{background:#f1e3e8}
+.k4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.k4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.side{display:none}.topm{display:flex}}
+</style>
+</helmet>
+<div style="display: flex; min-height: 100vh; background: #f6f1e8">
+<div class="side"><dc-import name="AdminNav" active="crm" hint-size="248px,980px"></dc-import></div>
+<main style="flex: 1 1 0; min-width: 0">
+<div class="topm" style="height: 56px; padding: 0 12px; align-items: center; justify-content: space-between; background: #3b1730; color: #f6f1e8"><button aria-label="Menu" style="width: 44px; height: 44px; background: none; border: 0; color: inherit; display: flex; align-items: center; justify-content: center"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"></path></svg></button><img src="/_blob/32ebade7375c8ca6ff73e66df86716fd" alt="TripleN Studio" style="height: 28px; width: auto"><span style="width: 44px"></span></div>
+
+<div style="max-width: 1240px; margin: 0 auto; padding: 28px clamp(16px, 3vw, 36px) 48px; display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px">
+<div><div class="eyebrow" style="color: #665966; margin-bottom: 6px">CRM</div><h1 class="serif" style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 380">Pelanggan</h1></div>
+<div style="display: flex; gap: 10px; flex-wrap: wrap">
+<div style="display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.5px #8c7f6f; background: #fffcf6; min-width: 240px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#665966" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="M20 20l-4.5-4.5"></path></svg><label for="q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Cari pelanggan</label><input id="q" placeholder="Nama, nomor WA, kota" style="flex: 1; border: 0; background: transparent; font-size: 14px; color: #2a2030; outline: none; min-width: 0"></div>
+<button style="height: 40px; padding: 0 14px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 13px; font-weight: 600">Ekspor ke Meta Audience</button>
+</div>
+</div>
+
+<div class="k4">
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Total pelanggan</div><div class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600">1.284</div><div style="font-size: 12px; color: #665966">118 baru bulan ini</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Belanja ulang</div><div class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600">34%</div><div style="font-size: 12px; color: #665966">pelanggan beli 2× atau lebih</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Nilai seumur hidup rata-rata</div><div class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600">Rp 612 rb</div><div style="font-size: 12px; color: #665966">LTV, 12 bulan terakhir</div></div>
+<div style="padding: 16px 18px; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px"><div style="font-size: 13px; color: #665966">Berisiko pergi</div><div class="tnum" style="font-size: 24px; line-height: 32px; font-weight: 600; color: #a3262f">86</div><div style="font-size: 12px; color: #665966">tidak belanja lebih dari 90 hari</div></div>
+</div>
+
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start">
+<section aria-label="Daftar pelanggan" style="flex: 999 1 560px; min-width: 0; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; overflow: hidden">
+<div role="tablist" aria-label="Segmen" style="display: flex; gap: 6px; padding: 14px 16px; border-bottom: 1px solid #ddd2c0; flex-wrap: wrap">
+<sc-for list="{{ segs }}" as="s" hint-placeholder-count="5"><button role="tab" aria-selected="{{ s.sel }}" onClick="{{ s.pick }}" style="height: 34px; padding: 0 12px; border-radius: 4px; border: 0; font-size: 13px; font-weight: 600; {{ s.style }}">{{ s.label }} <span class="tnum" style="opacity: 0.8; font-weight: 500">{{ s.n }}</span></button></sc-for>
+</div>
+<div style="overflow-x: auto">
+<table class="tnum" style="min-width: 640px; font-size: 13px">
+<thead><tr style="text-align: left; color: #665966; background: #f6f1e8"><th scope="col" style="padding: 10px 16px; font-weight: 600">Pelanggan</th><th scope="col" style="padding: 10px 8px; font-weight: 600">Segmen</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">Pesanan</th><th scope="col" style="padding: 10px 8px; font-weight: 600; text-align: right">LTV</th><th scope="col" style="padding: 10px 16px 10px 8px; font-weight: 600">Terakhir beli</th></tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="c" hint-placeholder-count="8">
+<tr class="row" style="border-top: 1px solid #ddd2c0; {{ c.bg }}">
+<td style="padding: 0"><button onClick="{{ c.pick }}" aria-pressed="{{ c.sel }}" style="width: 100%; display: flex; gap: 10px; align-items: center; padding: 10px 16px; border: 0; background: transparent; text-align: left; color: #2a2030"><span style="width: 32px; height: 32px; border-radius: 9999px; background: {{ c.avBg }}; color: {{ c.avFg }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex: 0 0 auto">{{ c.ini }}</span><span><span style="display: block; font-weight: 600; font-size: 14px">{{ c.name }}</span><span style="display: block; color: #665966">{{ c.city }}</span></span></button></td>
+<td style="padding: 10px 8px"><span style="padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; {{ c.segStyle }}">{{ c.seg }}</span></td>
+<td style="padding: 10px 8px; text-align: right">{{ c.orders }}</td>
+<td style="padding: 10px 8px; text-align: right; font-weight: 600">{{ c.ltv }}</td>
+<td style="padding: 10px 16px 10px 8px; color: #665966">{{ c.last }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+
+<aside aria-label="Profil pelanggan" style="flex: 1 1 340px; min-width: 0; background: #fffcf6; border: 1px solid #ddd2c0; border-radius: 10px; padding: 22px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; gap: 14px; align-items: center">
+<span style="width: 52px; height: 52px; border-radius: 9999px; background: {{ p.avBg }}; color: {{ p.avFg }}; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 17px">{{ p.ini }}</span>
+<div style="flex: 1; min-width: 0"><div class="serif" style="font-size: 22px; line-height: 28px; font-weight: 420">{{ p.name }}</div><div style="color: #665966">{{ p.city }} · pelanggan sejak {{ p.since }}</div></div>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap"><span style="padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; {{ p.segStyle }}">{{ p.seg }}</span><sc-for list="{{ p.tags }}" as="t" hint-placeholder-count="2"><span style="padding: 2px 8px; border-radius: 2px; font-size: 12px; font-weight: 600; background: #ece3d4">{{ t }}</span></sc-for></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<div style="padding: 12px; border-radius: 4px; background: #f6f1e8"><div style="font-size: 12px; color: #665966">LTV</div><div class="tnum" style="font-weight: 600; font-size: 15px">{{ p.ltv }}</div></div>
+<div style="padding: 12px; border-radius: 4px; background: #f6f1e8"><div style="font-size: 12px; color: #665966">Pesanan</div><div class="tnum" style="font-weight: 600; font-size: 15px">{{ p.orders }}</div></div>
+<div style="padding: 12px; border-radius: 4px; background: #f6f1e8"><div style="font-size: 12px; color: #665966">Rata-rata</div><div class="tnum" style="font-weight: 600; font-size: 15px">{{ p.aov }}</div></div>
+</div>
+<div style="padding: 14px; border-radius: 4px; background: #f1e3e8; color: #2a2030; font-size: 13px; line-height: 20px"><div class="eyebrow" style="color: #5b2648; margin-bottom: 4px">Preferensi</div>{{ p.pref }}</div>
+<div>
+<div class="eyebrow" style="color: #665966; margin-bottom: 8px">Riwayat</div>
+<ol style="list-style: none; margin: 0; padding: 0; position: relative">
+<sc-for list="{{ p.timeline }}" as="e" hint-placeholder-count="4">
+<li style="display: flex; gap: 12px; padding: 8px 0; font-size: 13px; line-height: 19px"><span style="width: 8px; height: 8px; border-radius: 9999px; margin-top: 6px; flex: 0 0 auto; background: {{ e.dot }}"></span><span style="flex: 1">{{ e.text }}</span><span class="tnum" style="color: #665966; white-space: nowrap">{{ e.t }}</span></li>
+</sc-for>
+</ol>
+</div>
+<div style="display: flex; flex-direction: column; gap: 6px"><label for="note" style="font-size: 13px; font-weight: 600">Catatan tim</label><textarea id="note" rows="2" style="resize: vertical; padding: 10px 12px; border-radius: 4px; border: 1.5px solid #8c7f6f; background: #fffcf6; font-family: inherit; font-size: 13px; line-height: 20px; color: #2a2030">{{ p.note }}</textarea></div>
+<div style="display: flex; gap: 8px">
+<button style="flex: 1; height: 44px; border-radius: 4px; border: 0; background: #5b2648; color: #fbf5ec; font-size: 13px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: inset 0 0 0 3px #5b2648, inset 0 0 0 4.5px rgba(251,245,236,0.42)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"></path></svg>Kirim WhatsApp</button>
+<button style="flex: 1; height: 44px; border-radius: 4px; border: 0; background: transparent; box-shadow: inset 0 0 0 1.5px #5b2648; color: #5b2648; font-size: 13px; font-weight: 600">Buat voucher</button>
+</div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1400}}'>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { seg: 'all', id: 0 }; }
+  renderVals() {
+    const SEG = {
+      VIP: 'background:#f3e8cc;color:#7a5c16', Loyal: 'background:#f1e3e8;color:#5b2648',
+      Baru: 'background:#dcebef;color:#2c6577', Berisiko: 'background:#f6dfe0;color:#a3262f', Hadiah: 'background:#ece3d4;color:#2a2030'
+    };
+    const C = [
+      { name: 'Nadia Putri', city: 'Bandung', seg: 'VIP', orders: 8, ltv: 'Rp 2,94 jt', aov: 'Rp 368 rb', last: 'Hari ini', since: 'Mar 2025', tags: ['Ukuran M', 'Suka satin'], pref: 'Ukuran M atas, L bawah. Suka Plum Satin dan gingham. Sering beli sebagai hadiah untuk ibunya, selalu pilih bungkus kado.', note: 'Minta dikabari kalau ada satin warna sage.', timeline: [
+        { text: 'Bayar QRIS Rp 743.000 · TN-2610-0482', t: '19 Okt', dot: '#2c6577' }, { text: 'Klik iklan Meta "Rest, refined."', t: '19 Okt', dot: '#5b2648' },
+        { text: 'Chat WA: tanya ukuran XL untuk ibu', t: '2 Okt', dot: '#8c7f6f' }, { text: 'Tukar ukuran L ke M · selesai', t: '14 Sep', dot: '#8c7f6f' } ] },
+      { name: 'Rina Setiawati', city: 'Jakarta Selatan', seg: 'Baru', orders: 1, ltv: 'Rp 319 rb', aov: 'Rp 319 rb', last: '2 hari lalu', since: 'Okt 2026', tags: ['Dari Meta lead'], pref: 'Masuk dari formulir lead Meta. Tertarik Cherry Dot, ukuran S.', note: 'Tawarkan celana Long Legs untuk melengkapi set.', timeline: [
+        { text: 'Bayar VA BCA Rp 319.000', t: '17 Okt', dot: '#2c6577' }, { text: 'Isi formulir lead Meta', t: '16 Okt', dot: '#5b2648' } ] },
+      { name: 'Maya Lestari', city: 'Surabaya', seg: 'Loyal', orders: 5, ltv: 'Rp 1,61 jt', aov: 'Rp 322 rb', last: '12 hari lalu', since: 'Jan 2025', tags: ['Ukuran L'], pref: 'Selalu beli Long Sleeve. Bayar dengan ShopeePay.', note: '', timeline: [
+        { text: 'Bayar ShopeePay Rp 349.000', t: '7 Okt', dot: '#2c6577' }, { text: 'Ulasan bintang 5 untuk Sage Gingham', t: '20 Sep', dot: '#7a5c16' } ] },
+      { name: 'Dewi Anggraini', city: 'Yogyakarta', seg: 'Berisiko', orders: 3, ltv: 'Rp 897 rb', aov: 'Rp 299 rb', last: '94 hari lalu', since: 'Nov 2024', tags: ['Ukuran XL'], pref: 'Ukuran XL. Pernah minta dikabari stok Sky Gingham XL.', note: 'Kirim kabar saat XL restock.', timeline: [
+        { text: 'Minta dikabari: Sky Gingham XL', t: '30 Sep', dot: '#7a5c16' }, { text: 'Bayar GoPay Rp 289.000', t: '17 Jul', dot: '#2c6577' } ] },
+      { name: 'Fajar Nugroho', city: 'Bandung', seg: 'Hadiah', orders: 2, ltv: 'Rp 718 rb', aov: 'Rp 359 rb', last: '1 bulan lalu', since: 'Feb 2026', tags: ['Pembeli kado'], pref: 'Membeli untuk pasangan. Pilih bungkus kado dan kartu ucapan.', note: '', timeline: [ { text: 'Bayar kartu kredit Rp 429.000', t: '14 Sep', dot: '#2c6577' } ] },
+      { name: 'Intan Permata', city: 'Medan', seg: 'Loyal', orders: 4, ltv: 'Rp 1,28 jt', aov: 'Rp 320 rb', last: '20 hari lalu', since: 'Apr 2025', tags: ['Ukuran S'], pref: 'Ukuran S, suka motif dot.', note: '', timeline: [ { text: 'Bayar DANA Rp 319.000', t: '29 Sep', dot: '#2c6577' } ] },
+      { name: 'Sarah Hutapea', city: 'Bekasi', seg: 'Baru', orders: 1, ltv: 'Rp 289 rb', aov: 'Rp 289 rb', last: '5 hari lalu', since: 'Okt 2026', tags: ['Instagram'], pref: 'Datang dari Instagram @triplen.collections.', note: '', timeline: [ { text: 'Bayar QRIS Rp 289.000', t: '14 Okt', dot: '#2c6577' } ] },
+      { name: 'Ayu Kusuma', city: 'Denpasar', seg: 'Berisiko', orders: 2, ltv: 'Rp 608 rb', aov: 'Rp 304 rb', last: '121 hari lalu', since: 'Mar 2025', tags: [], pref: 'Terakhir membeli Blue Stripe Set.', note: '', timeline: [ { text: 'Bayar OVO Rp 319.000', t: '20 Jun', dot: '#2c6577' } ] }
+    ];
+    const AV = { VIP: ['#d4b260', '#3b1730'], Loyal: ['#5b2648', '#fbf5ec'], Baru: ['#2c6577', '#fbf5ec'], Berisiko: ['#a3262f', '#fbf5ec'], Hadiah: ['#ece3d4', '#2a2030'] };
+    const s = this.state;
+    const segDefs = [['all', 'Semua', 1284], ['VIP', 'VIP', 42], ['Loyal', 'Loyal', 396], ['Baru', 'Baru', 118], ['Berisiko', 'Berisiko', 86]];
+    const list = C.map((c, i) => ({ ...c, i })).filter((c) => s.seg === 'all' || c.seg === s.seg);
+    const id = list.some((c) => c.i === s.id) ? s.id : (list[0] ? list[0].i : 0);
+    const ini = (n) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+    const p = C[id];
+    return {
+      segs: segDefs.map(([k, l, n]) => ({ label: l, n, sel: s.seg === k ? 'true' : 'false', style: s.seg === k ? 'background:#5b2648;color:#fbf5ec' : 'background:transparent;color:#2a2030;box-shadow:inset 0 0 0 1.5px #ddd2c0', pick: () => this.setState({ seg: k }) })),
+      rows: list.map((c) => ({ ...c, ini: ini(c.name), segStyle: SEG[c.seg], avBg: AV[c.seg][0], avFg: AV[c.seg][1], sel: c.i === id ? 'true' : 'false', bg: c.i === id ? 'background:#f1e3e8' : '', pick: () => this.setState({ id: c.i }) })),
+      p: { ...p, ini: ini(p.name), segStyle: SEG[p.seg], avBg: AV[p.seg][0], avFg: AV[p.seg][1] }
+    };
+  }
+}
+</script>
+</body>
+</html>
