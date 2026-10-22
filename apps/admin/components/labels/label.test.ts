@@ -21,7 +21,7 @@ test('shippingLine: courier + service, without repeating the courier', () => {
   assert.equal(shippingLine('jne', 'REG'), 'JNE REG')
   assert.equal(shippingLine('jne', 'JNE Reguler'), 'JNE Reguler')
   assert.equal(shippingLine('gosend', 'GoSend Same Day'), 'GoSend Same Day')
-  assert.equal(shippingLine('anteraja', 'Regular'), 'ANTERAJA Regular')
+  assert.equal(shippingLine('anteraja', 'Regular'), 'AnterAja Regular')
   assert.equal(shippingLine('other', 'Paxel Sameday'), 'Paxel Sameday')
 })
 

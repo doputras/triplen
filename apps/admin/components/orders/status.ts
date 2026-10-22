@@ -1,4 +1,5 @@
 import type { OrderChannel, OrderStatus } from '@triplen/db'
+import { COURIERS } from '@triplen/db/shipping'
 import type { AdminIconName } from '../admin/AdminIcon'
 import type { PillTone } from '../admin/StatusPill'
 
@@ -30,7 +31,7 @@ export const NEXT_STATUS: Partial<Record<OrderStatus, OrderStatus>> = { paid: 'p
 /** A payment was reversed after the order was packed or shipped: a person has to decide what happens to the parcel. */
 export const needsReview = (payments: { details: Record<string, unknown> | null }[]) => payments.some((p) => p.details?.needsReview === true)
 
-export const COURIER_LABEL: Record<string, string> = { gosend: 'GoSend', sicepat: 'SiCepat', jne: 'JNE', jnt: 'J&T Express' }
+export const COURIER_LABEL: Record<string, string> = { gosend: 'GoSend', ...COURIERS }
 
 const SHIPPABLE: OrderStatus[] = ['paid', 'packed', 'shipped', 'delivered']
 

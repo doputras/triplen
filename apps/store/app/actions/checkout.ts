@@ -82,7 +82,7 @@ const checkoutSchema = z.object({
   destinationId: optional(40, 'Alamat belum benar.'),
 })
 
-const NOT_FOUND = 'Alamat ini belum kami temukan. Pilih kecamatan dari daftar pencarian.'
+const NOT_FOUND = 'Alamat ini belum kami temukan, pilih kecamatan dari daftar.'
 const placeName = (s: string) => s.toLowerCase().replace(/^\s*(kec\.?|kecamatan)\s+/, '').replace(/\s+/g, ' ').trim()
 
 /**

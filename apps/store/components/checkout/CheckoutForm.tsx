@@ -1,31 +1,89 @@
 'use client'
 
-import { useActionState, useEffect, useRef, useState } from 'react'
-import { isBandungArea, shippingOptions } from '@triplen/db/shipping'
-import { Button, InlineMessage, TextField, formatIDR } from '@triplen/ui'
+import { useActionState, useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { isBandungArea, shippingOptions, type ShippingOption } from '@triplen/db/shipping'
+import { Button, DestinationSearch, InlineMessage, TextField, destinationText, formatIDR, type DestinationOption } from '@triplen/ui'
+import { courierOptions, findDestinations } from '@/app/actions/shipping'
 import { submitCheckout } from './actions'
 import { ArrowRightIcon } from './icons'
 import { OrderSummary, summaryRows, type SummaryLine } from './OrderSummary'
 import { PhoneField } from './PhoneField'
 import { SummaryToggle } from './SummaryToggle'
 
-export type CheckoutValues = Record<'name' | 'whatsapp' | 'email' | 'addressLine' | 'district' | 'city' | 'province' | 'postalCode' | 'addressNote' | 'courier', string>
+export type CheckoutValues = Record<'name' | 'whatsapp' | 'email' | 'addressLine' | 'district' | 'city' | 'province' | 'postalCode' | 'addressNote' | 'courier' | 'service' | 'destinationId', string>
 export type BagTotals = { count: number; subtotalIdr: number; discountIdr: number; voucherCode: string | null; giftWrap: boolean }
 
 const LEGEND = 'serif mb-3.5 p-0 text-[22px] leading-7 font-[420]'
 const FIELDSET = 'm-0 flex min-w-0 flex-col gap-3.5 border-0 p-0'
+const VISIBLE_OPTIONS = 5
 
-/** Step 1: contact, address and courier. A real <form action>, so it still submits without JavaScript. */
-export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValues; lines: SummaryLine[]; totals: BagTotals }) {
-  const [state, formAction, pending] = useActionState(submitCheckout, { values: initial })
+const optionKey = (o: ShippingOption) => `${o.courier}|${o.service}`
+
+/**
+ * Step 1: contact, address and courier. A real <form action>, so it still submits without JavaScript.
+ * `initialOptions` are the couriers for the saved address, quoted on the server; `notice` is a message about the
+ * courier group to show on arrival (the pay step sent the customer back because the service went away).
+ */
+export function CheckoutForm({
+  initial,
+  initialOptions,
+  notice,
+  lines,
+  totals,
+}: {
+  initial: CheckoutValues
+  initialOptions: ShippingOption[]
+  notice?: string
+  lines: SummaryLine[]
+  totals: BagTotals
+}) {
+  const [state, formAction, pending] = useActionState(submitCheckout, { values: initial, ...(notice ? { field: 'shipping', message: notice } : {}) })
   const form = useRef<HTMLFormElement>(null)
   const v = state.values
-  const [city, setCity] = useState(v.city ?? '')
-  const [picked, setPicked] = useState(v.courier ?? '')
+  // The four address fields are controlled so a picked destination can fill them; typing in any of them drops the pick.
+  const [address, setAddress] = useState({ district: v.district ?? '', city: v.city ?? '', province: v.province ?? '', postalCode: v.postalCode ?? '' })
+  const [destinationId, setDestinationId] = useState(v.destinationId ?? '')
+  const [picked, setPicked] = useState(v.shipping ?? (v.courier ? `${v.courier}|${v.service ?? ''}` : ''))
+  // Quoted on the server: for the saved address at first (or the failed submit's, on a no-JS re-render), then per picked destination.
+  const [options, setOptions] = useState(state.options ?? initialOptions)
+  const [quoting, setQuoting] = useState(false)
+  const [showAll, setShowAll] = useState(false)
+  const quoteSeq = useRef(0) // only the newest quote may land: a slower, earlier answer is dropped
+  const [seen, setSeen] = useState(state)
+  if (state !== seen) {
+    setSeen(state)
+    if (state.options) setOptions(state.options) // a failed submit says which couriers this address really gets
+  }
 
-  // The courier list follows the city: GoSend is Bandung-area only. Until a pick is valid, the first option stands in.
-  const options = shippingOptions(city)
-  const courier = options.find((o) => o.courier === picked) ?? options[0]
+  function edit(field: keyof typeof address) {
+    return (e: ChangeEvent<HTMLInputElement>) => {
+      const next = { ...address, [field]: e.target.value }
+      setAddress(next)
+      setDestinationId('')
+      quoteSeq.current++
+      setQuoting(false)
+      setOptions(shippingOptions(next.city)) // with no picked destination the list follows the typed city
+    }
+  }
+
+  function pickDestination(d: DestinationOption) {
+    setAddress({ district: d.district, city: d.city, province: d.province, postalCode: d.postalCode })
+    setDestinationId(d.id)
+    const n = ++quoteSeq.current
+    setQuoting(true)
+    courierOptions(d.id, d.city)
+      .catch((): ShippingOption[] => [])
+      .then((quoted) => {
+        if (n !== quoteSeq.current) return
+        setOptions(quoted.length ? quoted : shippingOptions(d.city))
+        setQuoting(false)
+      })
+  }
+
+  // The picked service, or the first option until a pick is valid. A bag saved before services existed has none: the courier's first.
+  const [pickedCourier, pickedService] = picked.split('|')
+  const courier = options.find((o) => o.courier === pickedCourier && (!pickedService || o.service === pickedService)) ?? options[0]
+  const visible = options.filter((o, i) => showAll || i < VISIBLE_OPTIONS || o === courier)
   const total = totals.subtotalIdr - totals.discountIdr + courier.feeIdr
 
   // After a failed submit, move focus to the field the message is about.
@@ -34,6 +92,13 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
     const el = form.current?.elements.namedItem(state.field)
     ;(el instanceof RadioNodeList ? (el[0] as HTMLElement) : (el as HTMLElement | null))?.focus()
   }, [state])
+
+  // The button that listed the rest has just gone: keep keyboard focus in the group, on the first courier it revealed.
+  useEffect(() => {
+    if (!showAll) return
+    const radios = form.current?.elements.namedItem('shipping')
+    if (radios instanceof RadioNodeList) (radios[VISIBLE_OPTIONS] as HTMLElement | undefined)?.focus()
+  }, [showAll])
 
   const err = (field: string) => (state.field === field ? state.message : undefined)
 
@@ -73,8 +138,24 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
               required
               defaultValue={v.addressLine}
             />
+            <DestinationSearch
+              label="Cari kecamatan atau kode pos"
+              hint="Pilih dari daftar: kecamatan, kota, provinsi dan kode pos terisi sendiri."
+              search={findDestinations}
+              onPick={pickDestination}
+              defaultValue={destinationId ? destinationText(address) : ''}
+            />
+            <input type="hidden" name="destinationId" value={destinationId} />
             <div className="grid gap-3.5 sm:grid-cols-2">
-              <TextField label="Kecamatan" error={err('district')} name="district" autoComplete="address-level3" required defaultValue={v.district} />
+              <TextField
+                label="Kecamatan"
+                error={err('district')}
+                name="district"
+                autoComplete="address-level3"
+                required
+                value={address.district}
+                onChange={edit('district')}
+              />
               <TextField
                 label="Kota / Kabupaten"
                 hint="Contoh: Kota Bandung."
@@ -82,10 +163,18 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
                 name="city"
                 autoComplete="address-level2"
                 required
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
+                value={address.city}
+                onChange={edit('city')}
               />
-              <TextField label="Provinsi" error={err('province')} name="province" autoComplete="address-level1" required defaultValue={v.province} />
+              <TextField
+                label="Provinsi"
+                error={err('province')}
+                name="province"
+                autoComplete="address-level1"
+                required
+                value={address.province}
+                onChange={edit('province')}
+              />
               <TextField
                 label="Kode pos"
                 error={err('postalCode')}
@@ -94,25 +183,31 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
                 inputMode="numeric"
                 maxLength={5}
                 required
-                defaultValue={v.postalCode}
+                value={address.postalCode}
+                onChange={edit('postalCode')}
               />
             </div>
             <TextField label="Catatan untuk kurir (opsional)" error={err('addressNote')} name="addressNote" maxLength={200} defaultValue={v.addressNote} />
           </fieldset>
 
-          <fieldset className={`${FIELDSET} gap-2.5`}>
+          <fieldset className={`${FIELDSET} gap-2.5`} aria-busy={quoting}>
             <legend className={LEGEND}>Pengiriman</legend>
-            {options.map((o) => (
+            {err('shipping') && <InlineMessage tone="danger">{err('shipping')}</InlineMessage>}
+            {/* Always in the page so screen readers announce the change; empty:-mb-2.5 cancels the flex gap while it is empty. */}
+            <p aria-live="polite" className="m-0 text-body-sm text-ink-muted empty:-mb-2.5">
+              {quoting ? 'Menghitung ongkos kirim…' : destinationId ? null : 'Pilih kecamatan dari daftar untuk ongkos kirim sesuai alamatmu.'}
+            </p>
+            {visible.map((o) => (
               <label
-                key={o.courier}
+                key={optionKey(o)}
                 className="relative flex cursor-pointer items-center gap-3.5 rounded-md bg-linen-raised px-4 py-3.5 shadow-[inset_0_0_0_1px_var(--color-line)] transition-shadow duration-200 ease-calm has-checked:shadow-[inset_0_0_0_2px_var(--color-plum)] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-plum"
               >
                 <input
                   type="radio"
-                  name="courier"
-                  value={o.courier}
-                  checked={courier.courier === o.courier}
-                  onChange={() => setPicked(o.courier)}
+                  name="shipping"
+                  value={optionKey(o)}
+                  checked={o === courier}
+                  onChange={() => setPicked(optionKey(o))}
                   className="peer sr-only"
                 />
                 <span
@@ -121,17 +216,17 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block text-body font-semibold">{o.name}</span>
-                  <span className="block text-body-sm text-ink-muted">{o.eta}</span>
+                  {o.eta && <span className="block text-body-sm text-ink-muted">{o.eta}</span>}
                 </span>
                 <span className="text-body font-semibold tabular-nums">{formatIDR(o.feeIdr)}</span>
               </label>
             ))}
-            {!isBandungArea(city) && <p className="m-0 text-body-sm text-ink-muted">GoSend Same Day hanya untuk area Bandung dan Cimahi.</p>}
-            {err('courier') && (
-              <InlineMessage tone="danger" className="mt-1">
-                {err('courier')}
-              </InlineMessage>
+            {visible.length < options.length && (
+              <Button type="button" variant="secondary" size="sm" full onClick={() => setShowAll(true)}>
+                Tampilkan semua kurir ({options.length})
+              </Button>
             )}
+            {!isBandungArea(address.city) && <p className="m-0 text-body-sm text-ink-muted">GoSend Same Day hanya untuk area Bandung dan Cimahi.</p>}
           </fieldset>
         </div>
 
@@ -145,7 +240,7 @@ export function CheckoutForm({ initial, lines, totals }: { initial: CheckoutValu
             />
           </div>
           {state.message && !state.field && <InlineMessage tone="danger">{state.message}</InlineMessage>}
-          <Button type="submit" size="lg" full disabled={pending}>
+          <Button type="submit" size="lg" full disabled={pending || quoting}>
             <span className="inline-flex items-center gap-2.5">
               Lanjut ke pembayaran
               <ArrowRightIcon size={18} />

@@ -8,7 +8,7 @@ export function Recap({ details, courier }: { details: CheckoutDetails; courier:
   const rows = [
     { label: 'Kontak', value: [displayWhatsapp(details.whatsapp), details.email].filter(Boolean).join(' · ') },
     { label: 'Kirim ke', value: `${details.name}, ${details.addressLine}, ${details.district}, ${details.city} ${details.postalCode}` },
-    { label: 'Kurir', value: `${courier.name} · ${courier.eta}` },
+    { label: 'Kurir', value: [courier.name, courier.eta].filter(Boolean).join(' · ') },
   ]
   return (
     <dl className="m-0 rounded-md border border-line bg-linen-raised text-label">

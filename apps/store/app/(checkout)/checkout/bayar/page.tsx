@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { redirect } from 'next/navigation'
-import { PAYMENT_METHODS, getCheckoutDetails, paymentWindowMinutes } from '@triplen/db'
-import { shippingOptions } from '@triplen/db/shipping'
+import { OrderError, PAYMENT_METHODS, getCheckoutDetails, paymentWindowMinutes, shippingFor } from '@triplen/db'
 import { CheckoutSteps } from '@/components/checkout/CheckoutSteps'
 import { OrderSummary, summaryRows } from '@/components/checkout/OrderSummary'
 import { Recap } from '@/components/checkout/Recap'
@@ -15,8 +14,12 @@ export default async function PaymentPage() {
   const [bag, details] = await Promise.all([getBag(), bagId().then(getCheckoutDetails)])
   if (!bag || bag.lines.length === 0) redirect('/keranjang')
   if (!details) redirect('/checkout')
-  const courier = shippingOptions(details.city).find((o) => o.courier === details.courier)
-  if (!courier) redirect('/checkout')
+  // The fee is quoted here, on the server, from the saved courier and address: nothing the browser sends sets it.
+  const courier = await shippingFor(details, bag.kg).catch((e) => {
+    if (e instanceof OrderError) return null
+    throw e
+  })
+  if (!courier) redirect('/checkout?kurir=berubah')
 
   const totalIdr = bag.totalBeforeShippingIdr + courier.feeIdr
   const windows = Object.fromEntries(PAYMENT_METHODS.map((m) => [m, paymentWindowMinutes(m)]))
