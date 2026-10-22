@@ -9,6 +9,7 @@ export { PatternSwatch, SWATCHES, swatchStyle, type FabricPattern, type PatternS
 export { SizePicker, type SizePickerProps } from './SizePicker'
 export { QuantityStepper, type QuantityStepperProps } from './QuantityStepper'
 export { TextField, type TextFieldProps } from './TextField'
+export { DestinationSearch, destinationText, type DestinationOption, type DestinationSearchProps, type DestinationSearchResult } from './DestinationSearch'
 export { InlineMessage, type InlineMessageProps } from './InlineMessage'
 export { SplitHeadline, type SplitHeadlineProps } from './SplitHeadline'
 export { RicRacDivider, type RicRacDividerProps } from './RicRacDivider'

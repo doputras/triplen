@@ -1,6 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto'
 import { and, asc, count, desc, eq, inArray, isNotNull, lt, ne, sql, type AnyColumn, type SQL } from 'drizzle-orm'
-import { clearCart, isUuid } from './cart'
+import { clearCart, getCart, isUuid } from './cart'
 import { db, type Tx } from './client'
 import type { PaymentMethod } from './payment-methods'
 import { orderTotal, voucherDiscount } from './pricing'
@@ -22,7 +22,8 @@ import {
   type Payment,
   type Size,
 } from './schema'
-import { shippingOptions, type ShippingOption } from './shipping'
+import { parcelKg, type ShippingOption } from './shipping'
+import { quoteShipping } from './shipping-rates'
 
 // Orders, stock holds and payment attempts. Every money or stock change happens in one transaction
 // and every state transition is a conditional update on the current status, so a repeated or
@@ -72,18 +73,37 @@ export function normalizeWhatsapp(input: string): string | null {
   return /^8[1-9]\d{7,10}$/.test(d) ? `62${d}` : null
 }
 
-function courierFor(d: Pick<CheckoutDetails, 'courier' | 'city'>): ShippingOption {
-  const option = shippingOptions(d.city).find((o) => o.courier === d.courier)
+type ShippingChoice = Pick<CheckoutDetails, 'courier' | 'service' | 'destinationId' | 'city'>
+
+/**
+ * The chosen courier service priced now, for this destination and parcel weight (live rates, or the flat list when
+ * there is no destination or RajaOngkir is unavailable). courier_unavailable when it isn't offered there.
+ * Never takes a price from the customer: the fee always comes from the quote.
+ */
+export async function shippingFor(choice: ShippingChoice, kg: number): Promise<ShippingOption> {
+  const { options } = await quoteShipping({ destinationId: choice.destinationId, city: choice.city, kg })
+  const option = options.find((o) => o.courier === choice.courier && (!choice.service || o.service === choice.service))
   if (!option) throw new OrderError('courier_unavailable')
   return option
 }
+
+const sameShipping = (a: ShippingChoice, b: ShippingChoice) =>
+  a.courier === b.courier && a.service === b.service && a.destinationId === b.destinationId && a.city === b.city
 
 /** Saves step 1 of checkout on the bag. The caller validates the shape; this enforces the invariants. */
 export async function saveCheckoutDetails(cartId: string, details: CheckoutDetails): Promise<CheckoutDetails> {
   const whatsapp = normalizeWhatsapp(details.whatsapp)
   if (!whatsapp) throw new OrderError('invalid_whatsapp')
-  courierFor(details)
-  const clean: CheckoutDetails = { ...details, whatsapp, email: details.email?.trim().toLowerCase() || undefined, addressNote: details.addressNote?.trim() || undefined }
+  const cart = await getCart(cartId)
+  if (!cart) throw new OrderError('not_found')
+  const ship = await shippingFor(details, cart.kg)
+  const clean: CheckoutDetails = {
+    ...details,
+    whatsapp,
+    service: ship.service,
+    email: details.email?.trim().toLowerCase() || undefined,
+    addressNote: details.addressNote?.trim() || undefined,
+  }
   const [row] = await db.update(carts).set({ checkout: clean }).where(eq(carts.id, cartId)).returning({ id: carts.id })
   if (!row) throw new OrderError('not_found')
   return clean
@@ -138,6 +158,13 @@ export async function createOrderFromCart(input: {
   now?: Date
 }): Promise<PlacedOrder> {
   const now = input.now ?? new Date()
+  // The shipping quote may call RajaOngkir: never inside the transaction. Priced from the bag as it is now, then
+  // checked again below against the locked lines: a bag or address that changed in between sends the customer back.
+  const [quoted, quotedFor] = await Promise.all([getCart(input.cartId), getCheckoutDetails(input.cartId)])
+  if (!quoted?.lines.length) throw new OrderError('empty_cart')
+  if (!quotedFor) throw new OrderError('no_checkout')
+  const ship = await shippingFor(quotedFor, quoted.kg)
+
   return db.transaction(async (tx) => {
     await releaseHolds(tx, now)
 
@@ -148,10 +175,9 @@ export async function createOrderFromCart(input: {
     if (!details) throw new OrderError('no_checkout')
     const whatsapp = normalizeWhatsapp(details.whatsapp)
     if (!whatsapp) throw new OrderError('invalid_whatsapp')
-    const ship = courierFor(details)
 
     const lines = await tx
-      .select({ quantity: cartItems.quantity, variant: productVariants, product: { name: products.name, priceIdr: products.priceIdr } })
+      .select({ quantity: cartItems.quantity, variant: productVariants, product: { name: products.name, priceIdr: products.priceIdr, weightGrams: products.weightGrams } })
       .from(cartItems)
       .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
       .innerJoin(products, eq(products.id, productVariants.productId))
@@ -159,6 +185,8 @@ export async function createOrderFromCart(input: {
       .orderBy(asc(productVariants.id)) // one lock order for every checkout, so they can't deadlock
       .for('update', { of: productVariants })
     if (!lines.length) throw new OrderError('empty_cart')
+    const kg = parcelKg(lines.map((l) => ({ weightGrams: l.product.weightGrams, quantity: l.quantity })))
+    if (kg !== quoted.kg || !sameShipping(details, quotedFor)) throw new OrderError('courier_unavailable')
 
     for (const { variant: v, product: p, quantity } of lines) {
       const available = v.stock - v.reserved
@@ -202,6 +230,7 @@ export async function createOrderFromCart(input: {
       province: details.province,
       postalCode: details.postalCode,
       addressNote: details.addressNote ?? null,
+      destinationId: details.destinationId ?? null,
       courier: ship.courier,
       courierService: ship.name,
       shippingIdr: ship.feeIdr,

@@ -11,13 +11,15 @@ import {
   getCart,
   isPaymentMethod,
   normalizeWhatsapp,
+  quoteShipping,
   releaseExpiredHolds,
   saveCheckoutDetails,
+  searchDestinations,
   startPaymentAttempt,
-  type CheckoutDetails,
   type OrderErrorCode,
   type OrderStatus,
   type PaymentStatus,
+  type ShippingOption,
 } from '@triplen/db'
 import { ATTRIBUTION_PARAMS } from '@/lib/attribution'
 import { bagId } from '@/lib/bag'
@@ -25,7 +27,8 @@ import { findOrder, getOrderView, type OrderPhase } from '@/lib/orders'
 import { chargeAttempt, gateway, handleNotification, syncPayment, voidAttempt } from '@/lib/payments'
 import { mockNotification } from '@/lib/payments/mock'
 
-export type CheckoutResult = { ok: true } | { ok: false; message: string; field?: keyof CheckoutDetails }
+/** `field` names the form control the message is about; `options` are the couriers the address really gets. */
+export type CheckoutResult = { ok: true } | { ok: false; message: string; field?: string; options?: ShippingOption[] }
 export type PayResult = { ok: true; redirect: string } | { ok: false; message: string }
 export type PaymentStatusResult =
   | { ok: true; phase: OrderPhase; orderStatus: OrderStatus; paymentStatus: PaymentStatus | null }
@@ -36,13 +39,13 @@ const MESSAGES: Record<Exclude<OrderErrorCode, 'insufficient_stock'>, string> = 
   empty_cart: 'Keranjangmu masih kosong.',
   no_checkout: 'Lengkapi kontak dan alamat pengiriman dulu.',
   invalid_whatsapp: 'Nomor WhatsApp belum benar. Contoh: 0812 2045 7781.',
-  courier_unavailable: 'GoSend Same Day hanya untuk area Bandung dan Cimahi. Pilih kurir lain.',
+  courier_unavailable: 'Layanan kurir ini sudah tidak tersedia, pilih yang lain.',
   not_found: 'Pesanan ini tidak kami temukan.',
   not_pending: 'Pesanan ini sudah tidak menunggu pembayaran.',
   hold_expired: 'Waktu pembayaran pesanan ini sudah habis. Silakan pesan ulang dari keranjang.',
 }
 
-function orderFailure(e: unknown): { ok: false; message: string; field?: keyof CheckoutDetails } {
+function orderFailure(e: unknown): { ok: false; message: string; field?: string } {
   if (!(e instanceof OrderError)) throw e
   if (e.code === 'insufficient_stock' && e.line) {
     const { productName, size, available } = e.line
@@ -51,7 +54,7 @@ function orderFailure(e: unknown): { ok: false; message: string; field?: keyof C
       message: available > 0 ? `Stok ${productName} ukuran ${size} tinggal ${available}. Ubah jumlahnya di keranjang.` : `${productName} ukuran ${size} baru saja habis. Ubah keranjangmu dulu.`,
     }
   }
-  const field = e.code === 'invalid_whatsapp' ? 'whatsapp' : e.code === 'courier_unavailable' ? 'courier' : undefined
+  const field = e.code === 'invalid_whatsapp' ? 'whatsapp' : e.code === 'courier_unavailable' ? 'shipping' : undefined
   return { ok: false, message: MESSAGES[e.code as keyof typeof MESSAGES] ?? MESSAGES.not_found, ...(field ? { field } : {}) }
 }
 
@@ -74,22 +77,49 @@ const checkoutSchema = z.object({
   province: required(80, 'Tulis provinsi.'),
   postalCode: z.string({ error: 'Kode pos terdiri dari 5 angka.' }).trim().regex(/^\d{5}$/, 'Kode pos terdiri dari 5 angka.'),
   addressNote: optional(200, 'Catatan untuk kurir maksimal 200 karakter.'),
-  courier: z.enum(['gosend', 'sicepat', 'jne', 'jnt'], { error: 'Pilih kurir pengiriman.' }),
+  // The courier radio's value: "<courier>|<service>", e.g. "jne|REG".
+  shipping: z.string({ error: 'Pilih kurir pengiriman.' }).regex(/^[a-z0-9]{2,20}\|[^|]{1,40}$/, 'Pilih kurir pengiriman.'),
+  destinationId: optional(40, 'Alamat belum benar.'),
 })
 
-/** Step 1: contact, address and courier, saved on the bag. */
+const NOT_FOUND = 'Alamat ini belum kami temukan. Pilih kecamatan dari daftar pencarian.'
+const placeName = (s: string) => s.toLowerCase().replace(/^\s*(kec\.?|kecamatan)\s+/, '').replace(/\s+/g, ' ').trim()
+
+/**
+ * The RajaOngkir destination for an address typed without picking from the search (no JavaScript, or by hand):
+ * the result with the same postal code and kecamatan. Undefined when the search is unavailable (flat rates apply),
+ * null when it works and nothing matches.
+ */
+async function destinationFor(postalCode: string, district: string): Promise<string | null | undefined> {
+  const found = await searchDestinations(postalCode)
+  if (!found) return undefined
+  return found.find((d) => d.postalCode === postalCode && placeName(d.district) === placeName(district))?.id ?? null
+}
+
+/** Step 1: contact, address and courier, saved on the bag. Never takes a price: the server quotes the chosen service. */
 export async function saveCheckout(input: FormData | Record<string, unknown>): Promise<CheckoutResult> {
   const parsed = checkoutSchema.safeParse(input instanceof FormData ? Object.fromEntries(input) : input)
   if (!parsed.success) {
     const issue = parsed.error.issues[0]
-    return { ok: false, message: issue.message, field: issue.path[0] as keyof CheckoutDetails }
+    return { ok: false, message: issue.message, field: String(issue.path[0]) }
   }
   const cart = await getCart(await bagId())
   if (!cart?.lines.length) return { ok: false, message: MESSAGES.empty_cart }
+
+  const { shipping, ...details } = parsed.data
+  const [courier, service] = shipping.split('|')
+  let destinationId = details.destinationId
+  if (!destinationId) {
+    const found = await destinationFor(details.postalCode, details.district)
+    if (found === null) return { ok: false, message: NOT_FOUND, field: 'district' }
+    destinationId = found
+  }
   try {
-    await saveCheckoutDetails(cart.id, parsed.data)
+    await saveCheckoutDetails(cart.id, { ...details, courier, service, destinationId })
   } catch (e) {
-    return orderFailure(e)
+    const failure = orderFailure(e)
+    // The couriers this address really gets, so the form (with or without JavaScript) can offer them.
+    return failure.field === 'shipping' ? { ...failure, options: (await quoteShipping({ destinationId, city: details.city, kg: cart.kg })).options } : failure
   }
   return { ok: true }
 }
@@ -116,6 +146,8 @@ export async function placeOrder(method: string): Promise<PayResult> {
   try {
     placed = await createOrderFromCart({ cartId, method, provider: gateway().provider, attribution: await readAttribution() })
   } catch (e) {
+    // The courier price changed or the service went away since step 1: back there to pick again (nothing was charged).
+    if (e instanceof OrderError && e.code === 'courier_unavailable') return { ok: true, redirect: '/checkout?kurir=berubah' }
     return orderFailure(e)
   }
   // No revalidatePath here: re-rendering /checkout/bayar with the now-empty bag would redirect to

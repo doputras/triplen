@@ -22,6 +22,7 @@ import {
 } from './orders'
 import { carts, customers, orders, payments, productVariants, products, stockMovements, vouchers, type CheckoutDetails } from './schema'
 import { isBandungArea, shippingFee, shippingOptions } from './shipping'
+import { quoteShipping } from './shipping-rates'
 
 // Runs against the local dev database (PGlite is one session: keep every step sequential).
 
@@ -217,6 +218,31 @@ test('insufficient stock throws a typed error naming the line and changes nothin
   } finally {
     await setStock(variant.M, m0.stock)
   }
+})
+
+test('a picked destination is priced live (dev mock): the service is snapshotted, the fee comes from the quote', async () => {
+  const live = { destinationId: 'm-40252', city: 'Bandung', service: 'REG' }
+  const { options } = await quoteShipping({ ...live, kg: 1 })
+  const jneReg = options.find((o) => o.courier === 'jne' && o.service === 'REG')!
+  assert.ok(jneReg.feeIdr !== shippingFee('jne', 'Bandung'), 'live and flat prices differ in the mock')
+  const { order } = await place([[variant.S, 1]], { details: live })
+  assert.equal(order.shippingIdr, jneReg.feeIdr)
+  assert.equal(order.courierService, 'JNE REG')
+  assert.equal(order.destinationId, 'm-40252')
+  assert.equal(order.totalIdr, 300_000 + jneReg.feeIdr)
+})
+
+test('a fee sent along with the checkout details is ignored; an unoffered service is refused', async () => {
+  const cartId = await bag([[variant.S, 1]])
+  // As if a tampered form posted its own price: saveCheckoutDetails never reads one.
+  await saveCheckoutDetails(cartId, { ...details, courier: 'jne', feeIdr: 1, shippingIdr: 1 } as CheckoutDetails)
+  const placed = await createOrderFromCart({ cartId, method: 'qris', provider: 'mock' })
+  orderIds.push(placed.order.id)
+  assert.equal(placed.order.shippingIdr, shippingFee('jne', details.city))
+
+  const other = await bag([[variant.S, 1]])
+  await assert.rejects(saveCheckoutDetails(other, { ...details, courier: 'jne', service: 'NOPE' }), (e: unknown) => e instanceof OrderError && e.code === 'courier_unavailable')
+  await assert.rejects(saveCheckoutDetails(other, { ...details, city: 'Kota Surabaya', courier: 'gosend' }), (e: unknown) => e instanceof OrderError && e.code === 'courier_unavailable')
 })
 
 test('markOrderPaid twice sells the stock once', async () => {

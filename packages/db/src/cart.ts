@@ -2,6 +2,7 @@ import { and, asc, eq } from 'drizzle-orm'
 import { db, type Tx } from './client'
 import { voucherDiscount, voucherProblem, type VoucherProblem } from './pricing'
 import { cartItems, carts, productVariants, vouchers, type Size } from './schema'
+import { parcelKg } from './shipping'
 
 // The bag is server-owned: prices always come from the database, never from the browser.
 
@@ -20,7 +21,7 @@ export type CartLine = {
   quantity: number
   maxQuantity: number // min(10, available)
   variant: { id: string; size: Size; sku: string; available: number }
-  product: { id: string; slug: string; name: string; number: string; inside: string; cutLine: string; swatch: string; images: string[]; priceIdr: number }
+  product: { id: string; slug: string; name: string; number: string; inside: string; cutLine: string; swatch: string; images: string[]; priceIdr: number; weightGrams: number }
   lineTotalIdr: number
 }
 
@@ -34,6 +35,8 @@ export type CartView = {
   subtotalIdr: number
   discountIdr: number
   totalBeforeShippingIdr: number
+  /** Parcel weight couriers bill: whole kg, packaging included. */
+  kg: number
 }
 
 export async function createCart(): Promise<string> {
@@ -62,7 +65,7 @@ export async function getCart(cartId: string | null | undefined): Promise<CartVi
         quantity: i.quantity,
         maxQuantity: Math.min(MAX_PER_LINE, available),
         variant: { id: v.id, size: v.size, sku: v.sku, available },
-        product: { id: p.id, slug: p.slug, name: p.name, number: p.number, inside: p.inside, cutLine: p.cutLine, swatch: p.swatch, images: p.images, priceIdr: p.priceIdr },
+        product: { id: p.id, slug: p.slug, name: p.name, number: p.number, inside: p.inside, cutLine: p.cutLine, swatch: p.swatch, images: p.images, priceIdr: p.priceIdr, weightGrams: p.weightGrams },
         lineTotalIdr: p.priceIdr * i.quantity,
       }
     })
@@ -79,6 +82,7 @@ export async function getCart(cartId: string | null | undefined): Promise<CartVi
     subtotalIdr,
     discountIdr,
     totalBeforeShippingIdr: subtotalIdr - discountIdr,
+    kg: parcelKg(lines.map((l) => ({ weightGrams: l.product.weightGrams, quantity: l.quantity }))),
   }
 }
 
