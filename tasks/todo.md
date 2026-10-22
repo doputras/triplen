@@ -198,7 +198,7 @@ are cheapest now.
 
 ## Phase 4: Store live shipping (D)
 
-### Task 13: Destination search + live courier options at checkout
+### Task 13: Destination search + live courier options at checkout (done)
   - Do:
     - `DestinationSearch` in `@triplen/ui`: an ARIA combobox, debounced 300 ms, ≥ 3 characters, taking a
       `search(q)` prop. Picking a result fills district/city/province/postal + a hidden `destinationId`.
@@ -211,7 +211,7 @@ are cheapest now.
   - Verify: browser pane with the mock; `pnpm --filter store typecheck lint`.
   - Deps: 5 · Files: `packages/ui/src/DestinationSearch.tsx` (+ `index.ts`), `apps/store/app/actions/shipping.ts`, `app/actions/checkout.ts`, `components/checkout/CheckoutForm.tsx` · Size: M
 
-### Task 14: Server-side repricing + no-JS fallback
+### Task 14: Server-side repricing + no-JS fallback (done)
   - Do:
     - `createOrderFromCart` quotes before the transaction, re-checks kg on the locked lines, and stores
       `courier`, `courierService` and `destinationId`.
