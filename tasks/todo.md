@@ -244,7 +244,7 @@ are cheapest now.
   - Verify: `pnpm --filter admin test`; `curl localhost:3000/uploads/<file>`.
   - Deps: none · Files: `apps/admin/lib/storage.ts`, `storage.test.ts`, `apps/admin/next.config.ts`, `apps/store/next.config.ts`, `.env.example` (+ `.gitignore`, README) · Size: M
 
-### Task 16: Produk tabs + Mitra (tailors & suppliers)
+### Task 16: Produk tabs + Mitra (tailors & suppliers) (done)
   - Do:
     - `ProdukTabs` (Stok / Set / Koleksi / Bahan / Produksi / Mitra) on every `/produk/*` page.
     - Mitra: the list grouped by kind with a `wa.me` link and counts; create; edit; deactivate.
