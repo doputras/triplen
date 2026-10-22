@@ -3,27 +3,29 @@
 import { Fragment, useState, type ReactNode } from 'react'
 import { SWATCHES } from '@triplen/ui'
 import { CatalogCard } from './CatalogCard'
-import { EditorialTile } from './EditorialTile'
+import { CollectionCard } from './CollectionCard'
+import { groupByCollection } from './grouping'
 import { arrowKeys } from './radio'
-import { MOTIFS, SORTS, type MotifKey, type SortKey, type StoreProduct } from './types'
+import { MOTIFS, SORTS, type MotifKey, type SortKey, type StoreCollection, type StoreProduct } from './types'
 
 const NO_SCROLLBAR = '[scrollbar-width:none] [&::-webkit-scrollbar]:hidden'
 
 /**
  * Heading (children), count line, motif filter, sort and the product grid.
- * `products` arrive in "Terbaru" order (sortOrder); filter and sort live in local state.
+ * `products` arrive in "Terbaru" order (sortOrder); filter and sort live in local state. In the default view
+ * (Semua + Terbaru) each collection's card leads its sets; a motif filter or price sort shows a flat grid.
  */
 export function ProductGrid({
   products,
-  editorial = false,
+  collections = [],
   eager = false,
   initialMotif = 'all',
   initialSort = 'terbaru',
   children,
 }: {
   products: StoreProduct[]
-  /** Slot the Plum Satin editorial tile into the unfiltered grid. */
-  editorial?: boolean
+  /** Live collections in store order: their separator cards group the default view. */
+  collections?: StoreCollection[]
   /** The grid starts above the fold (the collection page): load the first row's photos eagerly. */
   eager?: boolean
   initialMotif?: MotifKey
@@ -36,7 +38,7 @@ export function ProductGrid({
   const list = (motif === 'all' ? [...products] : products.filter((p) => p.pattern === motif)).sort((a, b) =>
     sort === 'termurah' ? a.priceIdr - b.priceIdr : sort === 'termahal' ? b.priceIdr - a.priceIdr : 0,
   )
-  const showTile = editorial && motif === 'all' && list.length > 3
+  const grouped = collections.length > 0 && motif === 'all' && sort === 'terbaru'
 
   return (
     <div>
@@ -96,13 +98,18 @@ export function ProductGrid({
       {list.length === 0 ? (
         <p className="mt-8 text-center text-ink-muted">Belum ada set dengan motif ini.</p>
       ) : (
-        <div className="mt-[22px] grid grid-flow-dense grid-cols-2 gap-x-3 gap-y-[26px] md:mt-0 md:grid-cols-3 md:gap-x-[22px] md:gap-y-9 lg:grid-cols-4">
-          {list.map((p, i) => (
-            <Fragment key={p.slug}>
-              {showTile && i === 3 && <EditorialTile />}
-              <CatalogCard product={p} eager={eager && i < 4} />
-            </Fragment>
-          ))}
+        <div className="mt-[22px] grid grid-cols-2 gap-x-3 gap-y-[26px] md:mt-0 md:grid-cols-3 md:gap-x-[22px] md:gap-y-9 lg:grid-cols-4">
+          {grouped
+            ? groupByCollection(list, collections).map((g) => (
+                <Fragment key={g.collection?.id ?? 'rest'}>
+                  {g.collection && <CollectionCard collection={g.collection} />}
+                  {g.products.map((p, i) => (
+                    // Sets without a collection start their own row, so they never read as part of the edition above.
+                    <CatalogCard key={p.slug} product={p} eager={eager && list.indexOf(p) < 4} className={!g.collection && i === 0 ? 'col-start-1' : undefined} />
+                  ))}
+                </Fragment>
+              ))
+            : list.map((p, i) => <CatalogCard key={p.slug} product={p} eager={eager && i < 4} />)}
         </div>
       )}
     </div>

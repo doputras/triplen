@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useRef, useState, useTransition, type KeyboardEvent } from 'react'
-import { Icon, SWATCHES, formatIDR } from '@triplen/ui'
+import { Icon, formatIDR, swatchStyle } from '@triplen/ui'
 import { addToBag } from '@/app/actions/bag'
 import { PhotoCrop, CROPS } from './PhotoCrop'
 import { BADGE_LABEL, ProductBadge } from './ProductBadge'
@@ -15,7 +15,7 @@ const SIZES = '(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw'
  * One product in the grid. The quick-add button never adds a size the customer didn't pick:
  * the first tap opens a size row over the photo, and choosing a size adds that variant.
  */
-export function CatalogCard({ product, eager = false }: { product: StoreProduct; eager?: boolean }) {
+export function CatalogCard({ product, eager = false, className }: { product: StoreProduct; eager?: boolean; className?: string }) {
   const { name, slug, variants } = product
   const [open, setOpen] = useState(false)
   const [added, setAdded] = useState(false)
@@ -48,7 +48,7 @@ export function CatalogCard({ product, eager = false }: { product: StoreProduct;
   return (
     <article
       onKeyDown={onKeyDown}
-      className="group/card relative grid min-w-0 grid-cols-1 content-start gap-y-2 md:gap-y-2.5"
+      className={`group/card relative grid min-w-0 grid-cols-1 content-start gap-y-2 md:gap-y-2.5 ${className ?? ''}`}
     >
       {/* The photo link is a mouse convenience; the name below is the keyboard and screen-reader link. */}
       <Link
@@ -87,7 +87,7 @@ export function CatalogCard({ product, eager = false }: { product: StoreProduct;
           <span
             aria-hidden="true"
             className="size-3 rounded-full inset-ring-1 inset-ring-ink/15"
-            style={SWATCHES[product.swatch]}
+            style={swatchStyle(product.swatch)}
           />
         </div>
       </div>

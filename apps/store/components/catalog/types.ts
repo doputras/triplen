@@ -1,13 +1,15 @@
-import type { CatalogProduct } from '@triplen/db'
-import { SWATCHES, type SwatchKey } from '@triplen/ui'
+import type { CatalogProduct, Collection } from '@triplen/db'
+import type { SwatchKey } from '@triplen/ui'
 
 /** The few catalog fields the storefront's client components need (keeps the RSC payload small). */
 export type StoreProduct = {
   slug: string
+  collectionId: string | null
   number: string
   name: string
   pattern: CatalogProduct['pattern']
-  swatch: SwatchKey
+  /** A named swatch, #hex or fabric photo URL: render with swatchStyle. */
+  swatch: string
   inside: string
   description: string
   priceIdr: number
@@ -22,10 +24,11 @@ export type StoreProduct = {
 export function toStoreProduct(p: CatalogProduct): StoreProduct {
   return {
     slug: p.slug,
+    collectionId: p.collectionId,
     number: p.number,
     name: p.name,
     pattern: p.pattern,
-    swatch: p.swatch in SWATCHES ? (p.swatch as SwatchKey) : 'sky',
+    swatch: p.swatch,
     inside: p.inside,
     description: p.description,
     priceIdr: p.priceIdr,
@@ -35,6 +38,22 @@ export function toStoreProduct(p: CatalogProduct): StoreProduct {
     variants: p.variants.map((v) => ({ id: v.id, size: v.size, available: v.available })),
   }
 }
+
+/** A live collection ("edisi") as the store draws it: grid separator card, home coupon and banner. */
+export type StoreCollection = Pick<Collection, 'id' | 'slug' | 'number' | 'name' | 'eyebrow' | 'headline' | 'headlineAccent' | 'blurb' | 'ctaLabel' | 'image'>
+
+export const toStoreCollection = ({ id, slug, number, name, eyebrow, headline, headlineAccent, blurb, ctaLabel, image }: Collection): StoreCollection => ({
+  id,
+  slug,
+  number,
+  name,
+  eyebrow,
+  headline,
+  headlineAccent,
+  blurb,
+  ctaLabel,
+  image,
+})
 
 export const MOTIFS = [
   { key: 'all', label: 'Semua', swatch: 'all' },

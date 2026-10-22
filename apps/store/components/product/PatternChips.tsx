@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { PatternSwatch, SWATCHES, type SwatchKey } from '@triplen/ui'
+import { PatternSwatch } from '@triplen/ui'
 
 /** Each set has its own pattern, so a chip links to that set's page instead of switching a variant. */
 export function PatternChips({ sets, currentSlug }: { sets: { slug: string; name: string; swatch: string }[]; currentSlug: string }) {
@@ -15,7 +15,7 @@ export function PatternChips({ sets, currentSlug }: { sets: { slug: string; name
                 aria-current={current ? 'page' : undefined}
                 className="relative inline-flex rounded-full after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-x-1/2 after:-translate-y-1/2 after:content-['']"
               >
-                <PatternSwatch swatch={s.swatch in SWATCHES ? (s.swatch as SwatchKey) : undefined} size={36} label={s.name} selected={current} />
+                <PatternSwatch swatch={s.swatch} size={36} label={s.name} selected={current} />
               </Link>
             </li>
           )

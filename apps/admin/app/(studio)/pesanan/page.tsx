@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Button } from '@triplen/ui'
+import { AdminIcon } from '@/components/admin/AdminIcon'
 import { EmptyState } from '@/components/admin/EmptyState'
 import { FilterTabs } from '@/components/admin/FilterTabs'
 import { Panel } from '@/components/admin/Panel'
 import { SearchBox } from '@/components/admin/SearchBox'
 import { formatNumber } from '@/components/admin/format'
 import { OrdersTable } from '@/components/orders/OrdersTable'
-import { ORDER_TABS } from '@/components/orders/status'
+import { ORDER_TABS, canPrintLabel } from '@/components/orders/status'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { requireStaff } from '@/lib/auth'
 import { listOrders, PAGE_SIZE, tabCounts } from './data'
@@ -62,18 +63,27 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             </EmptyState>
           )
         ) : (
-          <>
+          // A plain GET form: the ticked checkboxes become /pesanan/label?n=…&n=…, so labels download without JavaScript.
+          <form method="get" action="/pesanan/label">
             <OrdersTable rows={rows} />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3 text-body-sm text-ink-muted">
-              <span className="tabular-nums">
-                {formatNumber(total)} pesanan · halaman {page} dari {pages}
+              <span className="flex flex-wrap items-center gap-3">
+                {rows.some(canPrintLabel) && (
+                  <Button type="submit" variant="secondary" size="sm">
+                    <AdminIcon name="download" size={16} />
+                    Unduh label terpilih
+                  </Button>
+                )}
+                <span className="tabular-nums">
+                  {formatNumber(total)} pesanan · halaman {page} dari {pages}
+                </span>
               </span>
               <span className="flex gap-4 font-semibold">
                 {page > 1 && <Link href={href(tab.key, q, page - 1)}>Sebelumnya</Link>}
                 {page < pages && <Link href={href(tab.key, q, page + 1)}>Berikutnya</Link>}
               </span>
             </div>
-          </>
+          </form>
         )}
       </Panel>
     </>

@@ -10,12 +10,14 @@
     "test": "tsx --test \"**/*.test.ts\""
   },
   "dependencies": {
+    "@pdf-lib/fontkit": "1.1.1",
     "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.118.0",
     "@triplen/db": "workspace:*",
     "@triplen/ui": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "next": "16.4.2",
+    "pdf-lib": "1.17.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",

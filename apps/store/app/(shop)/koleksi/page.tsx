@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { listProducts } from '@triplen/db'
+import { listLiveCollections, listProducts } from '@triplen/db'
 import { SplitHeadline } from '@triplen/ui'
 import { ProductGrid } from '@/components/catalog/ProductGrid'
-import { MOTIFS, SORTS, oneOf, toStoreProduct } from '@/components/catalog/types'
+import { MOTIFS, SORTS, oneOf, toStoreCollection, toStoreProduct } from '@/components/catalog/types'
 
 export const metadata: Metadata = {
   title: 'Koleksi',
@@ -10,12 +10,13 @@ export const metadata: Metadata = {
 }
 
 export default async function CollectionPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const [products, params] = await Promise.all([listProducts(), searchParams])
+  const [products, collections, params] = await Promise.all([listProducts(), listLiveCollections(), searchParams])
 
   return (
     <main className="mx-auto max-w-[1280px] px-4 pt-10 pb-20 md:px-[clamp(16px,4vw,40px)] md:pt-16 md:pb-[clamp(72px,9vw,120px)]">
       <ProductGrid
         products={products.map(toStoreProduct)}
+        collections={collections.map(toStoreCollection)}
         eager
         initialMotif={oneOf(MOTIFS.map((m) => m.key), params.motif, 'all')}
         initialSort={oneOf(SORTS.map((s) => s.key), params.urut, 'terbaru')}

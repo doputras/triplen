@@ -31,9 +31,22 @@ export const SWATCHES = {
 
 export type SwatchKey = keyof typeof SWATCHES
 
+const SAFE_URL = /^(https?:\/\/|\/)[^"'()\s\\]+$/
+
+/**
+ * CSS for any stored swatch value: a named swatch (sky, satin…), a #hex colour, or a fabric photo URL.
+ * Anything else draws nothing, so a bad value can't break the page.
+ */
+export function swatchStyle(value: string): CSSProperties {
+  if (value in SWATCHES) return SWATCHES[value as SwatchKey]
+  if (/^#[0-9a-f]{3,8}$/i.test(value)) return { backgroundColor: value }
+  if (SAFE_URL.test(value)) return { backgroundImage: `url("${value}")`, backgroundSize: 'cover', backgroundPosition: 'center' }
+  return {}
+}
+
 export interface PatternSwatchProps {
-  /** One of the named product swatches; wins over `pattern`. */
-  swatch?: SwatchKey
+  /** A named product swatch, #hex or fabric photo URL (see swatchStyle); wins over `pattern`. */
+  swatch?: SwatchKey | (string & {})
   pattern?: FabricPattern
   color?: string
   ground?: string
@@ -74,7 +87,7 @@ export function PatternSwatch(props: PatternSwatchProps) {
   const fill = (
     <span
       className="block rounded-full inset-ring-1 inset-ring-ink/10"
-      style={{ width: size, height: size, ...(swatch ? SWATCHES[swatch] : patternStyle(props)) }}
+      style={{ width: size, height: size, ...(swatch ? swatchStyle(swatch) : patternStyle(props)) }}
     />
   )
   // Unselected: 1px line + 1px gap. Selected: 2px plum piping ring, no gap. Same outer size either way.

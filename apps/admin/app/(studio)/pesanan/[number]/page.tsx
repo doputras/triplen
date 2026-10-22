@@ -6,7 +6,7 @@ import { Panel } from '@/components/admin/Panel'
 import { StatusPill } from '@/components/admin/StatusPill'
 import { CustomerPanel, ItemsPanel, PaymentsPanel, ShippingPanel } from '@/components/orders/OrderPanels'
 import { OrderActions } from '@/components/orders/OrderActions'
-import { needsReview, STATUS_PILL } from '@/components/orders/status'
+import { canPrintLabel, needsReview, STATUS_PILL } from '@/components/orders/status'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { CUSTOMER_LINK_ROLES, FULFILMENT_ROLES, hasRole, requireStaff } from '@/lib/auth'
 import { STORE_URL } from '@/lib/store-url'
@@ -55,6 +55,13 @@ export default async function OrderDetailPage({ params }: Props) {
         <div className="flex flex-col gap-4">
           <Panel title="Langkah berikutnya">
             <OrderActions number={order.number} status={order.status} canAct={hasRole(staff.role, FULFILMENT_ROLES)} />
+            {hasRole(staff.role, FULFILMENT_ROLES) && canPrintLabel(order) && (
+              // A plain link, not next/link: no prefetch rendering PDFs, and the browser downloads the attachment.
+              <a href={`/pesanan/label?n=${encodeURIComponent(order.number)}`} download className="mt-2 inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold">
+                <AdminIcon name="download" size={18} />
+                Unduh label pengiriman
+              </a>
+            )}
           </Panel>
           <CustomerPanel order={order} customerLink={customerLink} />
           <ShippingPanel order={order} />
