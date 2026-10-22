@@ -59,6 +59,10 @@ keys the admin signs you in as a local dev owner. Neither fallback runs in produ
 - Make one real GoPay payment: the "Buka GoPay" button expects the app deeplink (`gojek://`).
 - Admin: set `STORE_URL` to the live store URL in the admin project too. Product thumbnails and the
   "Salin tautan pelanggan" link are built from it, and fall back to `http://localhost:3000` when unset.
+- Photo uploads: in Supabase Storage create a **public** bucket named `catalog` (file size limit 5 MB, allowed types
+  jpeg/png/webp). Set `SUPABASE_SERVICE_ROLE_KEY` (Project Settings, API) on the **admin** project only, never as
+  `NEXT_PUBLIC_*`, and `NEXT_PUBLIC_SUPABASE_URL` on the store project too: the store's image config reads the
+  Storage host from it. Without the key, the admin refuses uploads in production.
 - Vercel: the 5-minute cron needs a Pro plan (Hobby runs cron jobs at most once a day).
 
 Sample data (prices, stock, admin figures) is placeholder until replaced; see `docs/design/HANDOFF.md`
