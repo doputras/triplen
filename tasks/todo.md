@@ -233,7 +233,7 @@ are cheapest now.
 
 ## Phase 5: Admin back office (B)
 
-### Task 15: Image upload helper
+### Task 15: Image upload helper (done)
   - Do:
     - `uploadImage(file, folder) → url`: jpg/png/webp by magic bytes, ≤ 5 MB. Supabase Storage bucket `catalog` via
       `SUPABASE_SERVICE_ROLE_KEY`, else in dev `apps/store/public/uploads/`; production without config throws.
