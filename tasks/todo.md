@@ -263,7 +263,7 @@ are cheapest now.
   - Verify: browser pane on admin + store.
   - Deps: 6, 15, 16 · Files: `produk/koleksi/page.tsx`, `koleksi/[id]/page.tsx` + `baru/page.tsx`, `koleksi/actions.ts`, `components/inventory/CollectionForm.tsx` · Size: M
 
-### Task 18: Bahan list + form
+### Task 18: Bahan list + form (done)
   - Do:
     - The form: name, kind, unit, swatch (key / hex / photo upload), reorder threshold, supplier, note.
     - The list: swatch, on hand, "cukup ±N set", level bar, menipis badge.
