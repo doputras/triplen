@@ -272,7 +272,7 @@ are cheapest now.
   - Verify: `pnpm --filter admin test`; check in the browser pane.
   - Deps: 15, 16 · Files: `produk/bahan/page.tsx`, `bahan/[id]/page.tsx` + `baru/page.tsx`, `bahan/actions.ts`, `components/inventory/MaterialForm.tsx`, `components/inventory/materials.ts` (+ test) · Size: L
 
-### Task 19: Bahan movements
+### Task 19: Bahan movements (done)
   - Do:
     - `packages/db/src/materials.ts` `moveMaterial(tx-safe)`:
       - purchase updates the weighted-average cost;
