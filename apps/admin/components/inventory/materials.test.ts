@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { coverageSets, formatQty, isLow, level, swatchMode } from './materials'
+import { coverageSets, formatDelta, formatQty, isLow, level, parseQuantity, swatchMode } from './materials'
 
 test('coverageSets: floor of on hand over the size-M quantity (seed: Katun gingham sky, 42 m, M 2,2 m -> 19 set)', () => {
   assert.equal(coverageSets(42, [{ size: 'M', quantity: 2.2 }]), 19)
@@ -71,4 +71,24 @@ test('swatchMode: which of the three ways a stored swatch was set', () => {
   assert.equal(swatchMode('#e0559a'), 'hex')
   assert.equal(swatchMode('/uploads/materials/a.jpg'), 'photo')
   assert.equal(swatchMode('https://x.supabase.co/storage/v1/object/public/catalog/materials/a.webp'), 'photo')
+})
+
+test('parseQuantity: comma or dot decimals, at most two; a sign only when signed', () => {
+  assert.equal(parseQuantity('12'), 12)
+  assert.equal(parseQuantity(' 2,5 '), 2.5)
+  assert.equal(parseQuantity('2.5'), 2.5)
+  assert.equal(parseQuantity('0,07'), 0.07)
+  assert.equal(parseQuantity('0'), 0)
+  assert.equal(parseQuantity('-3', true), -3)
+  assert.equal(parseQuantity('−2,5', true), -2.5) // the typographic minus the form hint shows
+  assert.equal(parseQuantity('+4', true), 4)
+  for (const bad of ['', ' ', 'abc', '2,555', '1.200', '1,2,3', '2 m', ',5', '12345678', '--3']) assert.equal(parseQuantity(bad, true), null, bad)
+  assert.equal(parseQuantity('-3'), null, 'a sign is not a quantity received or sent')
+  assert.equal(parseQuantity('+3'), null)
+})
+
+test('formatDelta: signed quantity with unit and a real minus sign', () => {
+  assert.equal(formatDelta(50, 'm'), '+50 m')
+  assert.equal(formatDelta(-2.5, 'm'), '−2,5 m')
+  assert.equal(formatDelta(-1200, 'pcs'), '−1.200 pcs')
 })

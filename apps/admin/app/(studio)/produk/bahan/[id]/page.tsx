@@ -4,17 +4,23 @@ import { notFound } from 'next/navigation'
 import { Button, formatIDR } from '@triplen/ui'
 import { isUuid } from '@triplen/db'
 import { AdminIcon } from '@/components/admin/AdminIcon'
+import { DataTable } from '@/components/admin/DataTable'
+import { EmptyState } from '@/components/admin/EmptyState'
 import { Panel } from '@/components/admin/Panel'
 import { ProgressBar } from '@/components/admin/ProgressBar'
 import { StatusPill } from '@/components/admin/StatusPill'
-import { KIND_LABEL, formatQty } from '@/components/inventory/materials'
+import { formatDateID } from '@/components/admin/format'
+import { KIND_LABEL, MOVEMENT_LABEL, formatDelta, formatQty } from '@/components/inventory/materials'
 import { MaterialForm } from '@/components/inventory/MaterialForm'
+import { MaterialMovementForm } from '@/components/inventory/MaterialMovementForm'
 import { ProdukTabs } from '@/components/inventory/ProdukTabs'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { FINANCE_ROLES, STOCK_ROLES, hasRole, requireStaff } from '@/lib/auth'
 import { storeAsset } from '@/lib/store-url'
 import { setMaterialActive } from '../actions'
-import { getMaterial, listSupplierOptions } from '../data'
+import { getMaterial, listMovements, listOpenOrders, listSupplierOptions } from '../data'
+
+const HISTORY_LENGTH = 20
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -25,7 +31,7 @@ export default async function EditMaterialPage({ params }: Props) {
   const { id } = await params
   const material = isUuid(id) ? await getMaterial(id) : undefined
   if (!material) notFound()
-  const suppliers = await listSupplierOptions(material.supplierId)
+  const [suppliers, openOrders, movements] = await Promise.all([listSupplierOptions(material.supplierId), listOpenOrders(), listMovements(material.id, HISTORY_LENGTH)])
   const showMoney = hasRole(staff.role, FINANCE_ROLES) // unit cost is for the finance roles
 
   return (
@@ -37,7 +43,6 @@ export default async function EditMaterialPage({ params }: Props) {
         Semua bahan
       </Link>
       <div className="grid grid-cols-1 items-start gap-4 min-[1001px]:grid-cols-[minmax(0,1fr)_360px]">
-        {/* The stock movements (Terima bahan, Kirim ke penjahit, Stok opname) go in this column, under the form. */}
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title={material.name} subtitle={KIND_LABEL[material.kind]} action={!material.active && <StatusPill size="sm">Nonaktif</StatusPill>}>
             <MaterialForm
@@ -56,6 +61,49 @@ export default async function EditMaterialPage({ params }: Props) {
                 },
               }}
             />
+          </Panel>
+          <Panel title="Catat stok" subtitle="Bahan masuk, bahan keluar ke penjahit, atau koreksi hasil hitung.">
+            <MaterialMovementForm materialId={material.id} unit={material.unit} supplierId={material.supplierId} suppliers={suppliers} orders={openOrders} />
+          </Panel>
+          <Panel flush title="Riwayat stok" subtitle={movements.length === HISTORY_LENGTH ? `${HISTORY_LENGTH} pergerakan terakhir` : undefined}>
+            {movements.length === 0 ? (
+              <EmptyState icon="package-alert" title="Belum ada pergerakan">
+                Bahan masuk, bahan keluar dan stok opname yang kamu catat muncul di sini.
+              </EmptyState>
+            ) : (
+              <DataTable caption={`Riwayat stok ${material.name}`} minWidth={showMoney ? 760 : 640}>
+                <thead>
+                  <tr>
+                    <th scope="col">Tanggal</th>
+                    <th scope="col">Jenis</th>
+                    <th scope="col" className="text-right">
+                      Jumlah
+                    </th>
+                    <th scope="col">Mitra</th>
+                    <th scope="col">PO</th>
+                    {showMoney && (
+                      <th scope="col" className="text-right">
+                        Harga / {material.unit}
+                      </th>
+                    )}
+                    <th scope="col">Catatan</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {movements.map((m) => (
+                    <tr key={m.id}>
+                      <td className="whitespace-nowrap">{formatDateID(m.createdAt, 'datetime')}</td>
+                      <td className="whitespace-nowrap">{MOVEMENT_LABEL[m.reason]}</td>
+                      <td className="text-right font-semibold whitespace-nowrap">{formatDelta(m.delta, material.unit)}</td>
+                      <td>{m.partnerName ?? '–'}</td>
+                      <td className="whitespace-nowrap">{m.orderNumber ?? '–'}</td>
+                      {showMoney && <td className="text-right whitespace-nowrap">{m.unitCostIdr === null ? '–' : formatIDR(m.unitCostIdr)}</td>}
+                      <td className="text-ink-muted">{m.note ?? '–'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </DataTable>
+            )}
           </Panel>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
@@ -88,7 +136,7 @@ export default async function EditMaterialPage({ params }: Props) {
               )}
             </dl>
             {material.level !== null && <ProgressBar value={material.level} tone={material.low ? 'danger' : 'plum'} className="mt-3" />}
-            <p className="mt-3 mb-0 text-body-sm text-ink-muted">Stok berubah lewat pencatatan bahan masuk, bahan keluar dan stok opname, bukan dari formulir ini.</p>
+            <p className="mt-3 mb-0 text-body-sm text-ink-muted">Stok berubah lewat Catat stok (bahan masuk, kirim ke penjahit, stok opname), bukan dari formulir bahan.</p>
           </Panel>
           <Panel title={material.active ? 'Nonaktifkan bahan' : 'Aktifkan lagi'}>
             <form action={setMaterialActive} className="flex flex-col gap-4">

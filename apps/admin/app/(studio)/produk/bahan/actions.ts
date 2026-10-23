@@ -3,10 +3,11 @@
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { z } from 'zod'
-import { db, isUuid, materials, partners } from '@triplen/db'
+import { formatIDR } from '@triplen/ui'
+import { MaterialError, db, isUuid, materials, moveMaterial, partners, type MaterialMove } from '@triplen/db'
 import { and, eq, ne } from 'drizzle-orm'
-import { SWATCH_OPTIONS, swatchMode } from '@/components/inventory/materials'
-import { STOCK_ROLES, requireStaff } from '@/lib/auth'
+import { SWATCH_OPTIONS, formatQty, parseQuantity, swatchMode } from '@/components/inventory/materials'
+import { FINANCE_ROLES, STOCK_ROLES, hasRole, requireStaff } from '@/lib/auth'
 import { uploadImage } from '@/lib/storage'
 
 const FIELDS = ['name', 'kind', 'unit', 'swatchKey', 'swatchHex', 'swatchPhoto', 'reorderBelow', 'supplierId', 'note'] as const
@@ -137,4 +138,85 @@ export async function setMaterialActive(formData: FormData): Promise<void> {
   if (!parsed.success) return
   await db.update(materials).set({ active: parsed.data.active === 'true' }).where(eq(materials.id, parsed.data.id))
   revalidatePath('/produk/bahan', 'layout')
+}
+
+const MOVE_FIELDS = ['quantity', 'supplierId', 'unitPrice', 'productionOrderId', 'note'] as const
+type MoveField = (typeof MOVE_FIELDS)[number]
+export type MovementState = { ok: true; message: string } | { ok: false; error: string; field?: MoveField } | null
+
+const moveInput = z.object({
+  materialId: z.uuid(),
+  kind: z.enum(['purchase', 'production', 'adjustment']),
+  quantity: z.string().trim(),
+  supplierId: z.string().trim().optional(),
+  unitPrice: z.string().trim().optional(),
+  productionOrderId: z.string().trim().optional(),
+  note: z.string().trim().max(200, 'Catatan maksimal 200 karakter.').optional(),
+})
+
+const failMove = (error: string, field?: MoveField) => ({ ok: false, error, field }) as const
+const BAD_QUANTITY = 'Jumlah berupa angka lebih dari 0, paling banyak dua desimal dan maksimal 1.000.000, misalnya 12 atau 2,5.'
+
+/**
+ * Terima bahan, Kirim ke penjahit or Stok opname on one material: all the rules and the transaction live in moveMaterial;
+ * this checks the role, reads the form (quantities may use a decimal comma) and says what went wrong in Bahasa. Any stock
+ * role may enter the price, but the cost in the confirmation is shown to the finance roles only.
+ */
+export async function recordMovement(_: MovementState, formData: FormData): Promise<MovementState> {
+  const staff = await requireStaff(STOCK_ROLES)
+  const parsed = moveInput.safeParse(Object.fromEntries(formData))
+  if (!parsed.success) {
+    const issue = parsed.error.issues[0]
+    const field = MOVE_FIELDS.find((f) => f === issue.path[0])
+    return failMove(field ? issue.message : 'Permintaan tidak valid. Muat ulang halaman lalu coba lagi.', field)
+  }
+  const { materialId, kind, quantity: text, supplierId, unitPrice, productionOrderId, note } = parsed.data
+  const material = await db.query.materials.findFirst({ where: eq(materials.id, materialId), columns: { name: true, unit: true } })
+  if (!material) return failMove('Bahan ini tidak ditemukan. Muat ulang halaman lalu coba lagi.')
+
+  const quantity = parseQuantity(text, kind === 'adjustment')
+  if (quantity === null) return failMove(kind === 'adjustment' ? 'Selisih berupa angka dengan paling banyak dua desimal, misalnya 5 atau −2,5.' : BAD_QUANTITY, 'quantity')
+  let move: MaterialMove
+  if (kind === 'purchase') {
+    if (!isUuid(supplierId)) return failMove('Pilih pemasok.', 'supplierId')
+    if (!/^\d{1,8}$/.test(unitPrice ?? '')) return failMove('Isi harga per unit dengan bilangan bulat Rupiah, 0 atau lebih.', 'unitPrice')
+    move = { kind, materialId, quantity, supplierId, unitPriceIdr: Number(unitPrice), note }
+  } else if (kind === 'production') {
+    if (!isUuid(productionOrderId)) return failMove('Pilih PO penjahit.', 'productionOrderId')
+    move = { kind, materialId, quantity, productionOrderId, note }
+  } else {
+    move = { kind, materialId, difference: quantity, note }
+  }
+
+  try {
+    const result = await moveMaterial(move)
+    revalidatePath('/produk', 'layout') // this page, the list, the production pages and the /produk panels
+    const cost = kind === 'purchase' && hasRole(staff.role, FINANCE_ROLES) ? `, harga rata-rata ${formatIDR(result.unitCostIdr)} / ${material.unit}` : ''
+    return { ok: true, message: `${material.name}: stok sekarang ${formatQty(result.onHand, material.unit)}${cost}.` }
+  } catch (e) {
+    if (!(e instanceof MaterialError)) throw e
+    switch (e.code) {
+      case 'invalid_quantity':
+        return failMove(BAD_QUANTITY, 'quantity')
+      case 'zero_adjustment':
+        return failMove('Isi selisihnya: plus untuk menambah, minus untuk mengurangi.', 'quantity')
+      case 'invalid_price':
+        return failMove('Isi harga per unit dengan bilangan bulat Rupiah, 0 atau lebih.', 'unitPrice')
+      case 'supplier_invalid':
+        return failMove('Pemasok tidak ditemukan atau sudah nonaktif. Pilih pemasok dari daftar.', 'supplierId')
+      case 'order_not_found':
+        return failMove('PO ini tidak ditemukan. Pilih PO dari daftar.', 'productionOrderId')
+      case 'order_closed':
+        return failMove('PO ini sudah selesai atau dibatalkan, jadi tidak bisa dikirimi bahan. Pilih PO yang masih berjalan.', 'productionOrderId')
+      case 'insufficient_stock':
+        return failMove(
+          kind === 'production'
+            ? `Stok hanya ${formatQty(e.onHand ?? 0, material.unit)}, kurang dari yang mau dikirim. Kurangi jumlahnya.`
+            : `Selisih ini lebih besar dari stok yang ada (${formatQty(e.onHand ?? 0, material.unit)}). Kurangi selisihnya.`,
+          'quantity',
+        )
+      case 'material_not_found':
+        return failMove('Bahan ini tidak ditemukan. Muat ulang halaman lalu coba lagi.')
+    }
+  }
 }

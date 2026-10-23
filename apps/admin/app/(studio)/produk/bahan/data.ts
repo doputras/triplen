@@ -1,5 +1,5 @@
-import { db, materials, partners, productMaterials, products } from '@triplen/db'
-import { and, asc, desc, eq, getTableColumns } from 'drizzle-orm'
+import { db, materialMovements, materials, partners, productMaterials, productionOrders, products } from '@triplen/db'
+import { and, asc, desc, eq, getTableColumns, notInArray } from 'drizzle-orm'
 import { coverageSets, isLow, level, type Usage } from '@/components/inventory/materials'
 
 /** The recipe rows of the ACTIVE sets that use each material (draft and archived sets are not coming up for production). */
@@ -51,3 +51,35 @@ export async function listSupplierOptions(currentId?: string | null) {
   const rows = await db.query.partners.findMany({ where: eq(partners.kind, 'supplier'), columns: { id: true, name: true, active: true }, orderBy: asc(partners.name) })
   return rows.filter((p) => p.active || p.id === currentId)
 }
+
+/** The newest movements of a material, newest first, with the partner (supplier or tailor) and production order they point at. */
+export const listMovements = (materialId: string, limit = 20) =>
+  db
+    .select({
+      id: materialMovements.id,
+      createdAt: materialMovements.createdAt,
+      reason: materialMovements.reason,
+      delta: materialMovements.delta,
+      unitCostIdr: materialMovements.unitCostIdr,
+      note: materialMovements.note,
+      partnerName: partners.name,
+      orderNumber: productionOrders.number,
+    })
+    .from(materialMovements)
+    .leftJoin(partners, eq(partners.id, materialMovements.partnerId))
+    .leftJoin(productionOrders, eq(productionOrders.id, materialMovements.productionOrderId))
+    .where(eq(materialMovements.materialId, materialId))
+    .orderBy(desc(materialMovements.createdAt))
+    .limit(limit)
+
+export type MovementRow = Awaited<ReturnType<typeof listMovements>>[number]
+
+/** The production orders that can still be sent material (not done, not cancelled), newest first, for the "Kirim ke penjahit" select. */
+export const listOpenOrders = () =>
+  db
+    .select({ id: productionOrders.id, number: productionOrders.number, setName: products.name, tailorName: partners.name })
+    .from(productionOrders)
+    .innerJoin(products, eq(products.id, productionOrders.productId))
+    .innerJoin(partners, eq(partners.id, productionOrders.tailorId))
+    .where(notInArray(productionOrders.stage, ['done', 'cancelled']))
+    .orderBy(desc(productionOrders.createdAt))

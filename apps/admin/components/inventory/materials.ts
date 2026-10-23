@@ -49,3 +49,21 @@ export function swatchMode(value: string | null | undefined): SwatchMode {
   if (SWATCH_OPTIONS.some((o) => o.key === value)) return 'key'
   return value.startsWith('#') ? 'hex' : 'photo'
 }
+
+/** The ledger's kinds as staff read them: the three actions on the material page, and "Retur" (recorded elsewhere, only listed here). */
+export const MOVEMENT_LABEL = { purchase: 'Terima bahan', production: 'Kirim ke penjahit', adjustment: 'Stok opname', return: 'Retur' } as const
+
+/** "+50 m" / "−70 m" (a real minus sign): a movement's signed quantity. */
+export const formatDelta = (delta: number, unit: 'm' | 'pcs') => `${delta > 0 ? '+' : '−'}${formatQty(Math.abs(delta), unit)}`
+
+/**
+ * What staff typed as a quantity: "12", "2,5" or "2.5" (Indonesian comma decimals), at most 2 decimals and 7 digits before
+ * them. With `signed`, a leading "-", "−" or "+" is allowed. Null for anything else, including "1.200" (thousands dots are
+ * ambiguous with decimals) and a third decimal.
+ */
+export function parseQuantity(text: string, signed = false): number | null {
+  const m = /^([+-]?)(\d{1,7})(?:[.,](\d{1,2}))?$/.exec(text.trim().replace('−', '-'))
+  if (!m || (m[1] && !signed)) return null
+  const n = Number(`${m[2]}.${m[3] ?? 0}`)
+  return m[1] === '-' ? -n : n
+}
