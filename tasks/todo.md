@@ -254,7 +254,7 @@ are cheapest now.
   - Verify: curl the routes; check in the browser pane.
   - Deps: 1 · Files: `components/inventory/ProdukTabs.tsx`, `app/(studio)/produk/page.tsx`, `produk/mitra/page.tsx`, `mitra/[id]/page.tsx` + `mitra/baru/page.tsx`, `mitra/actions.ts`, `components/inventory/PartnerForm.tsx` · Size: L (small files)
 
-### Task 17: Koleksi admin
+### Task 17: Koleksi admin (done)
   - Do: the list (name, status pill, number of sets, order); a form with all the collection fields + banner upload;
     status draft/live; Urutan. New collections get min sortOrder − 1. The edit page lists the collection's sets.
     Revalidate the store paths.
