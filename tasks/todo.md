@@ -318,7 +318,7 @@ are cheapest now.
   - Verify: check in the browser pane; store card swatch.
   - Deps: 18, 21 · Files: `components/inventory/RecipeEditor.tsx`, `set/actions.ts`, `set/[id]/page.tsx` · Size: S
 
-### Task 24: Produksi: create + list
+### Task 24: Produksi: create + list (done)
   - Do:
     - The PO form: set, tailor, qty per offered size, fee per piece, due date, note.
     - `PO-YYMM-NN` numbering (retry on unique).
@@ -328,7 +328,7 @@ are cheapest now.
   - Verify: `pnpm --filter admin test`; check in the browser pane.
   - Deps: 16, 21, 23 · Files: `produk/produksi/page.tsx`, `produksi/baru/page.tsx`, `produksi/actions.ts`, `components/inventory/ProductionOrderForm.tsx`, `components/inventory/production.ts` (+ test) · Size: L
 
-### Task 25: Produksi: detail + stages
+### Task 25: Produksi: detail + stages (done)
   - Do:
     - "Lanjut ke {tahap}" as a conditional update on the current stage, and "Batalkan PO".
     - The materials-needed table vs on hand, with shortfalls in red.
