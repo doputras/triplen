@@ -6,7 +6,7 @@ import { Panel } from '@/components/admin/Panel'
 import { StatusPill } from '@/components/admin/StatusPill'
 import { CustomerPanel, ItemsPanel, PaymentsPanel, ShippingPanel } from '@/components/orders/OrderPanels'
 import { OrderActions } from '@/components/orders/OrderActions'
-import { canPrintLabel, needsReview, STATUS_PILL } from '@/components/orders/status'
+import { CHANNEL_LABEL, canPrintLabel, isManual, needsReview, STATUS_PILL } from '@/components/orders/status'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { CUSTOMER_LINK_ROLES, FULFILMENT_ROLES, hasRole, requireStaff } from '@/lib/auth'
 import { STORE_URL } from '@/lib/store-url'
@@ -23,7 +23,7 @@ export default async function OrderDetailPage({ params }: Props) {
   const order = await getOrder((await params).number)
   if (!order) notFound()
   const pill = STATUS_PILL[order.status]
-  const customerLink = hasRole(staff.role, CUSTOMER_LINK_ROLES) ? `${STORE_URL}/pesanan/${order.number}?t=${encodeURIComponent(order.accessToken)}` : null
+  const customerLink = hasRole(staff.role, CUSTOMER_LINK_ROLES) && !isManual(order) ? `${STORE_URL}/pesanan/${order.number}?t=${encodeURIComponent(order.accessToken)}` : null
 
   return (
     <>
@@ -39,6 +39,7 @@ export default async function OrderDetailPage({ params }: Props) {
             <StatusPill tone={pill.tone} icon={pill.icon}>
               {pill.label}
             </StatusPill>
+            <StatusPill tone="neutral">{CHANNEL_LABEL[order.channel]}</StatusPill>
             {needsReview(order.payments) && (
               <StatusPill tone="danger" icon="alert">
                 Perlu dicek
@@ -54,7 +55,7 @@ export default async function OrderDetailPage({ params }: Props) {
         </div>
         <div className="flex flex-col gap-4">
           <Panel title="Langkah berikutnya">
-            <OrderActions number={order.number} status={order.status} canAct={hasRole(staff.role, FULFILMENT_ROLES)} />
+            <OrderActions number={order.number} status={order.status} channel={order.channel} canAct={hasRole(staff.role, FULFILMENT_ROLES)} />
             {hasRole(staff.role, FULFILMENT_ROLES) && canPrintLabel(order) && (
               // A plain link, not next/link: no prefetch rendering PDFs, and the browser downloads the attachment.
               <a href={`/pesanan/label?n=${encodeURIComponent(order.number)}`} download className="mt-2 inline-flex min-h-11 items-center gap-2 text-body-sm font-semibold">

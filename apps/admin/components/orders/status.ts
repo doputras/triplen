@@ -1,6 +1,8 @@
 import type { OrderChannel, OrderStatus } from '@triplen/db'
+import { paymentLabel } from '@triplen/db/payment-methods'
 import { COURIERS } from '@triplen/db/shipping'
 import type { AdminIconName } from '../admin/AdminIcon'
+import { formatPhone } from '../admin/format'
 import type { PillTone } from '../admin/StatusPill'
 
 export const STATUS_PILL: Record<OrderStatus, { label: string; tone: PillTone; icon: AdminIconName }> = {
@@ -38,3 +40,23 @@ const SHIPPABLE: OrderStatus[] = ['paid', 'packed', 'shipped', 'delivered']
 /** A label prints once there is something to ship: paid onwards, or a staff-entered order still unpaid (COD ships first). */
 export const canPrintLabel = (o: { status: OrderStatus; channel: OrderChannel }) =>
   SHIPPABLE.includes(o.status) || (o.status === 'pending_payment' && o.channel !== 'website')
+
+export const CHANNEL_LABEL: Record<OrderChannel, string> = {
+  website: 'Website',
+  whatsapp: 'WhatsApp',
+  instagram: 'Instagram',
+  shopee: 'Shopee',
+  tokopedia: 'Tokopedia',
+  offline: 'Offline',
+}
+
+const MANUAL_PAYMENT_LABEL: Record<string, string> = { transfer: 'Transfer bank', cash: 'Tunai', cod: 'COD', marketplace: 'Marketplace' }
+
+/** Midtrans methods keep the store's names; the methods staff pick on a manual order are named here. */
+export const orderPaymentLabel = (method: string) => MANUAL_PAYMENT_LABEL[method] ?? paymentLabel(method)
+
+/** A masked marketplace number ("******47") prints as typed; a real one as 08xx-xxxx-xxxx. */
+export const phoneText = (whatsapp: string) => (/^\d+$/.test(whatsapp) ? formatPhone(whatsapp) : whatsapp)
+
+/** Orders staff entered by hand: they are paid and cancelled from the studio, not by the payment gateway. */
+export const isManual = (o: { channel: OrderChannel }) => o.channel !== 'website'

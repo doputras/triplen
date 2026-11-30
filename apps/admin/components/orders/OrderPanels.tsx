@@ -5,9 +5,10 @@ import { paymentLabel } from '@triplen/db/payment-methods'
 import { DataTable } from '../admin/DataTable'
 import { Panel } from '../admin/Panel'
 import { StatusPill, type PillTone } from '../admin/StatusPill'
-import { formatDateID, formatPhone } from '../admin/format'
+import { formatDateID } from '../admin/format'
 import { CopyCustomerLink } from './CopyCustomerLink'
-import { COURIER_LABEL } from './status'
+import { shippingLine } from '../labels/label'
+import { CHANNEL_LABEL, isManual, orderPaymentLabel, phoneText } from './status'
 import type { OrderDetail } from '@/app/(studio)/pesanan/data'
 
 function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {
@@ -74,7 +75,7 @@ export function ItemsPanel({ order }: { order: OrderDetail }) {
           )}
           <tr>
             <td colSpan={4} className="text-right text-ink-muted">
-              Ongkir {COURIER_LABEL[order.courier] ?? order.courier}
+              Ongkir {shippingLine(order.courier, order.courierService)}
             </td>
             <td className="text-right">{formatIDR(order.shippingIdr)}</td>
           </tr>
@@ -163,9 +164,13 @@ export function CustomerPanel({ order, customerLink }: { order: OrderDetail; cus
       <div className="flex flex-col gap-3 text-body-sm">
         <div>
           <div className="font-semibold">{order.contactName}</div>
-          <a href={`https://wa.me/${order.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold tabular-nums">
-            WhatsApp {formatPhone(order.whatsapp)}
-          </a>
+          {/^\d+$/.test(order.whatsapp) ? (
+            <a href={`https://wa.me/${order.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold tabular-nums">
+              WhatsApp {phoneText(order.whatsapp)}
+            </a>
+          ) : (
+            <div className="font-semibold tabular-nums">{order.whatsapp}</div>
+          )}
           {order.email && <div className="text-ink-muted">{order.email}</div>}
           {customerLink && (
             <div className="mt-2">
@@ -197,7 +202,9 @@ export function ShippingPanel({ order }: { order: OrderDetail }) {
     <Panel title="Pengiriman & riwayat">
       <Facts
         rows={[
-          ['Kurir', `${COURIER_LABEL[order.courier] ?? order.courier} · ${order.courierService}`],
+          ['Saluran', CHANNEL_LABEL[order.channel]],
+          ...(isManual(order) ? ([['Pembayaran', orderPaymentLabel(order.paymentMethod)]] as [string, string][]) : []),
+          ['Kurir', shippingLine(order.courier, order.courierService)],
           ['Nomor resi', order.trackingNumber ?? 'Belum ada'],
           ['Pesanan dibuat', formatDateID(order.createdAt, 'datetime')],
           ['Batas bayar', order.status === 'pending_payment' && order.paymentExpiresAt ? formatDateID(order.paymentExpiresAt, 'datetime') : '–'],

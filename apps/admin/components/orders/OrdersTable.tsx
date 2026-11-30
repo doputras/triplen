@@ -1,10 +1,9 @@
 import Link from 'next/link'
 import { DataTable } from '../admin/DataTable'
 import { StatusPill } from '../admin/StatusPill'
-import { paymentLabel } from '@triplen/db/payment-methods'
 import { formatIDR } from '@triplen/ui'
-import { formatDateID, formatPhone } from '../admin/format'
-import { canPrintLabel, needsReview, STATUS_PILL } from './status'
+import { formatDateID } from '../admin/format'
+import { CHANNEL_LABEL, canPrintLabel, needsReview, orderPaymentLabel, phoneText, STATUS_PILL } from './status'
 import type { OrderRow } from '@/app/(studio)/pesanan/data'
 
 /**
@@ -13,7 +12,7 @@ import type { OrderRow } from '@/app/(studio)/pesanan/data'
  */
 export function OrdersTable({ rows }: { rows: OrderRow[] }) {
   return (
-    <DataTable caption="Daftar pesanan" minWidth={860} hoverRows>
+    <DataTable caption="Daftar pesanan" minWidth={940} hoverRows>
       <thead>
         <tr>
           <th scope="col" className="w-11">
@@ -21,6 +20,7 @@ export function OrdersTable({ rows }: { rows: OrderRow[] }) {
           </th>
           <th scope="col">Pesanan</th>
           <th scope="col">Pelanggan</th>
+          <th scope="col">Saluran</th>
           <th scope="col" className="text-right">
             Item
           </th>
@@ -51,11 +51,12 @@ export function OrdersTable({ rows }: { rows: OrderRow[] }) {
               </td>
               <td>
                 <div className="font-semibold">{o.contactName}</div>
-                <div className="text-ink-muted">{formatPhone(o.whatsapp)}</div>
+                <div className="text-ink-muted">{phoneText(o.whatsapp)}</div>
               </td>
+              <td>{CHANNEL_LABEL[o.channel]}</td>
               <td className="text-right">{o.items.reduce((n, i) => n + i.quantity, 0)}</td>
               <td className="text-right font-semibold">{formatIDR(o.totalIdr)}</td>
-              <td>{paymentLabel(o.paymentMethod)}</td>
+              <td>{orderPaymentLabel(o.paymentMethod)}</td>
               <td>
                 <div className="flex flex-wrap gap-1.5">
                   <StatusPill tone={pill.tone} icon={pill.icon}>

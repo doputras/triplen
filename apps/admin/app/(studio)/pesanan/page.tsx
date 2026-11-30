@@ -39,7 +39,18 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
 
   return (
     <>
-      <PageHeader eyebrow="Toko" title="Pesanan" actions={<SearchBox action="/pesanan" label="Cari pesanan" placeholder="Nomor, nama, atau WhatsApp" defaultValue={q} keep={{ status: tab.key === 'semua' ? undefined : tab.key }} />} />
+      <PageHeader
+        eyebrow="Toko"
+        title="Pesanan"
+        actions={
+          <>
+            <SearchBox action="/pesanan" label="Cari pesanan" placeholder="Nomor, nama, atau WhatsApp" defaultValue={q} keep={{ status: tab.key === 'semua' ? undefined : tab.key }} />
+            <Button href="/pesanan/baru" size="sm">
+              Pesanan manual
+            </Button>
+          </>
+        }
+      />
 
       <Panel
         flush
