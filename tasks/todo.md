@@ -285,14 +285,14 @@ are cheapest now.
   - Verify: `pnpm --filter @triplen/db test`; check in the browser pane.
   - Deps: 18 · Files: `packages/db/src/materials.ts`, `materials.test.ts`, `apps/admin/app/(studio)/produk/bahan/actions.ts`, `components/inventory/MaterialMovementForm.tsx`, `bahan/[id]/page.tsx` · Size: M
 
-### Task 20: Set rules (pure)
+### Task 20: Set rules (pure) (done)
   - Do: `slugify`, `skuCode(name)` (Sky Gingham → SKYG), `cutFrom(sleeve, legs | dress)` → cutLine / inside / cut
     code, `nextNumber(existing)`, and `canRemoveSize(variant)`.
   - Acceptance: tests for each, including the 5 cut combinations matching the seed's existing strings.
   - Verify: `pnpm --filter admin test`.
   - Deps: none · Files: `components/inventory/catalog-rules.ts`, `catalog-rules.test.ts` · Size: S
 
-### Task 21: Set form (create/edit, sizes, status)
+### Task 21: Set form (create/edit, sizes, status) (done)
   - Do:
     - The list (photo, N°, name, collection, status, price).
     - The form with every B1 field except photos/recipe.
