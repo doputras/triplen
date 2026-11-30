@@ -12,7 +12,8 @@
     "db:dev": "node scripts/dev-db.mjs",
     "db:generate": "pnpm --filter @triplen/db generate",
     "db:migrate": "pnpm --filter @triplen/db migrate",
-    "db:seed": "pnpm --filter @triplen/db seed"
+    "db:seed": "pnpm --filter @triplen/db seed",
+    "demo:admin": "node scripts/admin-demo.mjs"
   },
   "devDependencies": {
     "embedded-postgres": "17.9.0-beta.16",

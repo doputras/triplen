@@ -49,3 +49,6 @@ next-env.d.ts
 
 # photos uploaded from the admin in development (production uses Supabase Storage)
 /apps/store/public/uploads/
+
+# static admin demo (scripts/admin-demo.mjs)
+/dist/
