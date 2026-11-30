@@ -353,7 +353,7 @@ are cheapest now.
 
 ## Phase 6: Manual orders (C)
 
-### Task 27: Manual order logic
+### Task 27: Manual order logic (done)
   - Do:
     - `createManualOrder` (one transaction):
       - lock + check stock;
