@@ -367,7 +367,7 @@ are cheapest now.
   - Verify: `pnpm --filter @triplen/db test`.
   - Deps: 1 · Files: `packages/db/src/manual-orders.ts`, `manual-orders.test.ts`, `index.ts` · Size: S
 
-### Task 28: Pesanan manual form
+### Task 28: Pesanan manual form (done)
   - Do:
     - `/pesanan/baru` (`FULFILMENT_ROLES`) with:
       - channel;
@@ -382,7 +382,7 @@ are cheapest now.
   - Verify: check in the browser pane; curl the label.
   - Deps: 5, 13, 27 · Files: `app/(studio)/pesanan/baru/page.tsx`, `components/orders/ManualOrderForm.tsx`, `pesanan/actions.ts`, `app/(studio)/pesanan/page.tsx` · Size: M
 
-### Task 29: Manual order lifecycle + channel
+### Task 29: Manual order lifecycle + channel (done)
   - Do:
     - On pending manual orders: "Tandai sudah dibayar" and "Batalkan".
     - A channel label in the list and the detail.
