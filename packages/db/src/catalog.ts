@@ -29,7 +29,7 @@ function toCatalog({ materials, ...p }: Row): CatalogProduct {
 const liveCollectionIds = db.select({ id: collections.id }).from(collections).where(eq(collections.status, 'live'))
 
 /** On the store: active, and either in no collection or in a live one (a draft collection is an unlaunched edition). */
-const visible = and(eq(products.status, 'active'), or(isNull(products.collectionId), inArray(products.collectionId, liveCollectionIds)))
+export const visible = and(eq(products.status, 'active'), or(isNull(products.collectionId), inArray(products.collectionId, liveCollectionIds)))
 
 /** Visible products in merchandising order ("Terbaru"), optionally one collection's. Sizes come back S → XXL (enum order). */
 export async function listProducts({ collectionId }: { collectionId?: string } = {}): Promise<CatalogProduct[]> {

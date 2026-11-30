@@ -8,13 +8,15 @@ export type SupabaseEnv = { url: string; anonKey: string }
  * Supabase Auth settings for staff sign-in.
  * Returns null when NEXT_PUBLIC_SUPABASE_URL is empty outside production (the dev-owner fallback).
  * Production without config throws: auth fails closed instead of letting everyone in.
- * The one exception is the static demo build (TRIPLEN_DEMO=1, scripts/admin-demo.mjs): sample data, never a real store.
+ * The one exception is the static demo build (TRIPLEN_DEMO=1, scripts/admin-demo.mjs), honoured only while DATABASE_URL
+ * points at localhost: sample data, never a real store.
  */
 export function supabaseEnv(): SupabaseEnv | null {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url) {
-    if (process.env.NODE_ENV === 'production' && process.env.TRIPLEN_DEMO !== '1') {
+    const demo = process.env.TRIPLEN_DEMO === '1' && /@(localhost|127\.0\.0\.1):\d+\//.test(process.env.DATABASE_URL ?? '')
+    if (process.env.NODE_ENV === 'production' && !demo) {
       throw new Error('NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY must be set in production.')
     }
     return null

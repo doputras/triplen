@@ -10,7 +10,7 @@ import { formatNumber } from '@/components/admin/format'
 import { OrdersTable } from '@/components/orders/OrdersTable'
 import { ORDER_TABS, canPrintLabel } from '@/components/orders/status'
 import { PageHeader } from '@/components/shell/PageHeader'
-import { requireStaff } from '@/lib/auth'
+import { FULFILMENT_ROLES, hasRole, requireStaff } from '@/lib/auth'
 import { listOrders, PAGE_SIZE, tabCounts } from './data'
 
 export const metadata: Metadata = { title: 'Pesanan' }
@@ -27,7 +27,8 @@ const href = (status: string, q: string, page = 1) => {
 }
 
 export default async function OrdersPage({ searchParams }: { searchParams: Promise<SearchParams> }) {
-  await requireStaff()
+  const staff = await requireStaff()
+  const canFulfil = hasRole(staff.role, FULFILMENT_ROLES)
   const sp = await searchParams
   const tab = ORDER_TABS.find((t) => t.key === sp.status) ?? ORDER_TABS[0]
   const q = (sp.q ?? '').trim().slice(0, 60)
@@ -45,9 +46,11 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         actions={
           <>
             <SearchBox action="/pesanan" label="Cari pesanan" placeholder="Nomor, nama, atau WhatsApp" defaultValue={q} keep={{ status: tab.key === 'semua' ? undefined : tab.key }} />
-            <Button href="/pesanan/baru" size="sm">
-              Pesanan manual
-            </Button>
+            {canFulfil && (
+              <Button href="/pesanan/baru" size="sm">
+                Pesanan manual
+              </Button>
+            )}
           </>
         }
       />
@@ -79,7 +82,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             <OrdersTable rows={rows} />
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3 text-body-sm text-ink-muted">
               <span className="flex flex-wrap items-center gap-3">
-                {rows.some(canPrintLabel) && (
+                {canFulfil && rows.some(canPrintLabel) && (
                   <Button type="submit" variant="secondary" size="sm">
                     <AdminIcon name="download" size={16} />
                     Unduh label terpilih

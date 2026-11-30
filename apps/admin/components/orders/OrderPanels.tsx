@@ -7,8 +7,7 @@ import { Panel } from '../admin/Panel'
 import { StatusPill, type PillTone } from '../admin/StatusPill'
 import { formatDateID } from '../admin/format'
 import { CopyCustomerLink } from './CopyCustomerLink'
-import { shippingLine } from '../labels/label'
-import { CHANNEL_LABEL, isManual, orderPaymentLabel, phoneText } from './status'
+import { CHANNEL_LABEL, isManual, orderPaymentLabel, phoneText, shippingLine } from './status'
 import type { OrderDetail } from '@/app/(studio)/pesanan/data'
 
 function Facts({ rows }: { rows: [label: string, value: ReactNode][] }) {

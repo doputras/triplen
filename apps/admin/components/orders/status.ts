@@ -35,6 +35,13 @@ export const needsReview = (payments: { details: Record<string, unknown> | null 
 
 export const COURIER_LABEL: Record<string, string> = { gosend: 'GoSend', ...COURIERS }
 
+/** "JNE REG"; a service that already names its courier ("JNE Reguler") or a typed-in courier ("other") prints alone. */
+export function shippingLine(courier: string, service: string): string {
+  if (courier === 'other') return service
+  const label = COURIER_LABEL[courier] ?? courier.toUpperCase()
+  return service.toLowerCase().startsWith(label.toLowerCase()) ? service : `${label} ${service}`
+}
+
 const SHIPPABLE: OrderStatus[] = ['paid', 'packed', 'shipped', 'delivered']
 
 /** A label prints once there is something to ship: paid onwards, or a staff-entered order still unpaid (COD ships first). */

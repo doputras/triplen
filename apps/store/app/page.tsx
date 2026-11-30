@@ -67,7 +67,7 @@ export default async function Home() {
 
       <main>
         {collections.length > 0 ? (
-          <EditionBook collections={collections} products={products}>
+          <EditionBook collections={collections.slice(0, 7)} products={products}>
             {hero}
             <EditionBanner className="-mt-[104px] lg:-mt-[130px]" />
             <EditionSets />

@@ -129,6 +129,17 @@ test('quoteShipping: an error, a quota refusal or no client falls back to the fl
   assert.equal((await quoteShipping({ destinationId: `m-60281-${run}`, city: 'Surabaya', kg: 1 }, ro)).live, true)
 })
 
+test('quoteShipping: an HTTP 200 with an error meta is a failure and is never cached', async () => {
+  let n = 0
+  const ro: RajaOngkir = { ...counting(), originId: `${origin}-err`, fetch: async () => (n++, Response.json({ meta: { message: 'Quota exceeded', code: 429, status: 'error' }, data: [] })) }
+  for (const city of ['Kota Bandung', 'Surabaya']) {
+    const quote = await quoteShipping({ destinationId: `m-60281-${run}`, city, kg: 1 }, ro)
+    assert.equal(quote.live, false)
+  }
+  assert.equal(n, 2, 'the second call asked again: nothing was cached')
+  assert.equal(await searchDestinations(`err-${run}`, ro), null)
+})
+
 test('rajaOngkir: mock in development, flat rates in production without a key', () => {
   assert.equal(rajaOngkir({ NODE_ENV: 'development' })?.source, 'mock')
   assert.equal(rajaOngkir({ NODE_ENV: 'production' }), null)

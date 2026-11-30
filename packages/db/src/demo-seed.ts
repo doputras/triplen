@@ -37,6 +37,10 @@ const METHODS = ['qris', 'va_bca', 'gopay', 'va_mandiri', 'shopeepay', 'card', '
 const CODE = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
 async function main() {
+  // It writes fake orders and stock decrements: never to a database that isn't local.
+  if (!/@(localhost|127\.0\.0\.1):\d+\//.test(process.env.DATABASE_URL ?? '')) {
+    throw new Error('demo-seed refuses to run: DATABASE_URL must point at localhost (the throwaway demo database).')
+  }
   const variants = await db.query.productVariants.findMany({ with: { product: { columns: { name: true, priceIdr: true, status: true } } } })
   const left = new Map(variants.map((v) => [v.id, v.stock - v.reserved]))
   const customerId = new Map<string, string>()

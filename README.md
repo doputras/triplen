@@ -26,7 +26,7 @@ pnpm dev           # store on :3000, admin on :3001
 
 Without Midtrans keys the store uses a built-in **mock gateway** in development, so the whole
 checkout works offline (the payment screens offer a "simulate payment" control). Without Supabase
-keys the admin signs you in as a local dev owner. Neither fallback runs in production.
+keys the admin signs you in as a local dev owner. Neither fallback runs in production; the one exception is the static demo build (`TRIPLEN_DEMO=1`), which is honoured only while `DATABASE_URL` points at localhost.
 
 ## Commands
 

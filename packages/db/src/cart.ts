@@ -1,7 +1,8 @@
-import { and, asc, eq } from 'drizzle-orm'
+import { and, asc, eq, inArray } from 'drizzle-orm'
+import { visible } from './catalog'
 import { db, type Tx } from './client'
 import { voucherDiscount, voucherProblem, type VoucherProblem } from './pricing'
-import { cartItems, carts, productVariants, vouchers, type Size } from './schema'
+import { cartItems, carts, productVariants, products, vouchers, type Size } from './schema'
 import { parcelKg } from './shipping'
 
 // The bag is server-owned: prices always come from the database, never from the browser.
@@ -55,8 +56,11 @@ export async function getCart(cartId: string | null | undefined): Promise<CartVi
   })
   if (!cart) return null
 
+  // A set whose edition went back to draft leaves existing bags too.
+  const ids = [...new Set(cart.items.map((i) => i.variant.productId))]
+  const shown = new Set(ids.length ? (await db.select({ id: products.id }).from(products).where(and(visible, inArray(products.id, ids)))).map((p) => p.id) : [])
   const lines: CartLine[] = cart.items
-    .filter((i) => i.variant.product.status === 'active')
+    .filter((i) => shown.has(i.variant.productId))
     .map((i) => {
       const { product: p, ...v } = i.variant
       const available = Math.max(0, v.stock - v.reserved)
@@ -87,8 +91,12 @@ export async function getCart(cartId: string | null | undefined): Promise<CartVi
 }
 
 async function availableFor(variantId: string): Promise<number> {
-  const v = await db.query.productVariants.findFirst({ where: eq(productVariants.id, variantId), with: { product: { columns: { status: true } } } })
-  if (!v || v.product.status !== 'active') throw new CartError('not_found')
+  const [v] = await db
+    .select({ stock: productVariants.stock, reserved: productVariants.reserved })
+    .from(productVariants)
+    .innerJoin(products, eq(products.id, productVariants.productId))
+    .where(and(eq(productVariants.id, variantId), visible))
+  if (!v) throw new CartError('not_found')
   return Math.max(0, v.stock - v.reserved)
 }
 

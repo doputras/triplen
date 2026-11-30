@@ -3,7 +3,7 @@ import path from 'node:path'
 import fontkit from '@pdf-lib/fontkit'
 import { PDFDocument, rgb, type PDFFont, type PDFImage, type PDFPage } from 'pdf-lib'
 import type { Order, OrderItem } from '@triplen/db'
-import { COURIER_LABEL } from '../orders/status'
+import { shippingLine } from '../orders/status'
 import { INSTAGRAM_QR } from './qr'
 
 // The 100 × 150 mm shipping label, drawn to the TripleN template: Receiver, Store and Product Details boxes,
@@ -32,13 +32,6 @@ export function cutCode(sku: string): string {
 
 /** 628… → 08…, the way couriers read it. Anything else (a masked marketplace number) prints as typed. */
 export const localPhone = (phone: string) => (/^628\d+$/.test(phone) ? `0${phone.slice(2)}` : phone)
-
-/** "JNE REG"; a service that already names its courier ("JNE Reguler") or a typed-in courier ("other") prints alone. */
-export function shippingLine(courier: string, service: string): string {
-  if (courier === 'other') return service
-  const label = COURIER_LABEL[courier] ?? courier.toUpperCase()
-  return service.toLowerCase().startsWith(label.toLowerCase()) ? service : `${label} ${service}`
-}
 
 export function toLabelData(o: LabelOrder): LabelData {
   return {
@@ -83,6 +76,19 @@ export function fitLines(measure: Measure, text: string, maxWidth: number, maxLi
     lines: lines.map((l, i) => (measure(l, min) > maxWidth || (all.length > maxLines && i === lines.length - 1) ? clip(measure, l, min, maxWidth) : l)),
   }
 }
+
+// Receiver box (top 92, 108 tall): the address starts at baseline 167 and the box border is at 200.
+export const ADDRESS_TOP = 167
+export const ADDRESS_BOTTOM = 198 // last baseline + descent must stay above this
+
+/** The address in the Receiver box: 3 lines at 9.5 → 8.5 pt, else 4 lines at 8 → 7 pt (4 lines at 9.5 would run over the border). */
+export function fitAddress(measure: Measure, text: string, maxWidth: number): { size: number; lines: string[] } {
+  const three = fitLines(measure, text, maxWidth, 3, 9.5, 8.5)
+  return three.lines.at(-1)?.endsWith('…') && !text.endsWith('…') ? fitLines(measure, text, maxWidth, 4, 8, 7) : three
+}
+
+/** Baseline of address line i, top-left coordinates. */
+export const addressBaseline = (size: number, i: number) => ADDRESS_TOP + i * size * 1.2
 
 export const MAX_ITEM_LINES = 6
 
@@ -232,8 +238,8 @@ function drawLabel(page: PDFPage, f: Fonts, mark: PDFImage, l: LabelData) {
 
   // Order number and courier, top left, for the packer.
   text(page, l.number, 20, 24, 6.5, f.sans)
-  const ship = fitLines(measure(f.sans), l.shipping, 52, 1, 6.5, 5)
-  text(page, ship.lines[0] ?? '', 20, 32, ship.size, f.sans)
+  const ship = fitLines(measure(f.sans), l.shipping, 52, 2, 6.5, 5)
+  ship.lines.forEach((line, i) => text(page, line, 20, 32 + i * ship.size * 1.15, ship.size, f.sans))
 
   // The 3N mark between two leaf sprigs.
   const markW = 66
@@ -257,8 +263,8 @@ function drawLabel(page: PDFPage, f: Fonts, mark: PDFImage, l: LabelData) {
   rule(page, BOX_X, BOX_X + BOX_W, top + 18)
   text(page, l.phone, BOX_X + PAD, top + 30.5, 10, f.text)
   rule(page, BOX_X, BOX_X + BOX_W, top + 36)
-  const addr = fitLines(measure(f.text), l.address, inner, 4, 9.5, 7)
-  addr.lines.forEach((line, i) => text(page, line, BOX_X + PAD, top + 36 + 11 + i * addr.size * 1.2, addr.size, f.text))
+  const addr = fitAddress(measure(f.text), l.address, inner)
+  addr.lines.forEach((line, i) => text(page, line, BOX_X + PAD, addressBaseline(addr.size, i), addr.size, f.text))
 
   // Store.
   top = box(page, f, 'Store', 207, 68)

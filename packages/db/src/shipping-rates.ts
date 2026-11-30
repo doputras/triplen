@@ -15,6 +15,8 @@ const SEARCH_TTL_MS = 7 * 24 * 3_600_000
 
 export type RajaOngkir = { source: 'live' | 'mock'; apiKey: string; originId: string; fetch: typeof fetch }
 
+let warnedNoKey = false // once per server process
+
 /** The configured client: the real API with a key, the mock in development, null (flat rates) otherwise. */
 export function rajaOngkir(env: NodeJS.ProcessEnv = process.env): RajaOngkir | null {
   const apiKey = env.RAJAONGKIR_API_KEY
@@ -23,7 +25,12 @@ export function rajaOngkir(env: NodeJS.ProcessEnv = process.env): RajaOngkir | n
     console.error('RAJAONGKIR_ORIGIN_ID is not set: using flat shipping rates.')
     return null
   }
-  return env.NODE_ENV === 'production' ? null : { source: 'mock', apiKey: 'mock', originId: MOCK_ORIGIN, fetch: mockFetch }
+  if (env.NODE_ENV === 'production') {
+    if (!warnedNoKey) console.error('RAJAONGKIR_API_KEY is not set: using flat shipping rates.')
+    warnedNoKey = true
+    return null
+  }
+  return { source: 'mock', apiKey: 'mock', originId: MOCK_ORIGIN, fetch: mockFetch }
 }
 
 // ponytail: the docs show the key in a `key` header (one catalog says `x-api-key`); confirm on the first live call.
@@ -32,7 +39,10 @@ const auth = (apiKey: string) => ({ key: apiKey })
 async function call(ro: RajaOngkir, path: string, init: RequestInit = {}): Promise<unknown> {
   const res = await ro.fetch(`${BASE}/${path}`, { ...init, headers: { ...init.headers, ...auth(ro.apiKey) }, signal: AbortSignal.timeout(TIMEOUT_MS) })
   if (!res.ok) throw new Error(`RajaOngkir ${path.split('?')[0]}: HTTP ${res.status}`)
-  return res.json()
+  const body = (await res.json()) as { meta?: { status?: string; message?: string } }
+  // An HTTP 200 can still carry an error (quota, bad key): never let it be parsed and cached as an empty answer.
+  if (body?.meta?.status !== 'success') throw new Error(`RajaOngkir ${path.split('?')[0]}: ${body?.meta?.message ?? 'no success status'}`)
+  return body
 }
 
 /** A cached answer younger than ttl, else a fresh one (stored). Failures are never cached. */
@@ -47,6 +57,8 @@ async function cached<T>(key: string, ttlMs: number, now: Date, load: () => Prom
   return data
 }
 
+class NoRates extends Error {}
+
 export type Quote = { options: ShippingOption[]; live: boolean }
 
 /** Courier options for a destination and parcel weight: GoSend first around Bandung, then live rates cheapest first. */
@@ -58,19 +70,21 @@ export async function quoteShipping(
   const flat = { options: shippingOptions(city), live: false }
   if (!ro || !destinationId) return flat
   try {
-    const options = await cached(`${ro.source}:rate:${ro.originId}:${destinationId}:${kg}`, RATE_TTL_MS, now, async () =>
-      parseCosts(
+    const options = await cached(`${ro.source}:rate:${ro.originId}:${destinationId}:${kg}`, RATE_TTL_MS, now, async () => {
+      const found = parseCosts(
         await call(ro, 'calculate/domestic-cost', {
           method: 'POST',
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
           body: new URLSearchParams({ origin: ro.originId, destination: destinationId, weight: String(kg * 1000), courier: Object.keys(COURIERS).join(':') }),
         }),
-      ),
-    )
-    // A route none of our couriers serve: charge the flat rates rather than leave the customer stuck.
-    return options.length ? { options: withGoSend(options, city), live: true } : flat
+      )
+      // Never cache an empty list: a route none of our couriers serve charges the flat rates (below) and is asked again.
+      if (!found.length) throw new NoRates()
+      return found
+    })
+    return { options: withGoSend(options, city), live: true }
   } catch (e) {
-    console.error('RajaOngkir rates unavailable, using flat rates.', e)
+    if (!(e instanceof NoRates)) console.error('RajaOngkir rates unavailable, using flat rates.', e)
     return flat
   }
 }

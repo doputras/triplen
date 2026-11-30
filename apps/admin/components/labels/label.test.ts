@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { PDFDocument } from 'pdf-lib'
-import { LABEL_SIZE, cutCode, fitLines, itemLines, loadLabelAssets, localPhone, renderLabels, shippingLine, toLabelData, type LabelData } from './label'
+import { shippingLine } from '../orders/status'
+import { ADDRESS_BOTTOM, LABEL_SIZE, addressBaseline, cutCode, fitAddress, fitLines, itemLines, loadLabelAssets, localPhone, renderLabels, toLabelData, type LabelData } from './label'
 
 test('cutCode: sleeve + legs letter from the SKU, Dress for dresses', () => {
   assert.equal(cutCode('TN-SKYG-SSSL-M'), 'SS')
@@ -37,6 +38,21 @@ test('fitLines: shrinks before wrapping past maxLines, then clips the last line'
   assert.equal(long.lines.length, 2)
   assert.ok(long.lines[1].endsWith('…'))
   for (const line of long.lines) assert.ok(measure(line, long.size) <= 40, `"${line}" overflows`)
+})
+
+test('fitAddress: a 150-character address stays inside the Receiver box (border at 200 pt)', async () => {
+  const a = await loadLabelAssets()
+  const doc = await PDFDocument.create()
+  doc.registerFontkit((await import('@pdf-lib/fontkit')).default)
+  const font = await doc.embedFont(a.text)
+  const measure = (s: string, size: number) => font.widthOfTextAtSize(s, size)
+  const inner = LABEL_SIZE[0] - 2 * 22 - 14 - 8 // W - 2 * BOX_X - PAD - 8
+  const addr = 'Jl. Setiabudi No. 8 RT 03 RW 04 dekat Masjid Al-Ikhlas samping warung Bu Eni pagar hijau, Sukajadi, Kota Bandung, Jawa Barat 40162 patokan'.padEnd(150, 'x')
+  for (const text of [addr, 'Jl. Dago No. 112, Coblong, Kota Bandung, Jawa Barat 40132']) {
+    const { size, lines } = fitAddress(measure, text, inner)
+    assert.ok(lines.length <= 4)
+    assert.ok(addressBaseline(size, lines.length - 1) + 0.3 * size <= ADDRESS_BOTTOM, `${size}pt x ${lines.length}`)
+  }
 })
 
 test('itemLines: six lines, the rest counted, every piece in the total', () => {

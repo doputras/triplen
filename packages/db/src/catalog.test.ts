@@ -2,9 +2,10 @@ import assert from 'node:assert/strict'
 import { randomInt } from 'node:crypto'
 import { after, before, test } from 'node:test'
 import { eq } from 'drizzle-orm'
+import { CartError, addItem, createCart, getCart } from './cart'
 import { getCollectionBySlug, getProductBySlug, listLiveCollections, listProducts } from './catalog'
 import { db } from './client'
-import { collections, materials, productMaterials, productVariants, products } from './schema'
+import { carts, collections, materials, productMaterials, productVariants, products } from './schema'
 
 // Runs against the local dev database: everything created here is removed in after().
 
@@ -68,6 +69,22 @@ test('a set in a draft collection is off the store until the collection goes liv
     [slug],
   )
   assert.ok((await listLiveCollections()).some((c) => c.id === collectionId))
+})
+
+test('a set whose collection goes back to draft leaves existing bags and cannot be added', async () => {
+  await live('live')
+  const cartId = await createCart()
+  try {
+    const [v] = await db.select({ id: productVariants.id }).from(productVariants).where(eq(productVariants.productId, productId))
+    await addItem(cartId, v.id)
+    assert.equal((await getCart(cartId))?.lines.length, 1)
+    await live('draft')
+    assert.equal((await getCart(cartId))?.lines.length, 0)
+    await assert.rejects(addItem(cartId, v.id), (e) => e instanceof CartError && e.code === 'not_found')
+  } finally {
+    await db.delete(carts).where(eq(carts.id, cartId))
+    await live('draft')
+  }
 })
 
 test('a live collection with no sets is not listed', async () => {

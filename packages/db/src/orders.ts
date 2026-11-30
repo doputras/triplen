@@ -1,5 +1,6 @@
 import { randomBytes, randomInt } from 'node:crypto'
 import { and, asc, count, desc, eq, inArray, isNotNull, lt, ne, sql, type AnyColumn, type SQL } from 'drizzle-orm'
+import { visible } from './catalog'
 import { clearCart, getCart, isUuid } from './cart'
 import { db, type Tx } from './client'
 import type { PaymentMethod } from './payment-methods'
@@ -213,7 +214,7 @@ export async function createOrderFromCart(input: {
       .from(cartItems)
       .innerJoin(productVariants, eq(productVariants.id, cartItems.variantId))
       .innerJoin(products, eq(products.id, productVariants.productId))
-      .where(and(eq(cartItems.cartId, cart.id), eq(products.status, 'active')))
+      .where(and(eq(cartItems.cartId, cart.id), visible))
       .orderBy(asc(productVariants.id)) // one lock order for every checkout, so they can't deadlock
       .for('update', { of: productVariants })
     if (!lines.length) throw new OrderError('empty_cart')

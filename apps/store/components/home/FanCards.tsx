@@ -29,7 +29,7 @@ const HEM =
 export function FanCards() {
   const { collections, selected, select, setsOf } = useEditionBook()
   const track = useRef<HTMLDivElement>(null)
-  const coupons = collections.slice(0, 7)
+  const coupons = collections // the home page passes at most 7
   const middle = (coupons.length - 1) / 2
 
   // On phones the fan scrolls: open it with the selected card centred instead of off to the right.
