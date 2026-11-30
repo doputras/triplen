@@ -1,4 +1,4 @@
-import { collections, db, products } from '@triplen/db'
+import { collections, db, materials, productMaterials, products } from '@triplen/db'
 import { asc, eq, sql } from 'drizzle-orm'
 import { nextNumber } from '@/components/inventory/catalog-rules'
 
@@ -38,4 +38,20 @@ export function listCollectionOptions() {
 export async function nextSetNumber(): Promise<string> {
   const rows = await db.select({ number: products.number }).from(products)
   return nextNumber(rows.map((r) => r.number))
+}
+
+/** The set's recipe, one row per material with its quantity per size (as the plain numbers stored), and which row is the kain utama. */
+export async function getRecipe(productId: string) {
+  const rows = await db
+    .select({ materialId: productMaterials.materialId, size: productMaterials.size, quantity: productMaterials.quantity, isMain: productMaterials.isMain })
+    .from(productMaterials)
+    .where(eq(productMaterials.productId, productId))
+  const byMaterial = new Map<string, Record<string, string>>()
+  for (const r of rows) byMaterial.set(r.materialId, { ...byMaterial.get(r.materialId), [r.size]: String(r.quantity).replace('.', ',') })
+  return { rows: [...byMaterial].map(([materialId, quantities]) => ({ materialId, quantities })), mainId: rows.find((r) => r.isMain)?.materialId ?? null }
+}
+
+/** Every material the recipe editor can list: the active ones, and inactive ones so a recipe that still has them can show them. */
+export function listMaterialOptions() {
+  return db.select({ id: materials.id, name: materials.name, kind: materials.kind, unit: materials.unit, active: materials.active }).from(materials).orderBy(asc(materials.name))
 }

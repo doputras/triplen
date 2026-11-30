@@ -8,10 +8,12 @@ import { ProductThumb } from '@/components/admin/ProductThumb'
 import { StatusPill } from '@/components/admin/StatusPill'
 import { SET_STATUS, parseSku } from '@/components/inventory/catalog-rules'
 import { ProdukTabs } from '@/components/inventory/ProdukTabs'
+import { RecipeEditor } from '@/components/inventory/RecipeEditor'
 import { SetForm } from '@/components/inventory/SetForm'
+import { SetPhotos } from '@/components/inventory/SetPhotos'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { STOCK_ROLES, requireStaff } from '@/lib/auth'
-import { getSet, listCollectionOptions } from '../data'
+import { getRecipe, getSet, listCollectionOptions, listMaterialOptions } from '../data'
 
 type Props = { params: Promise<{ id: string }> }
 
@@ -20,8 +22,13 @@ export const metadata: Metadata = { title: 'Ubah set' }
 export default async function EditSetPage({ params }: Props) {
   await requireStaff(STOCK_ROLES)
   const { id } = await params
-  const [set, collections] = await Promise.all([isUuid(id) ? getSet(id) : undefined, listCollectionOptions()])
-  if (!set) notFound()
+  const [set, collections, materials, recipe] = await Promise.all([
+    isUuid(id) ? getSet(id) : undefined,
+    listCollectionOptions(),
+    listMaterialOptions(),
+    isUuid(id) ? getRecipe(id) : undefined,
+  ])
+  if (!set || !recipe) notFound()
   // The set stores neither its kode nor its cut: both live in its variants' SKUs (TN-{kode}-{cut}-{size}).
   const base = set.variants[0] && parseSku(set.variants[0].sku)
   const status = SET_STATUS[set.status]
@@ -77,7 +84,18 @@ export default async function EditSetPage({ params }: Props) {
               <p className="m-0 text-body-sm text-danger">SKU set ini tidak sesuai pola TN-KODE-POTONGAN-UKURAN, jadi formulir tidak bisa dibuka. Periksa SKU ukurannya di database.</p>
             )}
           </Panel>
-          {/* Room for the photos section and the recipe editor, under the form. */}
+          <Panel title="Foto" subtitle="Foto pertama jadi foto utama di kartu toko. Satu set maksimal 6 foto.">
+            <SetPhotos productId={set.id} images={set.images} />
+          </Panel>
+          <Panel title="Bahan per ukuran" subtitle="Resep: berapa bahan yang dipakai satu set di tiap ukuran. Dipakai untuk perkiraan cukup berapa set dan kebutuhan produksi.">
+            <RecipeEditor
+              key={set.variants.map((v) => v.size).join()}
+              productId={set.id}
+              sizes={set.variants.map((v) => v.size)}
+              materials={materials}
+              initial={recipe}
+            />
+          </Panel>
         </div>
         <div className="flex min-w-0 flex-col gap-4">
           <Panel title="Foto utama" subtitle={set.images.length ? `${set.images.length} foto` : 'Belum ada foto. Set tanpa foto belum bisa dijadikan aktif.'}>

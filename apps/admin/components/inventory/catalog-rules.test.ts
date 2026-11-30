@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { MOTIFS, canRemoveSize, cutFrom, nextNumber, parseSku, skuCode, slugify, variantSku } from './catalog-rules'
+import { MOTIFS, canRemoveSize, cutFrom, nextNumber, parseRecipeQty, parseSku, skuCode, slugify, variantSku } from './catalog-rules'
 
 test('slugify: lowercase, hyphen-separated, trimmed of hyphens', () => {
   assert.equal(slugify('Edisi Musim Hujan'), 'edisi-musim-hujan')
@@ -79,4 +79,14 @@ test('MOTIFS: each motif has a store swatch key', () => {
     MOTIFS.map((m) => [m.value, m.swatch]),
     [['gingham', 'sky'], ['dot', 'dot'], ['stripe', 'stripe'], ['satin', 'satin'], ['dress', 'paisley']],
   )
+})
+
+test('parseRecipeQty: comma or dot, up to 3 decimals, empty = unused, 0 and junk refused', () => {
+  assert.equal(parseRecipeQty('2,4'), 2.4)
+  assert.equal(parseRecipeQty(' 2.455 '), 2.455)
+  assert.equal(parseRecipeQty(''), null)
+  assert.ok(Number.isNaN(parseRecipeQty('0')))
+  assert.ok(Number.isNaN(parseRecipeQty('2.4555')))
+  assert.ok(Number.isNaN(parseRecipeQty('-1')))
+  assert.ok(Number.isNaN(parseRecipeQty('abc')))
 })

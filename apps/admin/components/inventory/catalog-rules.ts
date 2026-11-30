@@ -73,3 +73,17 @@ export const canRemoveSize = ({ stock, reserved, movements }: { stock: number; r
 
 /** How a set's status reads in the Studio (pill word and tone). */
 export const SET_STATUS = { active: { label: 'Aktif', tone: 'success' }, draft: { label: 'Draf', tone: 'neutral' }, archived: { label: 'Diarsipkan', tone: 'neutral' } } as const
+
+export const MAX_PHOTOS = 6
+
+/**
+ * A recipe quantity as typed: "2", "2,4" or "2.45", at most 3 decimals. Empty = this size does not use the material (null).
+ * NaN for anything else, or 0 (a used size needs a quantity above 0).
+ */
+export function parseRecipeQty(text: string): number | null {
+  const t = text.trim()
+  if (t === '') return null
+  const m = /^(\d{1,6})(?:[.,](\d{1,3}))?$/.exec(t)
+  const n = m ? Number(`${m[1]}.${m[2] ?? 0}`) : NaN
+  return n > 0 ? n : NaN
+}
