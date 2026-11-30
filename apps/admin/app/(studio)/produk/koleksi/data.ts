@@ -1,5 +1,6 @@
 import { collections, db, products } from '@triplen/db'
 import { asc, desc, eq, getTableColumns } from 'drizzle-orm'
+import { nextNumber } from '@/components/inventory/catalog-rules'
 
 /** Every collection in store order (the "Urutan" the store sorts by), with how many sets point at it, whatever their status. */
 export async function listCollections() {
@@ -24,9 +25,8 @@ export async function listCollectionSets(collectionId: string) {
     .orderBy(asc(products.sortOrder), asc(products.name))
 }
 
-/** The next free edition N°: highest number in use + 1, as two digits ("04"). Non-numeric leftovers are ignored. */
+/** The next free edition N° ("04"). */
 export async function nextCollectionNumber(): Promise<string> {
   const rows = await db.select({ number: collections.number }).from(collections)
-  const highest = Math.max(0, ...rows.map((r) => parseInt(r.number, 10)).filter(Number.isFinite))
-  return String(highest + 1).padStart(2, '0')
+  return nextNumber(rows.map((r) => r.number))
 }

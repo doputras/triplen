@@ -8,6 +8,7 @@ import { Panel } from '@/components/admin/Panel'
 import { ProductThumb } from '@/components/admin/ProductThumb'
 import { StatusPill } from '@/components/admin/StatusPill'
 import { CollectionForm } from '@/components/inventory/CollectionForm'
+import { SET_STATUS } from '@/components/inventory/catalog-rules'
 import { ProdukTabs } from '@/components/inventory/ProdukTabs'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { STOCK_ROLES, requireStaff } from '@/lib/auth'
@@ -16,8 +17,6 @@ import { getCollection, listCollectionSets } from '../data'
 type Props = { params: Promise<{ id: string }> }
 
 export const metadata: Metadata = { title: 'Ubah koleksi' }
-
-const SET_STATUS = { active: { label: 'Aktif', tone: 'success' }, draft: { label: 'Draf', tone: 'neutral' }, archived: { label: 'Diarsipkan', tone: 'neutral' } } as const
 
 export default async function EditCollectionPage({ params }: Props) {
   await requireStaff(STOCK_ROLES)

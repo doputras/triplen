@@ -1,5 +1,5 @@
 import Image from 'next/image'
-import { STORE_URL } from '@/lib/store-url'
+import { storeAsset } from '@/lib/store-url'
 import { cx } from './cx'
 
 // Product photos are served by the store app. ponytail: unoptimized and absolute, so no remotePatterns config is needed;
@@ -12,7 +12,7 @@ export function ProductThumb({ image, width = 36, className }: { image?: string 
   if (!image) return <span className={cx(box, 'inline-block')} style={{ width, height }} aria-hidden="true" />
   return (
     <Image
-      src={image.startsWith('/') ? `${STORE_URL}${image}` : image}
+      src={storeAsset(image)}
       alt=""
       width={width}
       height={height}
