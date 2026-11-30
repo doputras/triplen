@@ -304,13 +304,13 @@ are cheapest now.
   - Verify: check in the browser pane; check the variants in the DB.
   - Deps: 16, 20 · Files: `produk/set/page.tsx`, `set/[id]/page.tsx` + `baru/page.tsx`, `set/actions.ts`, `components/inventory/SetForm.tsx` · Size: M
 
-### Task 22: Set photos
+### Task 22: Set photos (done)
   - Do: upload one at a time (1–6), reorder with up/down, remove. The first photo is the main one.
   - Acceptance: upload 2, swap their order → the store card shows the new first photo. A 7th is refused.
   - Verify: check in the browser pane on admin + store.
   - Deps: 15, 21 · Files: `components/inventory/SetPhotos.tsx`, `set/actions.ts` · Size: S
 
-### Task 23: Set recipe editor
+### Task 23: Set recipe editor (done)
   - Do: one row per material, one quantity per offered size, the unit shown, one "kain utama" row (enforced by the
     partial index). Saved as `product_materials`.
   - Acceptance: save 2 materials across M–XL. Marking a second main row moves the main flag. The store swatch
