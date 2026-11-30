@@ -45,6 +45,7 @@ const MESSAGES: Record<Exclude<OrderErrorCode, 'insufficient_stock'>, string> = 
   not_found: 'Pesanan ini tidak kami temukan.',
   not_pending: 'Pesanan ini sudah tidak menunggu pembayaran.',
   hold_expired: 'Waktu pembayaran pesanan ini sudah habis. Silakan pesan ulang dari keranjang.',
+  invalid_amount: 'Jumlah atau harga pesanan tidak valid. Muat ulang halaman lalu coba lagi.',
 }
 
 function orderFailure(e: unknown): { ok: false; message: string; field?: string } {
