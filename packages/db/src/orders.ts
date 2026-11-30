@@ -119,11 +119,37 @@ export async function getCheckoutDetails(cartId: string | null | undefined): Pro
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ'
 
 /** TN-YYMMDD-XXXX: the date in WIB (UTC+7, no DST) plus 4 Crockford base32 characters. */
-function orderNumber(now: Date): string {
+export function orderNumber(now: Date): string {
   const wib = new Date(now.getTime() + 7 * 60 * MINUTE).toISOString()
   let tail = ''
   for (let i = 0; i < 4; i++) tail += CROCKFORD[randomInt(32)]
   return `TN-${wib.slice(2, 4)}${wib.slice(5, 7)}${wib.slice(8, 10)}-${tail}`
+}
+
+/** Finds or creates the CRM customer for a WhatsApp number. A repeat or gift order never rewrites who the customer already is: only blanks get filled. */
+export async function upsertCustomer(tx: Tx, c: { name: string; whatsapp: string; email: string | null; city: string }): Promise<{ id: string }> {
+  const [customer] = await tx
+    .insert(customers)
+    .values(c)
+    .onConflictDoUpdate({
+      target: customers.whatsapp,
+      set: {
+        name: sql`coalesce(${customers.name}, excluded.name)`,
+        email: sql`coalesce(${customers.email}, excluded.email)`,
+        city: sql`coalesce(${customers.city}, excluded.city)`,
+      },
+    })
+    .returning({ id: customers.id })
+  return customer
+}
+
+/** Inserts the order under a fresh TN-YYMMDD-XXXX number, retrying on the rare number clash. */
+export async function insertOrder(tx: Tx, values: Omit<typeof orders.$inferInsert, 'number'>, now: Date): Promise<Order> {
+  for (let i = 0; i < 5; i++) {
+    const [order] = await tx.insert(orders).values({ ...values, number: orderNumber(now) }).onConflictDoNothing({ target: orders.number }).returning()
+    if (order) return order
+  }
+  throw new Error('Could not allocate a unique order number')
 }
 
 async function insertAttempt(tx: Tx, order: Order, method: PaymentMethod, provider: string, expiresAt: Date): Promise<Payment> {
@@ -211,19 +237,7 @@ export async function createOrderFromCart(input: {
       await tx.update(productVariants).set({ reserved: sql`${productVariants.reserved} + ${quantity}` }).where(eq(productVariants.id, v.id))
     }
 
-    const [customer] = await tx
-      .insert(customers)
-      .values({ name: details.name, whatsapp, email: details.email ?? null, city: details.city })
-      .onConflictDoUpdate({
-        target: customers.whatsapp,
-        // A repeat or gift order never rewrites who the customer already is: only blanks get filled.
-        set: {
-          name: sql`coalesce(${customers.name}, excluded.name)`,
-          email: sql`coalesce(${customers.email}, excluded.email)`,
-          city: sql`coalesce(${customers.city}, excluded.city)`,
-        },
-      })
-      .returning({ id: customers.id })
+    const customer = await upsertCustomer(tx, { name: details.name, whatsapp, email: details.email ?? null, city: details.city })
 
     const paymentExpiresAt = new Date(now.getTime() + paymentWindowMinutes(input.method) * MINUTE)
     const values = {
@@ -253,11 +267,7 @@ export async function createOrderFromCart(input: {
       attribution: input.attribution && Object.keys(input.attribution).length ? input.attribution : null,
       createdAt: now,
     }
-    let order: Order | undefined
-    for (let i = 0; !order && i < 5; i++) {
-      ;[order] = await tx.insert(orders).values({ ...values, number: orderNumber(now) }).onConflictDoNothing({ target: orders.number }).returning()
-    }
-    if (!order) throw new Error('Could not allocate a unique order number')
+    const order = await insertOrder(tx, values, now)
     const orderId = order.id
 
     const items = await tx
@@ -365,7 +375,7 @@ export async function getOrderByNumber(number: string): Promise<OrderDetail | nu
 // ---- State transitions ------------------------------------------------------------------------
 
 /** Ends the hold on matching pending orders and gives their reserved stock back. Returns how many. */
-async function endHolds(tx: Tx, to: 'expired' | 'cancelled', where: SQL): Promise<number> {
+export async function endHolds(tx: Tx, to: 'expired' | 'cancelled', where: SQL): Promise<number> {
   const ended = await tx
     .update(orders)
     .set({ status: to })
@@ -422,9 +432,9 @@ async function withPayment<T>(providerOrderId: string, info: PaymentInfo, fn: (t
   })
 }
 
-const orderItemsFor = (tx: Tx, orderId: string) => tx.select().from(orderItems).where(eq(orderItems.orderId, orderId)).orderBy(asc(orderItems.variantId))
+export const orderItemsFor = (tx: Tx, orderId: string) => tx.select().from(orderItems).where(eq(orderItems.orderId, orderId)).orderBy(asc(orderItems.variantId))
 
-async function recordSale(tx: Tx, orderId: string, items: OrderItem[], fromHold: boolean, sign: 1 | -1 = 1, note?: string) {
+export async function recordSale(tx: Tx, orderId: string, items: OrderItem[], fromHold: boolean, sign: 1 | -1 = 1, note?: string) {
   const sold = items.filter((i) => i.variantId)
   for (const i of sold) {
     const qty = sign * i.quantity
