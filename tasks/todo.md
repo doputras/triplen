@@ -337,7 +337,7 @@ are cheapest now.
   - Verify: check in the browser pane; check stock in the DB.
   - Deps: 24 · Files: `produk/produksi/[number]/page.tsx`, `produksi/actions.ts` · Size: S
 
-### Task 26: Stok page real panels
+### Task 26: Stok page real panels (done)
   - Do:
     - "Sedang dijahit" KPI = Σ qty of POs in fabric..qc.
     - "Produksi berjalan" = open POs.
