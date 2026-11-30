@@ -54,6 +54,7 @@ export type OrderErrorCode =
   | 'not_found'
   | 'not_pending'
   | 'hold_expired'
+  | 'invalid_amount'
 export type StockShortfall = { variantId: string; sku: string; productName: string; size: Size; requested: number; available: number }
 
 export class OrderError extends Error {

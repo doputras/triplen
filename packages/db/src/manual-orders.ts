@@ -38,12 +38,26 @@ export async function createManualOrder(input: ManualOrderInput): Promise<{ orde
   // Marketplaces show masked numbers ("******47"): kept as typed, with no customer.
   if (!whatsapp && !MARKETPLACES.includes(input.channel)) throw new OrderError('invalid_whatsapp')
 
+  if (input.items.some((l) => !Number.isInteger(l.quantity) || l.quantity < 1)) throw new OrderError('invalid_amount')
   const wanted = new Map<string, { quantity: number; unitPriceIdr: number }>()
   for (const l of input.items) {
     const w = wanted.get(l.variantId)
     wanted.set(l.variantId, { quantity: (w?.quantity ?? 0) + l.quantity, unitPriceIdr: l.unitPriceIdr })
   }
   if (!wanted.size) throw new OrderError('empty_cart')
+
+  // Money and stock guards before anything is written.
+  const whole = (n: number, min: number) => Number.isInteger(n) && n >= min
+  const { shippingIdr, discountIdr } = input
+  const subtotal = [...wanted.values()].reduce((n, w) => n + w.unitPriceIdr * w.quantity, 0)
+  if (
+    [...wanted.values()].some((w) => !whole(w.quantity, 1) || !whole(w.unitPriceIdr, 1)) ||
+    !whole(shippingIdr, 0) ||
+    !whole(discountIdr, 0) ||
+    discountIdr > subtotal
+  ) {
+    throw new OrderError('invalid_amount')
+  }
 
   return db.transaction(async (tx) => {
     const lines = await tx

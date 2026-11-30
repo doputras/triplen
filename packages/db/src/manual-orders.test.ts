@@ -5,10 +5,11 @@ import { eq, inArray } from 'drizzle-orm'
 import { db } from './client'
 import { cancelManualOrder, createManualOrder, markManualOrderPaid, type ManualOrderInput } from './manual-orders'
 import { OrderError, normalizeWhatsapp, releaseExpiredHolds } from './orders'
-import { customers, orders, productVariants, products, stockMovements } from './schema'
+import { customers, orders, payments, productVariants, products, stockMovements } from './schema'
 
 // Runs against the local dev database.
 
+const MINUTE = 60_000
 const run = `${Date.now().toString(36)}${randomInt(1e6).toString(36)}`.toUpperCase()
 const phone = `0897 ${String(randomInt(1e8)).padStart(8, '0')}`
 let productId = ''
@@ -17,11 +18,12 @@ const orderIds: string[] = []
 
 const variant = async () => (await db.select().from(productVariants).where(eq(productVariants.id, M)))[0]
 const movements = (orderId: string) => db.select().from(stockMovements).where(eq(stockMovements.orderId, orderId))
+const runOrders = () => db.select({ id: orders.id }).from(orders).where(eq(orders.contactName, `Uji Manual ${run}`))
 const orderRow = async (id: string) => (await db.select().from(orders).where(eq(orders.id, id)))[0]
 
 const base = (over: Partial<ManualOrderInput> = {}): ManualOrderInput => ({
   channel: 'whatsapp',
-  contactName: 'Uji Manual',
+  contactName: `Uji Manual ${run}`,
   phone,
   addressLine: 'Jl. Cihampelas No. 118',
   district: 'Coblong',
@@ -99,6 +101,8 @@ test('unpaid: reserves, survives releaseExpiredHolds, then paid turns the hold i
   const before = await variant()
   const { order } = await place({ paid: false })
   assert.equal(order.status, 'pending_payment')
+  assert.equal(order.paymentExpiresAt, null)
+  assert.equal((await db.select().from(payments).where(eq(payments.orderId, order.id))).length, 0)
   assert.equal((await variant()).reserved, before.reserved + 2)
   await releaseExpiredHolds(new Date(Date.now() + 365 * 24 * 60 * MINUTE))
   assert.equal((await orderRow(order.id)).status, 'pending_payment')
@@ -127,13 +131,13 @@ test('unpaid then cancelled: hold released, stock unchanged, second cancel does 
 
 test('more than available is refused with the line data and nothing is written', async () => {
   const before = await variant()
-  const count = (await db.select().from(orders)).length
+  const count = (await runOrders()).length
   await assert.rejects(
     createManualOrder(base({ items: [{ variantId: M, quantity: 10, unitPriceIdr: 250_000 }, { variantId: M, quantity: 10, unitPriceIdr: 250_000 }] })),
     (e: unknown) => e instanceof OrderError && e.code === 'insufficient_stock' && e.line?.requested === 20 && e.line.available === before.stock - before.reserved && e.line.size === 'M' && e.line.productName === `Test Manual ${run}`,
   )
   assert.deepEqual(await variant(), before)
-  assert.equal((await db.select().from(orders)).length, count)
+  assert.equal((await runOrders()).length, count)
 })
 
 test('Shopee masked phone saves as typed with no customer; WhatsApp invalid phone is refused', async () => {
@@ -144,4 +148,26 @@ test('Shopee masked phone saves as typed with no customer; WhatsApp invalid phon
   await assert.rejects(createManualOrder(base({ channel: 'instagram', phone: '022 2034 5678' })), (e: unknown) => e instanceof OrderError && e.code === 'invalid_whatsapp')
 })
 
-const MINUTE = 60_000
+
+test('bad numbers are refused before anything is written', async () => {
+  const before = await variant()
+  const count = (await runOrders()).length
+  const item = (quantity: number, unitPriceIdr = 250_000) => [{ variantId: M, quantity, unitPriceIdr }]
+  const bad: Partial<ManualOrderInput>[] = [
+    { items: item(0) },
+    { items: item(-1) },
+    { items: item(1.5) },
+    { items: [...item(3), ...item(-1)] },
+    { items: item(1, 0) },
+    { items: item(1, -5) },
+    { discountIdr: -1 },
+    { discountIdr: 500_001 },
+    { shippingIdr: -1 },
+    { shippingIdr: 1.5 },
+  ]
+  for (const over of bad) {
+    await assert.rejects(createManualOrder(base({ paid: false, ...over })), (e: unknown) => e instanceof OrderError && e.code === 'invalid_amount', JSON.stringify(over))
+  }
+  assert.deepEqual(await variant(), before)
+  assert.equal((await runOrders()).length, count)
+})
