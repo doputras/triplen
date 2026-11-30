@@ -14,8 +14,8 @@ import { StockMatrix } from '@/components/inventory/StockMatrix'
 import { RESTOCK_BELOW } from '@/components/inventory/stock'
 import { PageHeader } from '@/components/shell/PageHeader'
 import { FINANCE_ROLES, STOCK_ROLES, hasRole, requireStaff } from '@/lib/auth'
-import { getInventory, getMovements, type InventoryProduct } from './data'
-import { CHANNEL_SYNC, SAMPLE_COVER_DAYS, SAMPLE_TIPS, SEWING } from './sample-data'
+import { getInventory, getMovements, getProductionOverview, type InventoryProduct } from './data'
+import { CHANNEL_SYNC, SAMPLE_COVER_DAYS, SAMPLE_TIPS } from './sample-data'
 
 export const metadata: Metadata = { title: 'Produk & stok' }
 
@@ -26,7 +26,7 @@ const isOut = (p: InventoryProduct) => p.variants.some((v) => v.available === 0)
 export default async function ProductsPage({ searchParams }: { searchParams: Promise<{ filter?: string; p?: string; aksi?: string }> }) {
   const staff = await requireStaff()
   const sp = await searchParams
-  const { products, hasSales } = await getInventory()
+  const [{ products, hasSales }, production] = await Promise.all([getInventory(), getProductionOverview()])
 
   const filter: Filter = sp.filter === 'low' || sp.filter === 'out' ? sp.filter : 'all'
   const visible = products.filter(filter === 'low' ? isLow : filter === 'out' ? isOut : () => true)
@@ -82,7 +82,7 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
         <KpiCard label="Unit siap jual" value={formatNumber(products.reduce((n, p) => n + p.available, 0))} sub={`${variants.length} SKU aktif`} />
         <KpiCard label="Perlu restock" value={`${outSkus + lowSkus} SKU`} tone={outSkus + lowSkus > 0 ? 'danger' : 'default'} sub={`${outSkus} habis · ${lowSkus} di bawah batas`} />
         <KpiCard label="Dipesan, belum dibayar" value={`${formatNumber(products.reduce((n, p) => n + p.reserved, 0))} unit`} sub="ditahan sampai waktu bayar habis" />
-        <KpiCard label="Sedang dijahit" value={SEWING.value} sub={SEWING.sub} sample />
+        <KpiCard label="Sedang dijahit" value={`${formatNumber(production.sewingUnits)} unit`} sub={`${production.open.length} PO ke penjahit`} />
       </KpiGrid>
 
       <div className="flex flex-wrap items-center justify-between gap-2.5">
@@ -129,8 +129,8 @@ export default async function ProductsPage({ searchParams }: { searchParams: Pro
       )}
 
       <div className="grid grid-cols-1 gap-4 min-[1001px]:grid-cols-2">
-        <ProductionPanel />
-        <RawMaterialsPanel />
+        <ProductionPanel orders={production.open} />
+        <RawMaterialsPanel materials={production.materials} setFabricM={production.setFabricM} />
       </div>
     </>
   )

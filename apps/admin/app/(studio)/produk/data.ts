@@ -1,6 +1,9 @@
-import { db, orders, productVariants, stockMovements } from '@triplen/db'
+import { db, orders, productMaterials, productVariants, products, stockMovements } from '@triplen/db'
 import { and, desc, eq, gte, sql } from 'drizzle-orm'
 import type { SizeCode } from '@/components/inventory/stock'
+import { totalPieces } from '@/components/inventory/production'
+import { listMaterials } from './bahan/data'
+import { listOrders } from './produksi/data'
 
 export interface InventoryVariant {
   id: string
@@ -100,3 +103,24 @@ export async function getMovements(productId: string, limit = 6) {
 }
 export type Movement = Awaited<ReturnType<typeof getMovements>>[number]
 
+
+/** What the Stok page shows of production: the open POs (newest first), the "Sedang dijahit" total and the active materials, menipis first. */
+export async function getProductionOverview() {
+  const [all, mats, [fabric]] = await Promise.all([
+    listOrders(),
+    listMaterials(),
+    // 1 set ≈ X m kain: the main fabric's size-M quantity, averaged over the ACTIVE sets
+    db
+      .select({ avg: sql<string | null>`avg(${productMaterials.quantity})` })
+      .from(productMaterials)
+      .innerJoin(products, eq(products.id, productMaterials.productId))
+      .where(and(eq(productMaterials.isMain, true), eq(productMaterials.size, 'M'), eq(products.status, 'active'))),
+  ])
+  const open = all.filter((o) => o.stage !== 'done' && o.stage !== 'cancelled') // listOrders puts open ones first, newest first
+  return {
+    open,
+    sewingUnits: open.reduce((n, o) => n + totalPieces(o.quantities), 0),
+    materials: mats.filter((m) => m.active).sort((a, b) => Number(b.low) - Number(a.low)), // stable: name order kept within each group
+    setFabricM: fabric?.avg == null ? null : Number(fabric.avg),
+  }
+}

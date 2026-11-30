@@ -1,68 +1,77 @@
+import Link from 'next/link'
 import { PatternSwatch } from '@triplen/ui'
+import { storeAsset } from '@/lib/store-url'
+import type { OrderRow } from '@/app/(studio)/produk/produksi/data'
+import type { MaterialRow } from '@/app/(studio)/produk/bahan/data'
+import { EmptyState } from '../admin/EmptyState'
 import { Panel } from '../admin/Panel'
 import { ProgressBar } from '../admin/ProgressBar'
-import { SampleDataLabel } from '../admin/SampleDataLabel'
-import { StatusPill } from '../admin/StatusPill'
 import { cx } from '../admin/cx'
-import { PRODUCTION_ORDERS, RAW_MATERIALS } from '@/app/(studio)/produk/sample-data'
+import { formatDateID, formatNumber } from '../admin/format'
+import { PoStageBar, PoStagePill } from './PoStageBar'
+import { formatQty } from './materials'
+import { totalPieces } from './production'
 
-/** Progress of one production step: full, half or empty. */
-function StepBar({ progress }: { progress: number }) {
+/** The open production orders to the tailors. */
+export function ProductionPanel({ orders }: { orders: OrderRow[] }) {
   return (
-    <span
-      className={cx('block h-1 rounded-full', progress >= 1 ? 'bg-plum' : progress <= 0 && 'bg-oat')}
-      style={progress > 0 && progress < 1 ? { background: `linear-gradient(90deg, var(--color-plum) ${progress * 100}%, var(--color-oat) ${progress * 100}%)` } : undefined}
-    />
-  )
-}
-
-/** Production orders to the tailors, sample data until purchase orders exist. */
-export function ProductionPanel() {
-  return (
-    <Panel title="Produksi berjalan" action={<SampleDataLabel />}>
-      <ul className="m-0 list-none p-0">
-        {PRODUCTION_ORDERS.map((o) => (
-          <li key={o.no} className="flex flex-col gap-2 border-t border-line py-3.5">
-            <div className="flex justify-between gap-2.5">
-              <span>
-                <span className="font-bold tabular-nums">{o.no}</span> · {o.what}
-              </span>
-              <StatusPill>{o.stage}</StatusPill>
-            </div>
-            <ol aria-label="Tahap produksi" className="m-0 grid list-none grid-cols-4 gap-1 p-0">
-              {o.steps.map(([label, progress]) => (
-                <li key={label} className="flex flex-col gap-1 text-[11px] leading-[14px] text-ink-muted">
-                  <StepBar progress={progress} />
-                  {label}
-                  <span className="sr-only">{progress >= 1 ? ', selesai' : progress > 0 ? ', berjalan' : ', belum mulai'}</span>
-                </li>
-              ))}
-            </ol>
-            <div className="text-caption text-ink-muted tabular-nums">{o.meta}</div>
-          </li>
-        ))}
-      </ul>
+    <Panel title="Produksi berjalan">
+      {orders.length === 0 ? (
+        <EmptyState icon="package-alert" title="Tidak ada PO berjalan">
+          PO yang dibuat di tab Produksi muncul di sini sampai selesai.
+        </EmptyState>
+      ) : (
+        <ul className="m-0 list-none p-0">
+          {orders.map((o) => {
+            const meta = [o.tailorName && `Penjahit ${[o.tailorName, o.tailorArea].filter(Boolean).join(', ')}`, o.dueDate && `estimasi selesai ${formatDateID(o.dueDate, 'short')}`].filter(Boolean).join(' · ')
+            return (
+              <li key={o.id} className="flex flex-col gap-2 border-t border-line py-3.5">
+                <div className="flex justify-between gap-2.5">
+                  <span>
+                    <Link href={`/produk/produksi/${o.number}`} className="font-bold tabular-nums">
+                      {o.number}
+                    </Link>{' '}
+                    · {o.setName} · {formatNumber(totalPieces(o.quantities))} pcs
+                  </span>
+                  <PoStagePill stage={o.stage} />
+                </div>
+                <PoStageBar stage={o.stage} />
+                {meta && <div className="text-caption text-ink-muted tabular-nums">{meta}</div>}
+              </li>
+            )
+          })}
+        </ul>
+      )}
     </Panel>
   )
 }
 
-/** Fabric and trim on hand, sample data until raw materials are tracked. */
-export function RawMaterialsPanel() {
+/** Active materials, menipis first. `setFabricM` = the main fabric one set uses at size M, null without recipes. */
+export function RawMaterialsPanel({ materials, setFabricM }: { materials: MaterialRow[]; setFabricM: number | null }) {
+  const perSet = setFabricM === null ? undefined : `1 set ≈ ${new Intl.NumberFormat('id-ID', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(setFabricM)} m kain`
   return (
-    <Panel title="Bahan baku & trim" subtitle="1 set ≈ 2,6 m kain" action={<SampleDataLabel />}>
-      <ul className="m-0 list-none p-0">
-        {RAW_MATERIALS.map((r) => (
-          <li key={r.name} className="grid grid-cols-[28px_1fr_minmax(48px,120px)_70px] items-center gap-3 border-t border-line py-2.5 text-body-sm">
-            <PatternSwatch {...r.swatch} size={24} label={r.name} />
-            <span>
-              <span className="block font-semibold">{r.name}</span>
-              <span className="block text-caption text-ink-muted">{r.note}</span>
-            </span>
-            <ProgressBar value={r.level} tone={r.low ? 'danger' : 'plum'} />
-            <span className={cx('text-right font-semibold tabular-nums', r.low && 'text-danger')}>{r.quantity}</span>
-          </li>
-        ))}
-      </ul>
+    <Panel title="Bahan baku & trim" subtitle={perSet}>
+      {materials.length === 0 ? (
+        <EmptyState icon="package-alert" title="Belum ada bahan">
+          Tambahkan bahan di tab Bahan.
+        </EmptyState>
+      ) : (
+        <ul className="m-0 list-none p-0">
+          {materials.map((m) => (
+            <li key={m.id} className="border-t border-line text-body-sm">
+              <Link href={`/produk/bahan/${m.id}`} className="grid min-h-11 grid-cols-[28px_1fr_minmax(48px,120px)_70px] items-center gap-3 py-2.5">
+                {m.swatch ? <PatternSwatch swatch={storeAsset(m.swatch)} size={24} label={`Contoh kain ${m.name}`} /> : <span aria-hidden="true" />}
+                <span>
+                  <span className="block font-semibold">{m.name}</span>
+                  {m.sets !== null && <span className="block text-caption text-ink-muted">cukup ±{m.sets} set</span>}
+                </span>
+                {m.level === null ? <span /> : <ProgressBar value={m.level} tone={m.low ? 'danger' : 'plum'} />}
+                <span className={cx('text-right font-semibold tabular-nums', m.low && 'text-danger')}>{formatQty(m.onHand, m.unit)}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </Panel>
   )
 }

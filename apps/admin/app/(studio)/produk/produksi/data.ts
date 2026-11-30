@@ -1,7 +1,7 @@
 import { db, materials, partners, productMaterials, productionOrders, products } from '@triplen/db'
 import { and, asc, desc, eq, getTableColumns, inArray, sql } from 'drizzle-orm'
 
-const orderColumns = { ...getTableColumns(productionOrders), setName: products.name, setSlug: products.slug, tailorName: partners.name }
+const orderColumns = { ...getTableColumns(productionOrders), setName: products.name, setSlug: products.slug, tailorName: partners.name, tailorArea: partners.area }
 
 /** Every production order, open ones first (newest first within each group), with its set and tailor. The fee is for finance roles only: the caller decides whether to show it. */
 export function listOrders() {
