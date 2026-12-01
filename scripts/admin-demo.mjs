@@ -150,7 +150,9 @@ function demoScript(map) {
   const MAP = ${JSON.stringify(map)}
   const demoKey = ${demoKey}
   const NOTE = 'Demo · data contoh, perubahan tidak disimpan'
-  let pill, timer
+  let pill, timer, err
+  // A script error shows in the pill: on a phone there is no console to read it from.
+  addEventListener('error', (e) => ((err = 'Error: ' + e.message), say(err, 15000)))
   // Shrinks back to "Demo" so it does not cover the page for long (phones).
   const say = (text, ms = 4000) => {
     if (!pill) return
@@ -167,7 +169,7 @@ function demoScript(map) {
     pill.title = NOTE
     document.head.append(style)
     document.body.append(pill)
-    say(NOTE, 6000)
+    say(err ?? NOTE, err ? 15000 : 6000)
   })
   // Capture on window runs before React and the Next router: links go to the saved copies, the browser follows them.
   addEventListener('click', (e) => {
